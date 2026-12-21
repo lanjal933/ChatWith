@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Si estamos viendo o editando una app existente, cargar configuración desde el backend
   if (appId) {
     try {
-      const response = await fetch(`https://crysantem-backend.onrender.com/api/myia/config-by-id/${appId}`);
+      const response = await fetch(`https://chatwith-api-vxfu.onrender.com/api/myia/config-by-id/${appId}`);
       const result = await response.json();
 
       if (result.success && result.data) {
@@ -472,7 +472,7 @@ async function createPage() {
         }
       };
 
-      const response = await fetch('https://crysantem-backend.onrender.com/api/myia/config', {
+      const response = await fetch('https://chatwith-api-vxfu.onrender.com/api/myia/config', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -588,7 +588,7 @@ async function createPage() {
       }
     };
 
-    const response = await fetch('https://crysantem-backend.onrender.com/api/myia/config', {
+    const response = await fetch('https://chatwith-api-vxfu.onrender.com/api/myia/config', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)

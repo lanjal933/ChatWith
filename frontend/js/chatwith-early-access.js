@@ -40,7 +40,7 @@
 
   function api() {
     return (window.ChatWithAuth && window.ChatWithAuth.api && window.ChatWithAuth.api()) ||
-      (window.API_CONFIG && window.API_CONFIG.backendUrl) || 'https://crysantem-backend.onrender.com';
+      (window.API_CONFIG && window.API_CONFIG.backendUrl) || 'https://chatwith-api-vxfu.onrender.com';
   }
 
   function mount() {

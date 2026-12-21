@@ -138,7 +138,7 @@
       connectBtn.disabled = true;
       connectBtn.lastChild.textContent = ' Abriendo Google…';
       try {
-        const api = (window.ChatWithAuth && window.ChatWithAuth.api()) || window.API_CONFIG?.backendUrl || 'https://crysantem-backend.onrender.com';
+        const api = (window.ChatWithAuth && window.ChatWithAuth.api()) || window.API_CONFIG?.backendUrl || 'https://chatwith-api-vxfu.onrender.com';
         const back = location.origin + location.pathname; // sin ?token= de un intento anterior
         const response = await fetch(`${api}/api/auth/google?state=${encodeURIComponent(plan)}&redirectUrl=${encodeURIComponent(back)}`);
         const data = await response.json().catch(() => ({}));
@@ -203,7 +203,7 @@
     async function checkGrantedScopes() {
       if (planConfig.skip || oauthToken || !localStorage.getItem('authToken')) return;
       try {
-        const api = (window.ChatWithAuth && window.ChatWithAuth.api()) || window.API_CONFIG?.backendUrl || 'https://crysantem-backend.onrender.com';
+        const api = (window.ChatWithAuth && window.ChatWithAuth.api()) || window.API_CONFIG?.backendUrl || 'https://chatwith-api-vxfu.onrender.com';
         const r = await fetch(`${api}/api/myia/google/status`, { headers: { Authorization: `Bearer ${localStorage.getItem('authToken')}` } });
         const j = await r.json();
         const d = j && j.data;

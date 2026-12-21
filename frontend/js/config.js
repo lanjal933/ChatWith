@@ -6,7 +6,7 @@ if (!window.BACKEND_API_URL) {
     window.BACKEND_API_URL = window.location.origin;
   } else {
     // En producción, usar la URL de Render
-    window.BACKEND_API_URL = 'https://crysantem-backend.onrender.com';
+    window.BACKEND_API_URL = 'https://chatwith-api-vxfu.onrender.com';
   }
 }
 
@@ -35,7 +35,7 @@ if (!window.API_CONFIG) {
   if (window.__chatwithFetchPatched || typeof window.fetch !== 'function') return;
   window.__chatwithFetchPatched = true;
   var nativeFetch = window.fetch.bind(window);
-  var API_HOSTS = [window.BACKEND_API_URL, 'https://crysantem-backend.onrender.com', 'https://api.crysantem.tech', window.location.origin];
+  var API_HOSTS = [window.BACKEND_API_URL, 'https://chatwith-api-vxfu.onrender.com', 'https://api.crysantem.tech', window.location.origin];
 
   function isChatWithApi(url) {
     try {

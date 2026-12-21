@@ -83,7 +83,7 @@
         return;
       }
       try {
-        const api = (window.API_CONFIG && window.API_CONFIG.backendUrl) || 'https://crysantem-backend.onrender.com';
+        const api = (window.API_CONFIG && window.API_CONFIG.backendUrl) || 'https://chatwith-api-vxfu.onrender.com';
         const res = await fetch(`${api}/api/myia/subscription-sync/${encodeURIComponent(pageId)}`, { method: 'POST' });
         const body = await res.json();
         // payment_status es igual para Mercado Pago y PayPal (el campo status cambia según el proveedor).

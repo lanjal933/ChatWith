@@ -3,7 +3,7 @@
 // v1.4 - Agregado manejo de Google OAuth y logging detallado
 
 const getApiUrl = () => {
-  return window.API_CONFIG?.backendUrl || window.BACKEND_API_URL || 'https://crysantem-backend.onrender.com';
+  return window.API_CONFIG?.backendUrl || window.BACKEND_API_URL || 'https://chatwith-api-vxfu.onrender.com';
 };
 
 console.log('myia-auth getApiUrl():', getApiUrl());

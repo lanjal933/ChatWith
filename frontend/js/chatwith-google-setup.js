@@ -14,7 +14,7 @@
   /* ------------------------------------------------------------ utilidades */
   function $(s, r) { return (r || document).querySelector(s); }
   function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
-  function api() { return (window.ChatWithAuth && window.ChatWithAuth.api && window.ChatWithAuth.api()) || (window.API_CONFIG && window.API_CONFIG.backendUrl) || 'https://crysantem-backend.onrender.com'; }
+  function api() { return (window.ChatWithAuth && window.ChatWithAuth.api && window.ChatWithAuth.api()) || (window.API_CONFIG && window.API_CONFIG.backendUrl) || 'https://chatwith-api-vxfu.onrender.com'; }
   function token() { try { return (window.ChatWithAuth && window.ChatWithAuth.getToken()) || localStorage.getItem('authToken') || ''; } catch (e) { return ''; } }
 
   function call(path, opts) {

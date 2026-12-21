@@ -4,7 +4,7 @@
 # Plantilla completa de variables: backend/.env.example
 services:
   - type: web
-    name: chatwith-api
+    name: chatwith-api-vxfu
     runtime: node
     region: oregon
     plan: free                # en el plan gratuito el servicio se duerme tras 15 min sin uso
@@ -21,18 +21,18 @@ services:
       - key: SERVE_FRONTEND
         value: "false"
       - key: APP_URL                      # dirección del frontend (cámbiala si usas dominio propio)
-        value: https://chatwith-web.onrender.com
+        value: https://chatwith-web-vxfu.onrender.com
       - key: ALLOWED_ORIGINS
-        value: https://chatwith-web.onrender.com
+        value: https://chatwith-web-vxfu.onrender.com
       - key: API_PUBLIC_URL               # dirección de esta API
-        value: https://chatwith-api.onrender.com
+        value: https://chatwith-api-vxfu.onrender.com
       - key: PUBLIC_API_URL
-        value: https://chatwith-api.onrender.com
+        value: https://chatwith-api-vxfu.onrender.com
       - key: EMAIL_FROM
         value: noreply@crysantem.tech
       - key: EMAIL_FROM_NAME
         value: ChatWith
-      # ── Secretos (cargarlos en Render → chatwith-api → Environment) ──
+      # ── Secretos (cargarlos en Render → chatwith-api-vxfu → Environment) ──
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_SERVICE_ROLE_KEY
@@ -85,7 +85,7 @@ services:
         sync: false
 
   - type: web
-    name: chatwith-web
+    name: chatwith-web-vxfu
     runtime: static
     rootDir: frontend
     buildCommand: echo "sin compilacion"

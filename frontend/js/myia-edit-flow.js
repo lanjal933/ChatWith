@@ -9,7 +9,7 @@ let editData = {
 };
 
 // API URL - usar la configuración de config.js (ya cargada por main.js)
-const getApiUrl = () => window.API_CONFIG?.backendUrl || window.BACKEND_getApiUrl() || window.getApiUrl() || 'https://crysantem-backend.onrender.com';
+const getApiUrl = () => window.API_CONFIG?.backendUrl || window.BACKEND_getApiUrl() || window.getApiUrl() || 'https://chatwith-api-vxfu.onrender.com';
 
 console.log('myia-edit-flow getApiUrl():', getApiUrl());
 

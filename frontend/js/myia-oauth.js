@@ -90,7 +90,7 @@ function initiateGoogleOAuth() {
   
   // Construir URL de OAuth con state opcional para mantener el plan
   const state = plan; // Usamos el plan como state para mantener contexto
-  const oauthUrl = `https://crysantem-backend.onrender.com/api/auth/google?scopes=${encodeURIComponent(scopes.join(' '))}&state=${encodeURIComponent(state)}`;
+  const oauthUrl = `https://chatwith-api-vxfu.onrender.com/api/auth/google?scopes=${encodeURIComponent(scopes.join(' '))}&state=${encodeURIComponent(state)}`;
 
   console.log('URL OAuth completa:', oauthUrl);
 

@@ -354,7 +354,7 @@ async function loadUserApps() {
     const userId = localStorage.getItem('userId');
     if (!userId) return;
 
-    const response = await fetch(`https://crysantem-backend.onrender.com/api/myia/user-apps/${userId}`);
+    const response = await fetch(`https://chatwith-api-vxfu.onrender.com/api/myia/user-apps/${userId}`);
     const result = await response.json();
 
     if (result.success) {
@@ -446,7 +446,7 @@ function createNewApp() {
 
 async function editApp(appId) {
   try {
-    const response = await fetch(`https://crysantem-backend.onrender.com/api/myia/config-by-id/${appId}`);
+    const response = await fetch(`https://chatwith-api-vxfu.onrender.com/api/myia/config-by-id/${appId}`);
     const result = await response.json();
 
     if (result.success) {

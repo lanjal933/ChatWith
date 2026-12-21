@@ -24,7 +24,7 @@ app.use(helmet({
       styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
       scriptSrc: ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net"],
       imgSrc: ["'self'", "data:", "https:"],
-      connectSrc: ["'self'", "http://localhost:3000", "https://crysantem-backend.onrender.com", "https://accounts.google.com", "https://oauth2.googleapis.com", "https://www.googleapis.com", "https://api.crysantem.tech"],
+      connectSrc: ["'self'", "http://localhost:3000", "https://chatwith-api-vxfu.onrender.com", "https://accounts.google.com", "https://oauth2.googleapis.com", "https://www.googleapis.com", "https://api.crysantem.tech"],
       fontSrc: ["'self'", "https://fonts.gstatic.com"],
       mediaSrc: ["'self'"],
     },

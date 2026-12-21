@@ -19,7 +19,7 @@ async function loadPageConfig() {
       return;
     }
 
-    const response = await fetch(`https://crysantem-backend.onrender.com/api/myia/config-by-id/${currentPageId}`, {
+    const response = await fetch(`https://chatwith-api-vxfu.onrender.com/api/myia/config-by-id/${currentPageId}`, {
       headers: {
         'Authorization': `Bearer ${token}`
       }
@@ -317,7 +317,7 @@ async function saveChanges() {
       }
     };
 
-    const response = await fetch(`https://crysantem-backend.onrender.com/api/myia/edit-page/${currentPageId}`, {
+    const response = await fetch(`https://chatwith-api-vxfu.onrender.com/api/myia/edit-page/${currentPageId}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

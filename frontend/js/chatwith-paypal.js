@@ -12,7 +12,7 @@
   var status = null;
 
   function apiBase() {
-    return ((window.API_CONFIG && window.API_CONFIG.backendUrl) || window.BACKEND_API_URL || 'https://crysantem-backend.onrender.com').replace(/\/$/, '');
+    return ((window.API_CONFIG && window.API_CONFIG.backendUrl) || window.BACKEND_API_URL || 'https://chatwith-api-vxfu.onrender.com').replace(/\/$/, '');
   }
 
   // config.js agrega el token de sesión a los fetch hacia la API de ChatWith.

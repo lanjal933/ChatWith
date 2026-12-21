@@ -235,7 +235,7 @@
       }
 
       try {
-        const response = await fetch(`https://crysantem-backend.onrender.com/api/myia/config-by-slug/${slug}`);
+        const response = await fetch(`https://chatwith-api-vxfu.onrender.com/api/myia/config-by-slug/${slug}`);
         const result = await response.json();
 
         if (result.success && result.data) {
@@ -345,7 +345,7 @@
 
     async function sendToBackend(message, config) {
       try {
-        const response = await fetch('https://crysantem-backend.onrender.com/api/myia/chat-message', {
+        const response = await fetch('https://chatwith-api-vxfu.onrender.com/api/myia/chat-message', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'

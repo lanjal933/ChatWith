@@ -2,7 +2,7 @@
 const MAX_BYTES = 500 * 1024;          // por imagen, ya comprimida en el navegador
 const MAX_PER_USER = 60;               // tope duro por cuenta (varios asistentes)
 const LIMITS = { responde: 0, asiste: 0, automatiza: 10, intelligence: 15 };
-const API_BASE = () => (process.env.PUBLIC_API_URL || 'https://crysantem-backend.onrender.com').replace(/\/+$/, '');
+const API_BASE = () => (process.env.PUBLIC_API_URL || 'https://chatwith-api-vxfu.onrender.com').replace(/\/+$/, '');
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const imageLimit = (planId) => LIMITS[planId] || 0;

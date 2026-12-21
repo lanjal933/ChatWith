@@ -17,7 +17,7 @@
   function set(store, k, v) { try { window[store].setItem(k, v); } catch (e) { /* sin storage: funciona igual */ } }
   function api() {
     return (window.ChatWithAuth && window.ChatWithAuth.api && window.ChatWithAuth.api()) ||
-      (window.API_BASE_URL || 'https://crysantem-backend.onrender.com');
+      (window.API_BASE_URL || 'https://chatwith-api-vxfu.onrender.com');
   }
 
   var SUGGESTIONS = [

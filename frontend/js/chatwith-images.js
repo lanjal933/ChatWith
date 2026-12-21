@@ -15,7 +15,7 @@
   var limit = LIMITS[plan] || 0;
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
-  function api() { return (window.ChatWithAuth && window.ChatWithAuth.api && window.ChatWithAuth.api()) || (window.API_CONFIG && window.API_CONFIG.backendUrl) || 'https://crysantem-backend.onrender.com'; }
+  function api() { return (window.ChatWithAuth && window.ChatWithAuth.api && window.ChatWithAuth.api()) || (window.API_CONFIG && window.API_CONFIG.backendUrl) || 'https://chatwith-api-vxfu.onrender.com'; }
   function token() { try { return (window.ChatWithAuth && window.ChatWithAuth.getToken()) || localStorage.getItem('authToken') || ''; } catch (e) { return ''; } }
   function call(path, method, body) {
     return fetch(api() + '/api/myia' + path, {
