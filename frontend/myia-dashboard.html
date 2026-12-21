@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/chatwith-consent.js?v=20261109b"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatWith Dashboard - Crysantem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;500;600;700&family=Lato:wght@400;500;700&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&family=Source+Sans+Pro:wght@400;500;600;700&family=Merriweather:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6.5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2306070a'/%3E%3Cpath d='M9 10.5h14a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6.2L12 25v-3.5H9A2.5 2.5 0 0 1 6.5 19v-6A2.5 2.5 0 0 1 9 10.5Z' fill='%233cf29b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/chatwith-app.css?v=20261109h">
+  <script src="js/chatwith-shell.js?v=20261203a" defer></script>
+  <script src="js/chatwith-auth.js?v=20261109s" data-require-login></script>
+</head>
+  <body>
+  <nav class="navbar">
+    <div class="container navbar-content">
+      <a href="index.html" class="navbar-logo cw-brand" aria-label="ChatWith, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" style="width:28px;height:28px"><path d="M9 7.5h14A4.5 4.5 0 0 1 27.5 12v6a4.5 4.5 0 0 1-4.5 4.5h-6L11 27v-4.5H9A4.5 4.5 0 0 1 4.5 18v-6A4.5 4.5 0 0 1 9 7.5Z"/><circle cx="11.5" cy="15" r="1.6"/><circle cx="16" cy="15" r="1.6"/><circle cx="20.5" cy="15" r="1.6"/></svg><b class="cw-brand__name">Chat<span>With</span></b></a>
+      <button class="navbar-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="navbar-links">
+        <a href="index.html" class="navbar-link">ChatWith</a>
+        <a href="index.html#como-funciona" class="navbar-link">Demo</a>
+        <a href="index.html#planes" class="navbar-link">Planes</a>
+        <a href="index.html#faq" class="navbar-link">FAQ</a>
+        <a href="index.html#contacto" class="navbar-link">Contacto</a>
+        <div class="navbar-auth">
+          <button id="authBtn" class="navbar-auth-btn" aria-label="Cuenta de usuario">Account</button>
+          <div id="authDropdown" class="navbar-dropdown" role="menu" aria-label="Menú de cuenta">
+            <div id="userEmailDisplay" class="navbar-dropdown-item" style="cursor: default; font-weight: 500;"></div>
+            <button id="logoutBtn" class="navbar-dropdown-item navbar-dropdown-logout">Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <div class="container">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">ChatWith Dashboard</h1>
+        <button class="btn-secondary" id="backBtn">← Volver al inicio</button>
+      </div>
+
+      <div class="dashboard-grid">
+      <!-- Sidebar de configuración -->
+      <div class="dashboard-sidebar">
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">Información del Negocio</h3>
+          <div class="form-group">
+            <label class="form-label">Nombre del negocio</label>
+            <input type="text" class="form-input" id="businessName" placeholder="Tu empresa" maxlength="50">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Slug (URL)</label>
+            <input type="text" class="form-input" id="slug" placeholder="tu-empresa" maxlength="40">
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">Logo</h3>
+          <div class="form-group">
+            <label class="form-label">Subir logo (PNG/JPG)</label>
+            <input type="file" id="logoFile" accept="image/png, image/jpeg" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">O URL del logo</label>
+            <input type="text" class="form-input" id="logoUrl" placeholder="https://...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tamaño del logo</label>
+            <input type="range" class="range-slider" id="logoSize" min="50" max="200" value="100">
+            <span id="logoSizeValue">100px</span>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">Fondo</h3>
+          <div class="form-group">
+            <label class="form-label">Tipo de fondo</label>
+            <select class="form-select" id="backgroundType">
+              <option value="solid">Liso</option>
+              <option value="gradient">Degradado</option>
+              <option value="glow">Luminoso</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Color de fondo</label>
+            <div class="color-picker-wrapper">
+              <input type="color" class="color-picker" id="backgroundColor" value="#050505">
+              <input type="text" class="form-input" id="backgroundColorText" value="#050505">
+            </div>
+          </div>
+          <div class="form-group" id="gradientGroup" style="display: none;">
+            <label class="form-label">Color secundario (degradado)</label>
+            <div class="color-picker-wrapper">
+              <input type="color" class="color-picker" id="gradientColor" value="#00ff8c">
+              <input type="text" class="form-input" id="gradientColorText" value="#00ff8c">
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">Tipografía</h3>
+          <div class="form-group">
+            <label class="form-label">Fuente principal</label>
+            <select class="form-select" id="fontFamily">
+              <option value="Inter">Inter</option>
+              <option value="Playfair Display">Playfair Display</option>
+              <option value="Roboto">Roboto</option>
+              <option value="Open Sans">Open Sans</option>
+              <option value="Lato">Lato</option>
+              <option value="Montserrat">Montserrat</option>
+              <option value="Poppins">Poppins</option>
+              <option value="Raleway">Raleway</option>
+              <option value="Source Sans Pro">Source Sans Pro</option>
+              <option value="Merriweather">Merriweather</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Fuente del título (opcional)</label>
+            <select class="form-select" id="titleFont">
+              <option value="">Igual que principal</option>
+              <option value="Playfair Display">Playfair Display</option>
+              <option value="Roboto">Roboto</option>
+              <option value="Montserrat">Montserrat</option>
+              <option value="Poppins">Poppins</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">Caja de Chat</h3>
+          <div class="form-group">
+            <label class="form-label">Diseño</label>
+            <select class="form-select" id="chatBoxDesign">
+              <option value="modern">Moderno</option>
+              <option value="classic">Clásico</option>
+              <option value="minimal">Minimal</option>
+              <option value="neon">Neón</option>
+              <option value="glass">Glass</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Color de acento</label>
+            <div class="color-picker-wrapper">
+              <input type="color" class="color-picker" id="chatBoxColor" value="#00ff8c">
+              <input type="text" class="form-input" id="chatBoxColorText" value="#00ff8c">
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">Diseño de Página</h3>
+          <div class="design-cards">
+            <div class="design-card selected" data-design="design1">
+              <div class="design-card-title">Diseño 1</div>
+              <div class="design-card-preview">Centrado</div>
+            </div>
+            <div class="design-card" data-design="design2">
+              <div class="design-card-title">Diseño 2</div>
+              <div class="design-card-preview">Izquierda</div>
+            </div>
+            <div class="design-card" data-design="design3">
+              <div class="design-card-title">Diseño 3</div>
+              <div class="design-card-preview">Derecha</div>
+            </div>
+            <div class="design-card" data-design="design4">
+              <div class="design-card-title">Diseño 4</div>
+              <div class="design-card-preview">Grid</div>
+            </div>
+            <div class="design-card" data-design="design5">
+              <div class="design-card-title">Diseño 5</div>
+              <div class="design-card-preview">Full</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn-primary" id="saveBtn">Guardar Diseño</button>
+          <button class="btn-secondary" id="continueBtn">Continuar a Prompt →</button>
+        </div>
+      </div>
+
+      <!-- Área principal -->
+      <div class="dashboard-main">
+        <div class="apps-section">
+          <div class="preview-header">
+            <h2 class="preview-title">Mis Apps</h2>
+            <button class="btn-primary" id="newAppBtn">+ Nueva App</button>
+          </div>
+          <div id="appsList" class="apps-list">
+            <p style="color: rgba(255, 255, 255, 0.5);">Cargando tus apps...</p>
+          </div>
+        </div>
+
+        <div class="preview-section">
+          <div class="preview-header">
+            <h2 class="preview-title">Vista Previa en Vivo</h2>
+            <button class="btn-secondary" id="openPreviewBtn">Abrir en nueva pestaña</button>
+          </div>
+          <div class="preview-container">
+            <iframe id="previewFrame" class="preview-frame" src="about:blank"></iframe>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">Estado</h3>
+          <div class="form-group">
+            <label class="form-label">
+              <input type="checkbox" id="isActive"> Página activa (pública)
+            </label>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 10px;">
+            URL pública: <span id="publicUrl" style="color: var(--green-main);">/myia/[tu-slug]</span>
+          </p>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <script src="js/config.js?v=20261109b"></script>
+  <script src="js/myia-dashboard.js"></script>
+
+  <!-- Modal de Autenticación -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Iniciar Sesión</h3>
+        <button class="modal-close" aria-label="Cerrar modal">×</button>
+      </div>
+      <form id="authForm"></form>
+    </div>
+  </div>
+
+  <!-- Script de autenticación -->
+  <script src="js/auth-modal.js?v=20261108"></script>
+</body>
+</html>

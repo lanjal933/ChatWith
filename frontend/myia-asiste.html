@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatWith - Plan Asiste</title>
+  <script src="/js/config.js?v=20261109b"></script>
+  <script src="/js/markdown-renderer.js?v=20261109s"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #0d0d0d; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    #loading { text-align: center; color: #00ff88; padding: 20px; }
+    #chat-container { width: 100%; height: 100vh; background: #0d0d0d; display: none; flex-direction: column; }
+    .chat-header { padding: 16px 20px; background: #1a1a1a; border-bottom: 1px solid #333; display: flex; align-items: center; gap: 12px; }
+    .chat-header .navbar-auth { margin-left: auto; }
+    .chat-header .navbar-auth-btn { padding: 8px 16px; background: #00ff88; color: #000; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+    .chat-header .navbar-auth-btn:hover { background: #00cc6a; }
+    .chat-header .navbar-dropdown { position: absolute; top: 60px; right: 20px; background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 8px; min-width: 200px; display: none !important; z-index: 1000; }
+    .chat-header .navbar-dropdown.active { display: block !important; }
+    .chat-header .navbar-dropdown-item { padding: 8px 12px; background: none; border: none; color: #fff; cursor: pointer; text-align: left; width: 100%; font-size: 0.9rem; }
+    .chat-header .navbar-dropdown-item:hover { background: #333; }
+    .chat-header .navbar-dropdown-logout { color: #ff6b6b; }
+    .chat-avatar { width: 48px; height: 48px; border-radius: 50%; background: #00ff88; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; overflow: hidden; flex-shrink: 0; }
+    .chat-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .chat-header-info { flex: 1; min-width: 0; }
+    .chat-header-name { font-size: 1.1rem; font-weight: 600; color: #fff; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chat-header-subtitle { font-size: 0.85rem; color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chat-messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .message { max-width: 75%; padding: 12px 18px; border-radius: 12px; font-size: 1rem; line-height: 1.5; word-wrap: break-word; }
+    .message-bot { align-self: flex-start; background: #00ff88; color: #000; border-bottom-left-radius: 4px; }
+    .message-user { align-self: flex-end; background: #333333; color: #fff; border-bottom-right-radius: 4px; }
+    .typing-indicator { display: flex; gap: 4px; padding: 12px 18px; align-self: flex-start; background: #00ff88; border-radius: 12px; border-bottom-left-radius: 4px; }
+    .typing-indicator span { width: 8px; height: 8px; background: #000; border-radius: 50%; animation: typing 1.4s infinite ease-in-out; }
+    .typing-indicator span:nth-child(1) { animation-delay: 0s; }
+    .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typing {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-8px); }
+    }
+    .chat-input { padding: 16px 20px; background: #1a1a1a; border-top: 1px solid #333; display: flex; gap: 12px; }
+    .chat-input input { flex: 1; padding: 14px 20px; background: #0d0d0d; border: 1px solid #333; border-radius: 24px; color: #fff; font-size: 1rem; }
+    .chat-input input:focus { outline: none; border-color: #00ff88; }
+    .chat-input button { width: 52px; height: 52px; border-radius: 50%; background: #00ff88; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: #000; transition: background 0.2s; }
+    .chat-input button:hover { background: #00cc6a; }
+    .chat-input button:active { transform: scale(0.95); }
+    .chat-input button:disabled { background: #555; cursor: not-allowed; }
+    .theme-light { background: #f5f5f5; }
+    .theme-light .chat-header { background: #fff; border-color: #ddd; }
+    .theme-light .chat-header-name { color: #000; }
+    .theme-light .chat-header-subtitle { color: #666; }
+    .theme-light .chat-input { background: #fff; border-color: #ddd; }
+    .theme-light .chat-input input { background: #f5f5f5; border-color: #ddd; color: #000; }
+    .theme-light .message-bot { background: #e0e0e0; color: #000; }
+    .theme-light .message-user { background: #0066cc; color: #fff; }
+    .theme-light .typing-indicator { background: #e0e0e0; }
+    .theme-light .typing-indicator span { background: #000; }
+    
+    /* Markdown styles */
+    .message-bot strong { font-weight: 700; }
+    .message-bot em { font-style: italic; }
+    .message-bot code { background: rgba(0,0,0,0.2); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+    .message-bot pre { background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; overflow-x: auto; }
+    .message-bot pre code { background: none; padding: 0; }
+    .message-bot a { color: inherit; text-decoration: underline; }
+    .message-bot img { max-width: 100%; border-radius: 8px; margin: 8px 0; display: block; }
+    .message-bot img.error { background: #333; color: #fff; padding: 20px; text-align: center; }
+    .message-bot ul, .message-bot ol { margin: 8px 0; padding-left: 20px; }
+    .message-bot li { margin: 4px 0; }
+    .message-bot h1, .message-bot h2, .message-bot h3 { margin: 12px 0 8px 0; }
+    .message-bot h1 { font-size: 1.4em; }
+    .message-bot h2 { font-size: 1.2em; }
+    .message-bot h3 { font-size: 1.1em; }
+    
+    /* Info boxes */
+    .info-box { padding: 12px 16px; border-radius: 8px; margin: 8px 0; display: flex; align-items: flex-start; gap: 12px; }
+    .info-icon { font-weight: bold; font-size: 0.9em; flex-shrink: 0; }
+    .info-content { flex: 1; }
+    .info-info { background: rgba(0, 100, 255, 0.2); border-left: 4px solid #0066ff; }
+    .info-success { background: rgba(0, 200, 100, 0.2); border-left: 4px solid #00c864; }
+    .info-warning { background: rgba(255, 180, 0, 0.2); border-left: 4px solid #ffb400; }
+    .info-error { background: rgba(255, 80, 80, 0.2); border-left: 4px solid #ff5050; }
+    .info-tip { background: rgba(150, 100, 255, 0.2); border-left: 4px solid #9664ff; }
+    
+    /* WhatsApp button */
+    .whatsapp-button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: #25D366; color: white; text-decoration: none; border-radius: 8px; margin: 8px 0; font-weight: 500; }
+    .whatsapp-button:hover { background: #20bd5a; }
+    
+    /* Plan cards */
+    .plan-card { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 16px; margin: 12px 0; }
+    .plan-highlight { background: rgba(0, 255, 136, 0.15); border: 2px solid #00ff88; }
+    .plan-header { margin-bottom: 12px; }
+    .plan-name { font-size: 1.2em; font-weight: 600; }
+    .plan-price { font-size: 1.1em; font-weight: 700; margin-top: 4px; }
+    .plan-features { list-style: none; padding: 0; margin: 0; }
+    .plan-features li { padding: 4px 0; }
+    
+    /* Chart container */
+    .chart-container { margin: 12px 0; }
+    .chart-container canvas { max-width: 100%; }
+
+    /* Color boxes */
+    .color-box { padding: 16px; margin: 12px 0; border-radius: 4px; }
+
+    /* Action buttons and links */
+    .action-button, .action-link { display: inline-block; padding: 12px 24px; border-radius: 8px; text-decoration: none; margin: 8px 4px; font-weight: 600; }
+    .action-button { background: #25D366; color: white; }
+    .action-button:hover { background: #20bd5a; }
+
+    /* Modal styles */
+    .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.8); align-items: center; justify-content: center; padding: 20px; z-index: 2000; }
+    .modal.active { display: flex; }
+    .modal-content { background: rgba(16, 16, 16, 0.95); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 32px; max-width: 450px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .modal-title { font-size: 1.5rem; font-weight: 700; color: white; }
+    .modal-close { background: none; color: rgba(255, 255, 255, 0.5); font-size: 1.5rem; padding: 8px; transition: color 0.3s ease; border: none; cursor: pointer; }
+    .modal-close:hover { color: #00ff8c; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; margin-bottom: 8px; color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; }
+    .form-group input { width: 100%; padding: 12px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; color: white; font-size: 0.95rem; transition: all 0.3s ease; }
+    .form-group input:focus { outline: none; border-color: #00ff8c; background: rgba(255, 255, 255, 0.1); }
+    .form-group input::placeholder { color: rgba(255, 255, 255, 0.3); }
+    .form-error { color: #ff4444; font-size: 0.85rem; margin-top: 4px; display: none; }
+    .btn { padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; font-size: 0.95rem; }
+    .btn-primary { background: #00ff8c; color: black; }
+    .btn-primary:hover { background: #00e67a; transform: translateY(-1px); }
+    .btn-full { width: 100%; }
+    .auth-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+    .auth-tab { flex: 1; padding: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; color: rgba(255, 255, 255, 0.7); cursor: pointer; transition: all 0.3s ease; font-size: 0.85rem; }
+    .auth-tab.active { background: rgba(0, 255, 140, 0.1); border-color: #00ff8c; color: #00ff8c; }
+    .auth-tab-content { display: none; }
+    .auth-tab-content:first-child { display: block; }
+    .action-link { background: rgba(255, 255, 255, 0.1); color: #00ff88; border: 1px solid #00ff88; }
+    .action-link:hover { background: rgba(0, 255, 136, 0.1); }
+    
+    /* Responsive para tablets */
+    @media (max-width: 1024px) {
+      #chat-container { max-width: 100%; }
+      .message { max-width: 80%; }
+    }
+    
+    /* Responsive para móviles */
+    @media (max-width: 768px) {
+      #chat-container { max-width: 100%; height: 100vh; }
+      .chat-header { padding: 12px 16px; }
+      .chat-avatar { width: 40px; height: 40px; font-size: 1.2rem; }
+      .chat-header-name { font-size: 1rem; }
+      .chat-header-subtitle { font-size: 0.75rem; }
+      .chat-messages { padding: 16px; }
+      .message { max-width: 85%; padding: 10px 14px; font-size: 0.95rem; }
+      .chat-input { padding: 12px 16px; }
+      .chat-input input { padding: 12px 16px; font-size: 0.95rem; }
+      .chat-input button { width: 44px; height: 44px; font-size: 1.1rem; }
+    }
+    
+    /* Responsive para móviles pequeños */
+    @media (max-width: 480px) {
+      .chat-header { padding: 10px 12px; }
+      .chat-avatar { width: 36px; height: 36px; font-size: 1rem; }
+      .chat-header-name { font-size: 0.95rem; }
+      .chat-header-subtitle { font-size: 0.7rem; }
+      .chat-messages { padding: 12px; gap: 10px; }
+      .message { max-width: 90%; padding: 10px 12px; font-size: 0.9rem; }
+      .chat-input { padding: 10px 12px; gap: 10px; }
+      .chat-input input { padding: 10px 14px; font-size: 0.9rem; }
+      .chat-input button { width: 40px; height: 40px; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading"><p>Cargando chat...</p></div>
+  <div id="chat-container">
+    <div class="chat-header">
+      <div class="chat-avatar" id="chatAvatar">🤖</div>
+      <div class="chat-header-info">
+        <div class="chat-header-name" id="chatBotName">Asistente</div>
+        <div class="chat-header-subtitle" id="chatSubtitle">Plan Asiste</div>
+      </div>
+      <div class="navbar-auth">
+        <button id="authBtn" class="navbar-auth-btn" aria-label="Cuenta de usuario">Account</button>
+        <div id="authDropdown" class="navbar-dropdown" role="menu" aria-label="Menú de cuenta">
+          <div id="userEmailDisplay" class="navbar-dropdown-item" style="cursor: default; font-weight: 500;"></div>
+          <button id="logoutBtn" class="navbar-dropdown-item navbar-dropdown-logout">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message message-bot" id="welcomeMessage">¡Hola! ¿En qué puedo ayudarte hoy?</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="messageInput" placeholder="Escribe un mensaje...">
+      <button id="sendButton">➤</button>
+    </div>
+  </div>
+
+  <!-- Modal de Autenticación -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Iniciar Sesión</h3>
+        <button class="modal-close" aria-label="Cerrar modal">×</button>
+      </div>
+      <form id="authForm"></form>
+    </div>
+  </div>
+
+  <script src="/js/myia-chat.js?v=20261109s"></script>
+  <script src="/js/auth-modal-v2.js?v=20261108"></script>
+  <script src="js/chatwith-visit.js?v=20261203a" defer></script>
+</body>
+</html>

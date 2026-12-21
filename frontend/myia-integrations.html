@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/chatwith-consent.js?v=20261109b"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Integraciones - ChatWith</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6.5">
+  <script src="js/config.js?v=20261109b"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2306070a'/%3E%3Cpath d='M9 10.5h14a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6.2L12 25v-3.5H9A2.5 2.5 0 0 1 6.5 19v-6A2.5 2.5 0 0 1 9 10.5Z' fill='%233cf29b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/chatwith-app.css?v=20261109h">
+  <script src="js/chatwith-shell.js?v=20261203a" defer></script>
+  <script src="js/chatwith-auth.js?v=20261109s" data-require-login></script>
+  <script src="js/chatwith-assist.js?v=20261109h" defer></script>
+</head>
+<body>
+  <div class="integrations-container">
+    <!-- Header Section -->
+    <div class="integrations-header">
+      <div class="header-top">
+        <div class="header-left">
+          <div class="header-title-row">
+            <h1 class="integrations-title">Integraciones de ChatWith</h1>
+            <span class="guide-badge">GUÍA DE INTEGRACIÓN</span>
+          </div>
+          <p class="integrations-subtitle">Pasos para conectar y potenciar tu negocio con ChatWith</p>
+        </div>
+        <div class="header-right">
+          <div class="navbar-auth">
+            <button id="authBtn" class="navbar-auth-btn" aria-label="Cuenta de usuario">Account</button>
+            <div id="authDropdown" class="navbar-dropdown" role="menu" aria-label="Menú de cuenta">
+              <div id="userEmailDisplay" class="navbar-dropdown-item" style="cursor: default; font-weight: 500;"></div>
+              <button id="logoutBtn" class="navbar-dropdown-item navbar-dropdown-logout">Cerrar sesión</button>
+            </div>
+          </div>
+          <button class="header-action-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            Buscar
+          </button>
+          <button class="header-action-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="9.09" y1="9" x2="14.91" y2="15"></line>
+            </svg>
+            ¿Cómo funciona?
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Section -->
+    <div class="progress-section">
+      <div class="progress-header">
+        <span class="progress-label">Progreso de integraciones</span>
+        <span class="progress-value" id="progressValue">0 de 4 completadas (0%)</span>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Guide Section -->
+    <div class="guide-section">
+      <h2 class="section-title">Integraciones guía</h2>
+      <div class="guide-cards-container">
+        
+        <!-- Google Sheets Card -->
+        <div class="guide-card" id="sheetsCard">
+          <div class="guide-card-header">
+            <div class="guide-card-left">
+              <div class="guide-step-number">1</div>
+              <h3 class="guide-card-title">Conectar Google Sheets</h3>
+              <p class="guide-card-description">Configura tu base de datos de clientes y hojas de cálculo para que el agente pueda acceder a la información.</p>
+            </div>
+            <div class="guide-card-status inactive" id="sheetsStatus">SIN CONECTAR</div>
+          </div>
+          <div class="guide-card-content">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Sheet ID de base de datos</label>
+                <input type="text" class="form-input" id="databaseSheetId" placeholder="Ej: 1AbCdeFGhIJkLmNopQRsTuvWXyz123456789">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Indicaciones para la IA</label>
+                <input type="text" class="form-input" id="sheetsPrompt" placeholder="Describe cómo usar este sheet">
+              </div>
+            </div>
+            <div class="guide-card-actions">
+              <button class="btn-secondary">Descargar plantilla</button>
+              <button class="btn-primary" onclick="saveSheetsConfig()">Guardar configuración</button>
+            </div>
+            
+            <!-- Help Accordion -->
+            <div class="help-accordion">
+              <div class="help-accordion-header" onclick="toggleHelp(this)">
+                <div class="help-accordion-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                  ¿Cómo Funciona?
+                </div>
+                <span class="help-accordion-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="help-accordion-content">
+                <div class="help-content">
+                  <h3>¿Para qué sirve?</h3>
+                  <p>Permite configurar hojas de cálculo que el agente puede utilizar como fuente de información o para registrar datos. Esta integración es fundamental para que el agente pueda acceder a datos actualizados de tu negocio, como información de clientes, historial de interacciones, inventario, o cualquier otra información que necesites que maneje.</p>
+                  
+                  <h4>Sheet ID de la base de datos</h4>
+                  <p><strong>¿Qué tenés que ingresar?</strong><br>El identificador único de la hoja de cálculo de Google Sheets que funcionará como base de datos. No ingreses la URL completa, solo el ID.</p>
+                  
+                  <p><strong>Cómo encontrar el Sheet ID:</strong></p>
+                  <ol>
+                    <li><strong>Paso 1:</strong> Descarga la plantilla de base de datos usando el botón "Descargar plantilla"</li>
+                    <li><strong>Paso 2:</strong> Desde tu Google Drive, crea un nuevo Google Sheet</li>
+                    <li><strong>Paso 3:</strong> Copia el contenido de la plantilla descargada y pégalo en tu nuevo Sheet</li>
+                    <li><strong>Paso 4:</strong> Abre el Sheet y mirá la URL en tu navegador</li>
+                    <li><strong>Paso 5:</strong> La URL tiene este formato: <code>https://docs.google.com/spreadsheets/d/SHEET_ID/edit</code></li>
+                    <li><strong>Paso 6:</strong> Copiá solo el texto que aparece entre <code>/d/</code> y <code>/edit</code></li>
+                  </ol>
+                  
+                  <div class="help-example">
+                    <div class="help-example-title">Ejemplo:</div>
+                    <p><strong>URL completa:</strong><br><code>https://docs.google.com/spreadsheets/d/1AbCdeFGhIJkLmNopQRsTuvWXyz123456789/edit</code></p>
+                    <p><strong>Sheet ID a ingresar:</strong><br><code>1AbCdeFGhIJkLmNopQRsTuvWXyz123456789</code></p>
+                  </div>
+                  
+                  <h4>Indicaciones para la IA</h4>
+                  <p>En este campo describí cómo debe utilizar el agente la información del Sheet. Por ejemplo: "Usar este Sheet para consultar información de clientes, verificar disponibilidad de productos y registrar nuevas ventas".</p>
+                  
+                  <h4>Permisos necesarios</h4>
+                  <p>Asegúrate de que la cuenta de Google que conectes tenga permisos de lectura y escritura en el Sheet. Si el Sheet es compartido con tu cuenta de correo, verifica que los permisos estén configurados correctamente.</p>
+                  
+                  <h4>Estructura recomendada del Sheet</h4>
+                  <p>La plantilla incluye hojas predefinidas como "Clientes", "Productos", "Ventas". Podés agregar más hojas según tus necesidades. Cada hoja debe tener encabezados en la primera fila para que el agente pueda identificar las columnas correctamente.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Calendar Card -->
+        <div class="guide-card" id="calendarCard">
+          <div class="guide-card-header">
+            <div class="guide-card-left">
+              <div class="guide-step-number">2</div>
+              <h3 class="guide-card-title">Conectar Google Calendar</h3>
+              <p class="guide-card-description">Configura el calendario para que el agente pueda agendar citas y verificar disponibilidad.</p>
+            </div>
+            <div class="guide-card-status inactive" id="calendarStatus">SIN CONECTAR</div>
+          </div>
+          <div class="guide-card-content">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Calendar ID</label>
+                <input type="text" class="form-input" id="calendarId" placeholder="primary o ID específico">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Duración predeterminada</label>
+                <select class="form-input" id="calendarDuration">
+                  <option value="15">15 minutos</option>
+                  <option value="30">30 minutos</option>
+                  <option value="45">45 minutos</option>
+                  <option value="60">60 minutos</option>
+                </select>
+              </div>
+            </div>
+            <div class="guide-card-actions">
+              <button class="btn-primary" onclick="saveCalendarConfig()">Guardar configuración</button>
+            </div>
+            
+            <!-- Help Accordion -->
+            <div class="help-accordion">
+              <div class="help-accordion-header" onclick="toggleHelp(this)">
+                <div class="help-accordion-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                  ¿Cómo Funciona?
+                </div>
+                <span class="help-accordion-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="help-accordion-content">
+                <div class="help-content">
+                  <h3>¿Para qué sirve?</h3>
+                  <p>Permite configurar el calendario que utilizará el agente para gestionar citas, verificar disponibilidad y agendar reuniones automáticamente. Esta integración es esencial para negocios que requieren programación de citas, como consultorios, salones de belleza, gimnasios, servicios profesionales, o cualquier negocio que necesite gestionar reservas.</p>
+                  
+                  <h4>Calendar ID</h4>
+                  <p><strong>¿Qué tenés que ingresar?</strong><br>El identificador único de tu calendario de Google Calendar.</p>
+                  
+                  <p><strong>Opciones disponibles:</strong></p>
+                  <ul>
+                    <li><strong>primary:</strong> Usá esta palabra clave para conectar tu calendario principal de Google Calendar</li>
+                    <li><strong>ID específico:</strong> Si querés conectar un calendario diferente al principal, ingresá su ID específico</li>
+                  </ul>
+                  
+                  <p><strong>Cómo encontrar el Calendar ID específico:</strong></p>
+                  <ol>
+                    <li><strong>Paso 1:</strong> Abre Google Calendar en tu navegador</li>
+                    <li><strong>Paso 2:</strong> En el panel izquierdo, hacé clic en el ícono de engranaje junto al calendario que querés conectar</li>
+                    <li><strong>Paso 3:</strong> Seleccioná "Configuración y compartir"</li>
+                    <li><strong>Paso 4:</strong> Desplazate hasta la sección "Integrar calendario"</li>
+                    <li><strong>Paso 5:</strong> Copiá el ID del calendario que aparece en esa sección</li>
+                  </ol>
+                  
+                  <div class="help-example">
+                    <div class="help-example-title">Ejemplo:</div>
+                    <p><strong>Para calendario principal:</strong><br><code>primary</code></p>
+                    <p><strong>Para calendario específico:</strong><br><code>abcd1234efgh5678@group.calendar.google.com</code></p>
+                  </div>
+                  
+                  <h4>Duración predeterminada</h4>
+                  <p>Seleccioná la duración estándar de las citas que el agente agendará. Esta duración se usará como valor predeterminado cuando el agente cree nuevos eventos en el calendario. Podés elegir entre 15, 30, 45 o 60 minutos según tus necesidades.</p>
+                  
+                  <h4>Permisos necesarios</h4>
+                  <p>La cuenta de Google que conectes debe tener permisos de lectura y escritura en el calendario. Asegúrate de que el calendario esté compartido con tu cuenta o que seas el propietario del mismo.</p>
+                  
+                  <h4>Detección de conflictos</h4>
+                  <p>El agente verificará automáticamente si ya existe un evento en el horario solicitado antes de agendar una nueva cita. Si hay un conflicto, el agente sugerirá horarios alternativos disponibles.</p>
+                  
+                  <h4>Zona horaria</h4>
+                  <p>El agente utilizará la zona horaria configurada en tu Google Calendar. Asegúrate de que esté configurada correctamente para evitar confusiones con los horarios de las citas.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resúmenes automáticos (antes: Gmail del usuario) -->
+        <div class="guide-card" id="gmailCard">
+          <div class="guide-card-header">
+            <div class="guide-card-left">
+              <div class="guide-step-number">3</div>
+              <h3 class="guide-card-title">Resúmenes automáticos por email</h3>
+              <p class="guide-card-description">Te mandamos un resumen de lo que preguntaron tus clientes: lo más consultado, lo que el asistente no supo responder y tus mensajes del mes.</p>
+            </div>
+            <div class="guide-card-status active" id="gmailStatus">INCLUIDO</div>
+          </div>
+          <div class="guide-card-content">
+            <p class="form-hint">No tenés que conectar nada: los envía ChatWith a tu email (no usamos tu Gmail). Llegan una vez por semana y desde el panel de tu asistente podés pasarlos a diarios, cambiar el email o apagarlos.</p>
+          </div>
+        </div>
+
+        <!-- AI Functions Card -->
+        <div class="guide-card" id="functionsCard">
+          <div class="guide-card-header">
+            <div class="guide-card-left">
+              <div class="guide-step-number">4</div>
+              <h3 class="guide-card-title">Configurar funciones de la IA</h3>
+              <p class="guide-card-description">Define las tareas específicas que puede realizar el agente de IA.</p>
+            </div>
+            <div class="guide-card-status inactive" id="functionsStatus">SIN CONECTAR</div>
+          </div>
+          <div class="guide-card-content">
+            <div class="form-group">
+              <label class="form-label">Funciones disponibles</label>
+              <textarea class="form-input" id="functionsPrompt" rows="4" placeholder="Describe las funciones que puede realizar el agente..."></textarea>
+            </div>
+            <div class="guide-card-actions">
+              <button class="btn-primary" onclick="saveFunctionsConfig()">Guardar configuración</button>
+            </div>
+            
+            <!-- Help Accordion -->
+            <div class="help-accordion">
+              <div class="help-accordion-header" onclick="toggleHelp(this)">
+                <div class="help-accordion-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                  ¿Cómo Funciona?
+                </div>
+                <span class="help-accordion-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="help-accordion-content">
+                <div class="help-content">
+                  <h3>¿Para qué sirve?</h3>
+                  <p>Define las funciones específicas y tareas concretas que puede realizar el agente de IA. Esta es la sección más importante de la configuración, ya que aquí determinás el alcance y los límites de las acciones que el agente puede ejecutar. Una configuración clara y precisa es fundamental para que el agente funcione correctamente y evite realizar acciones no deseadas.</p>
+                  
+                  <h4>Funciones disponibles</h4>
+                  <p><strong>¿Qué tenés que ingresar?</strong><br>Una descripción detallada de las tareas que el agente puede realizar, las condiciones bajo las cuales debe hacerlo, los límites que debe respetar, y cualquier otra instrucción relevante para su comportamiento.</p>
+                  
+                  <h4>Estructura recomendada de las funciones</h4>
+                  <p>Organizá tu descripción en secciones claras para facilitar la comprensión del agente:</p>
+                  
+                  <p><strong>1. Funciones principales:</strong><br>Describí las tareas principales que el agente puede realizar. Por ejemplo:</p>
+                  <ul>
+                    <li>Responder consultas sobre productos y servicios</li>
+                    <li>Agendar y gestionar citas en el calendario</li>
+                    <li>Consultar y actualizar información en Google Sheets</li>
+                    <li>Enviar correos de confirmación</li>
+                  </ul>
+                  
+                  <p><strong>2. Condiciones de ejecución:</strong><br>Define cuándo debe realizar cada acción:</p>
+                  <ul>
+                    <li>Solo agendar citas cuando el cliente confirme fecha y hora</li>
+                    <li>Consultar el Sheet solo cuando se solicite información específica</li>
+                    <li>Enviar correos solo después de confirmar una acción importante</li>
+                  </ul>
+                  
+                  <p><strong>3. Límites y restricciones:</strong><br>Establece claramente qué NO debe hacer:</p>
+                  <ul>
+                    <li>No inventar precios o información no disponible</li>
+                    <li>No prometer resultados sin verificar disponibilidad</li>
+                    <li>No compartir información confidencial sin autorización</li>
+                    <li>No realizar acciones que requieran aprobación humana</li>
+                  </ul>
+                  
+                  <p><strong>4. Procedimientos específicos:</strong><br>Describe paso a paso cómo debe realizar tareas complejas:</p>
+                  <ul>
+                    <li>Para agendar una cita: verificar disponibilidad → confirmar con cliente → crear evento → enviar confirmación</li>
+                    <li>Para consultar productos: buscar en Sheet → verificar stock → informar disponibilidad</li>
+                  </ul>
+                  
+                  <div class="help-example">
+                    <div class="help-example-title">Ejemplo para un negocio de servicios:</div>
+                    <p>El agente debe responder consultas sobre los servicios del negocio utilizando la información disponible en Google Sheets. Puede ayudar a los clientes a solicitar citas, consultar la disponibilidad del calendario y registrar reservas cuando los permisos correspondientes estén habilitados. Antes de crear una cita, debe verificar la disponibilidad en Google Calendar, confirmar la fecha, el horario y los datos necesarios con el cliente. No debe asegurar que una reserva está confirmada hasta comprobar que se registró correctamente en el calendario. Si no dispone de información suficiente, debe reconocerlo y solicitar los datos que faltan o derivar la consulta a una persona responsable. No debe inventar precios, disponibilidad, políticas comerciales ni resultados de acciones que no haya ejecutado.</p>
+                  </div>
+                  
+                  <h4>Adaptá las funciones a tu tipo de negocio</h4>
+                  <p><strong>Comercio:</strong> Consultas sobre productos, características, precios y disponibilidad, siempre que esa información esté conectada en Google Sheets. No debe procesar pagos ni gestionar inventario sin confirmación.</p>
+                  
+                  <p><strong>Estudio profesional:</strong> Información sobre servicios, recepción de consultas y gestión de citas. Puede verificar disponibilidad y agendar reuniones, pero no debe modificar información confidencial sin autorización.</p>
+                  
+                  <p><strong>Agencia:</strong> Explicación de servicios, calificación inicial de prospectos y registro de solicitudes. Puede capturar información básica pero no debe comprometer recursos sin aprobación.</p>
+                  
+                  <p><strong>Empresa con atención posventa:</strong> Orientación sobre procedimientos, recopilación de información y derivación de incidencias. Puede proporcionar soluciones básicas pero debe derivar problemas complejos a personal especializado.</p>
+                  
+                  <h4>Importante sobre permisos</h4>
+                  <p>No incluyas funciones que tu plan o tus integraciones no permitan ejecutar. Escribir una instrucción en este campo no habilita automáticamente una conexión ni concede permisos adicionales. Las funciones deben estar alineadas con las integraciones que hayas configurado (Google Sheets, Calendar, Gmail).</p>
+                  
+                  <h4>Revisión y pruebas</h4>
+                  <p>Después de configurar las funciones, realizá pruebas con diferentes escenarios para verificar que el agente se comporta como esperás. Ajustá las instrucciones según sea necesario para mejorar su precisión y efectividad.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Suggested Integrations Section -->
+    <div class="suggested-section">
+      <h2 class="section-title">Integraciones sugeridas y adicionales</h2>
+      <div class="suggested-grid">
+        
+        <div class="suggested-card">
+          <div class="suggested-card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </div>
+          <h3 class="suggested-card-title">Imágenes Markdown</h3>
+          <p class="suggested-card-subtitle">Sube imágenes que el agente puede mostrar en respuestas.</p>
+          
+          <!-- Configuración real para Imágenes Markdown -->
+          <div class="markdown-images-config">
+            <div class="form-group">
+              <label class="form-label">Nombre de referencia</label>
+              <input type="text" class="form-input" id="imageName1" placeholder="Ej: logo_empresa">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Descripción para la IA</label>
+              <input type="text" class="form-input" id="imageDesc1" placeholder="Ej: Logo oficial de la empresa">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subir imagen</label>
+              <div class="file-upload">
+                <input type="file" id="imageFile1" accept="image/*" onchange="handleImageUpload(this)">
+                <div class="file-upload-content">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  <p class="file-upload-text">Arrastra o haz clic para subir</p>
+                </div>
+              </div>
+            </div>
+            <button class="suggested-card-action" onclick="saveImageConfig()">
+              Guardar imagen
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="integrations-footer">
+      <button class="btn-secondary" id="backBtn">← Volver al Prompt</button>
+      <button class="btn-primary" id="continueBtn">Ver Resumen y Crear →</button>
+    </div>
+  </div>
+
+  <script src="js/config.js?v=20261109b"></script>
+  <script src="js/main.js?v=20261109s"></script>
+
+  <!-- Modal de Autenticación -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Iniciar Sesión</h3>
+        <button class="modal-close" aria-label="Cerrar modal">×</button>
+      </div>
+      <form id="authForm"></form>
+    </div>
+  </div>
+
+  <!-- Script de autenticación -->
+  <script src="js/auth-modal.js?v=20261108"></script>
+
+  <script>
+    // Toggle help accordion
+    function toggleHelp(header) {
+      const content = header.nextElementSibling;
+      const icon = header.querySelector('.help-accordion-icon');
+      content.classList.toggle('open');
+      icon.classList.toggle('open');
+    }
+
+    // Save configuration functions
+    function saveSheetsConfig() {
+      const sheetId = document.getElementById('databaseSheetId').value;
+      if (sheetId) {
+        updateStatus('sheetsStatus', 'active', 'ACTIVADO');
+        updateProgress();
+      }
+    }
+
+    function saveCalendarConfig() {
+      const calendarId = document.getElementById('calendarId').value;
+      if (calendarId) {
+        updateStatus('calendarStatus', 'active', 'ACTIVADO');
+        updateProgress();
+      }
+    }
+
+    function saveFunctionsConfig() {
+      const functions = document.getElementById('functionsPrompt').value;
+      if (functions) {
+        updateStatus('functionsStatus', 'active', 'ACTIVADO');
+        updateProgress();
+      }
+    }
+
+    // Handle image upload
+    function handleImageUpload(input) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+          // Store the image data (in a real app, this would be uploaded to a server)
+          const imageData = e.target.result;
+          console.log('Imagen cargada:', file.name);
+          
+          // Show success feedback
+          const uploadText = input.parentElement.querySelector('.file-upload-text');
+          uploadText.textContent = 'Imagen cargada: ' + file.name;
+          uploadText.style.color = '#000000';
+          uploadText.style.fontWeight = '700';
+        };
+        
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Save image configuration
+    function saveImageConfig() {
+      const imageName = document.getElementById('imageName1').value;
+      const imageDesc = document.getElementById('imageDesc1').value;
+      const imageFile = document.getElementById('imageFile1').files[0];
+      
+      if (imageName && imageDesc && imageFile) {
+        // Save to localStorage (in a real app, this would be sent to the backend)
+        const imageConfig = {
+          name: imageName,
+          description: imageDesc,
+          fileName: imageFile.name
+        };
+        
+        let savedImages = JSON.parse(localStorage.getItem('markdownImages') || '[]');
+        savedImages.push(imageConfig);
+        localStorage.setItem('markdownImages', JSON.stringify(savedImages));
+        
+        alert('Imagen guardada correctamente: ' + imageName);
+        
+        // Clear form
+        document.getElementById('imageName1').value = '';
+        document.getElementById('imageDesc1').value = '';
+        document.getElementById('imageFile1').value = '';
+        document.querySelector('.file-upload-text').textContent = 'Arrastra o haz clic para subir';
+      } else {
+        alert('Por favor, completa todos los campos y sube una imagen.');
+      }
+    }
+
+    function updateStatus(elementId, statusClass, text) {
+      const element = document.getElementById(elementId);
+      element.className = `guide-card-status ${statusClass}`;
+      element.textContent = text;
+    }
+
+    function updateProgress() {
+      const statuses = document.querySelectorAll('.guide-card-status.active');
+      const total = document.querySelectorAll('.guide-card-status').length;
+      const completed = statuses.length;
+      const percentage = Math.round((completed / total) * 100);
+      
+      document.getElementById('progressValue').textContent = `${completed} de ${total} completadas (${percentage}%)`;
+      document.getElementById('progressBar').style.width = `${percentage}%`;
+    }
+
+    // Navigation
+    document.getElementById('backBtn').addEventListener('click', () => {
+      window.location.href = 'myia-prompt.html';
+    });
+
+    document.getElementById('continueBtn').addEventListener('click', () => {
+      window.location.href = 'myia-oauth.html';
+    });
+  </script>
+  <script src="js/chatwith-google-setup.js?v=20261110a"></script>
+  <script src="js/chatwith-images.js?v=20261110a"></script>
+</body>
+</html>
+

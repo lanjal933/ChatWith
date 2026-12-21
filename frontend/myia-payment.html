@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/chatwith-consent.js?v=20261109b"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pago - ChatWith</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=7.1">
+  <script src="js/config.js?v=20261109b"></script>
+<!-- Tapfiliate (afiliados): solo si la persona acepta las cookies -->
+  <script>window.ChatWithConsent && window.ChatWithConsent.loadAffiliates();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2306070a'/%3E%3Cpath d='M9 10.5h14a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6.2L12 25v-3.5H9A2.5 2.5 0 0 1 6.5 19v-6A2.5 2.5 0 0 1 9 10.5Z' fill='%233cf29b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/chatwith-app.css?v=20261109h">
+  <script src="js/chatwith-shell.js?v=20261203a" defer></script>
+  <script src="js/chatwith-auth.js?v=20261109s" data-require-login></script>
+  <script src="js/chatwith-assist.js?v=20261109h" defer></script>
+</head>
+<body>
+  <div class="payment-container">
+    <div class="payment-header">
+      <div class="header-left">
+        <div class="header-title-row">
+          <h1 class="payment-title">Completa tu Pago</h1>
+          <span class="guide-badge">PAGO</span>
+        </div>
+        <p class="payment-subtitle">Finaliza la configuración de tu automatización procesando el pago.</p>
+      </div>
+      <div class="header-right">
+        <div class="navbar-auth">
+          <button id="authBtn" class="navbar-auth-btn" aria-label="Cuenta de usuario">Account</button>
+          <div id="authDropdown" class="navbar-dropdown" role="menu" aria-label="Menú de cuenta">
+            <div id="userEmailDisplay" class="navbar-dropdown-item" style="cursor: default; font-weight: 500;"></div>
+            <button id="logoutBtn" class="navbar-dropdown-item navbar-dropdown-logout">Cerrar sesión</button>
+          </div>
+        </div>
+        <a href="myia-plans.html" class="btn-secondary" style="margin-left: auto;">← Volver a Planes</a>
+      </div>
+    </div>
+
+    <div class="payment-card">
+      <div class="plan-info" id="planInfo">
+        <h3 id="planName">Cargando...</h3>
+        <p>Precio: <span id="implementationPrice">-</span></p>
+        <p>Total: <span id="monthlyPrice">-</span></p>
+        <p>Modelo de IA: <span id="aiModel">-</span></p>
+        <p>Límite de mensajes: <span id="tokenLimit">-</span></p>
+        <div class="currency-toggle" id="currencySwitch" role="group" aria-label="Moneda">
+          <button type="button" class="currency-toggle__opt is-active" data-currency="USD" aria-pressed="true">USD</button>
+          <button type="button" class="currency-toggle__opt" data-currency="ARS" aria-pressed="false">Pesos (ARS)</button>
+        </div>
+        <p class="form-hint" id="currencyNote" hidden></p>
+      </div>
+
+      <!-- Pesos argentinos: Mercado Pago -->
+      <div id="mpBlock">
+        <div class="form-group">
+          <label for="payerEmail" class="form-label">Email para la suscripción</label>
+          <input type="email" id="payerEmail" class="form-input" placeholder="tu@email.com" required>
+          <p class="form-hint">Este email se usará para tu suscripción de Mercado Pago</p>
+        </div>
+
+        <button class="mercadopago-btn" id="mercadopagoBtn">
+          <svg class="mp-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Pagar con Mercado Pago
+        </button>
+
+        <p class="note">Te llevamos a Mercado Pago para pagar de forma segura. Al volver, tu suscripción queda registrada en <a href="cuenta.html">Mi cuenta</a>.</p>
+      </div>
+
+      <!-- Dólares: PayPal, sin salir de la página -->
+      <div id="paypalBlock" hidden>
+        <div id="paypalButtons"></div>
+        <p class="form-hint" id="paypalMsg" role="alert" hidden></p>
+        <p class="note">Pagás con PayPal (tarjeta o saldo) en dólares. Tu suscripción queda registrada en <a href="cuenta.html">Mi cuenta</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=20261109s"></script>
+  <script src="js/chatwith-pricing.js?v=20261126a"></script>
+  <script src="js/chatwith-paypal.js?v=20261202a"></script>
+  <script src="js/myia-payment-simple.js?v=20261202a"></script>
+
+  <!-- Modal de Autenticación -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Iniciar Sesión</h3>
+        <button class="modal-close" aria-label="Cerrar modal">×</button>
+      </div>
+      <form id="authForm"></form>
+    </div>
+  </div>
+
+  <!-- Script de autenticación -->
+  <script src="js/auth-modal.js?v=20261108"></script>
+  <script src="js/chatwith-visit.js?v=20261203a" defer></script>
+</body>
+</html>

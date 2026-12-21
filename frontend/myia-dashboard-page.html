@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/chatwith-consent.js?v=20261109b"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel del asistente | ChatWith</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2306070a'/%3E%3Cpath d='M9 10.5h14a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6.2L12 25v-3.5H9A2.5 2.5 0 0 1 6.5 19v-6A2.5 2.5 0 0 1 9 10.5Z' fill='%233cf29b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/chatwith-app.css?v=20261109h">
+  <link rel="stylesheet" href="css/chatwith-account.css?v=20261109b">
+  <link rel="stylesheet" href="css/chatwith-insights.css?v=20261109d">
+  <script src="js/config.js?v=20261109b"></script>
+  <script src="js/chatwith-auth.js?v=20261109s" data-require-login></script>
+  <script src="js/chatwith-shell.js?v=20261203a" defer></script>
+  <script src="js/chatwith-assist.js?v=20261109h" defer></script>
+  <script src="js/chatwith-insights.js?v=20261109d" defer></script>
+</head>
+<body>
+  <main class="cw-account cw-ins" id="insights" aria-busy="true">
+    <a class="cw-link cw-ins__back" href="myia-home.html">← Mis asistentes</a>
+
+    <header class="cw-ins__head">
+      <div class="cw-ins__id">
+        <div class="cw-ins__avatar" id="insAvatar" aria-hidden="true"></div>
+        <div>
+          <h1 class="cw-account__title" id="insName">Cargando…</h1>
+          <p class="cw-account__sub"><span id="insStatus"></span> <a class="cw-link" id="insUrl" target="_blank" rel="noopener"></a></p>
+        </div>
+      </div>
+      <div class="cw-account__actions">
+        <a class="btn-secondary" id="insOpen" target="_blank" rel="noopener">Abrir chat</a>
+        <a class="btn-secondary" id="insEdit">Editar</a>
+        <button class="btn-primary" type="button" id="insShare">Compartir e instalar</button>
+      </div>
+    </header>
+
+    <div class="cw-ins__alert" id="insAlert" hidden></div>
+
+    <section class="cw-ins__kpis" aria-label="Resumen de los últimos 30 días">
+      <article class="cw-kpi"><span class="cw-kpi__label">Preguntas</span><strong class="cw-kpi__value" id="kQuestions">—</strong><span class="cw-kpi__hint" id="kTrend">últimos 30 días</span></article>
+      <article class="cw-kpi"><span class="cw-kpi__label">Personas que escribieron</span><strong class="cw-kpi__value" id="kPeople">—</strong><span class="cw-kpi__hint">conversaciones distintas</span></article>
+      <article class="cw-kpi"><span class="cw-kpi__label">Sin responder</span><strong class="cw-kpi__value" id="kUnanswered">—</strong><span class="cw-kpi__hint" id="kUnansweredHint">no se descuentan del cupo</span></article>
+      <article class="cw-kpi"><span class="cw-kpi__label">Tiempo de respuesta</span><strong class="cw-kpi__value" id="kSpeed">—</strong><span class="cw-kpi__hint">promedio</span></article>
+    </section>
+
+    <div class="cw-account__grid">
+      <section class="cw-panel" aria-labelledby="actTitle">
+        <div class="cw-panel__head"><h2 id="actTitle">Actividad</h2><span class="cw-panel__hint">Preguntas por día · 30 días</span></div>
+        <div class="cw-bars" id="insBars" role="img" aria-label="Preguntas por día"></div>
+        <div class="cw-bars__axis"><span id="axisFrom"></span><span>hoy</span></div>
+        <h3 class="cw-ins__sub">¿A qué hora te escriben?</h3>
+        <div class="cw-hours" id="insHours"></div>
+        <div class="cw-bars__axis"><span>0 h</span><span>12 h</span><span>23 h</span></div>
+        <p class="cw-panel__note" id="insPeak"></p>
+      </section>
+
+      <aside class="cw-panel" aria-labelledby="quotaTitle">
+        <div class="cw-panel__head"><h2 id="quotaTitle">Mensajes del mes</h2></div>
+        <div class="cw-quota">
+          <div class="cw-quota__nums"><strong id="qUsed">—</strong><span id="qLimit"></span></div>
+          <div class="cw-quota__bar"><span id="qFill"></span></div>
+          <p class="cw-panel__note" id="qNote"></p>
+          <p class="cw-quota__extra" id="qExtra" hidden></p>
+          <button class="btn-secondary cw-quota__buy" type="button" id="qBuy" hidden>Sumar mensajes</button>
+          <ul class="cw-purchases" id="qPurchases" hidden></ul>
+        </div>
+        <dl class="cw-dl">
+          <div><dt>Plan</dt><dd id="iPlan">—</dd></div>
+          <div><dt>Suscripción</dt><dd id="iSub">—</dd></div>
+          <div><dt>Creado</dt><dd id="iCreated">—</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <div class="cw-account__grid cw-ins__lower">
+      <section class="cw-panel" aria-labelledby="recentTitle">
+        <div class="cw-panel__head"><h2 id="recentTitle">Últimas preguntas</h2><span class="cw-panel__hint">Lo que tus clientes le preguntaron</span></div>
+        <ul class="cw-convs" id="insRecent"><li class="cw-skeleton"></li><li class="cw-skeleton"></li></ul>
+      </section>
+
+      <aside class="cw-panel" aria-labelledby="topTitle">
+        <div class="cw-panel__head"><h2 id="topTitle">Lo que más preguntan</h2></div>
+        <ol class="cw-top" id="insTop"></ol>
+        <p class="cw-panel__note">Si una pregunta se repite, revisá que la respuesta esté en las <a id="insEditTip">instrucciones del asistente</a>.</p>
+      </aside>
+    </div>
+
+    <section class="cw-panel cw-ins__summary" aria-labelledby="sumTitle" id="sumPanel" hidden>
+      <div class="cw-panel__head">
+        <h2 id="sumTitle">Resúmenes por email</h2>
+        <span class="cw-panel__hint">Los manda ChatWith: no necesitás conectar tu Gmail</span>
+      </div>
+      <div id="sumLocked" hidden>
+        <p class="cw-panel__note">Recibí cada semana (o cada día) lo que preguntaron tus clientes, lo que el asistente no supo responder y tus mensajes del mes. Es parte del plan <b>Intelligence</b>.</p>
+        <a class="btn-secondary" href="myia-plans.html">Ver Intelligence</a>
+      </div>
+      <form id="sumForm" class="cw-sumform" hidden>
+        <fieldset class="cw-seg" aria-label="Frecuencia">
+          <label><input type="radio" name="sumFreq" value="weekly"><span>Semanal</span></label>
+          <label><input type="radio" name="sumFreq" value="daily"><span>Diario</span></label>
+          <label><input type="radio" name="sumFreq" value="off"><span>Apagado</span></label>
+        </fieldset>
+        <div class="form-group">
+          <label class="form-label" for="sumEmail">Enviar a</label>
+          <input class="form-input" type="email" id="sumEmail" placeholder="Tu email de la cuenta" autocomplete="email">
+          <p class="form-hint">Si lo dejás vacío, llegan al email de tu cuenta. Para usar otro, te mandamos un código a ese email.</p>
+        </div>
+        <div class="form-group cw-sumcode" id="sumCodeRow" hidden>
+          <label class="form-label" for="sumCode">Código que llegó a <b id="sumCodeTo"></b></label>
+          <div class="cw-sumcode__row">
+            <input class="form-input" id="sumCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 números">
+            <button type="button" class="btn-primary" id="sumCodeOk">Confirmar</button>
+          </div>
+        </div>
+        <div class="cw-sumform__actions">
+          <button type="submit" class="btn-primary" id="sumSave">Guardar</button>
+          <button type="button" class="btn-secondary" id="sumTest">Enviarme uno ahora</button>
+        </div>
+        <p class="cw-panel__note" id="sumMsg" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <script src="js/chatwith-paula.js?v=20261109a"></script>
+</body>
+</html>

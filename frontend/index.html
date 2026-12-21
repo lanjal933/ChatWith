@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/chatwith-consent.js?v=20261109b"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatWith | Tu web, ahora conversa</title>
+  <meta name="description" content="ChatWith es un asistente de IA entrenado con la información de tu negocio. Responde a tus clientes 24/7, agenda turnos y trabaja con tus planillas de Google, sin código.">
+  <link rel="canonical" href="https://crysantem.tech/">
+  <meta name="theme-color" content="#06070a">
+  <meta name="google-site-verification" content="GzukdaPl5d_RwA8qSQQQ_OLk7bTZDPheZnEI6MVXKow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ChatWith | Tu web, ahora conversa">
+  <meta property="og:description" content="Un asistente de IA con tus datos, tu tono y tu agenda. Disponible 24/7 en tu web.">
+  <meta property="og:url" content="https://crysantem.tech/">
+  <meta property="og:image" content="https://crysantem.tech/images/banner_crysantem.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2306070a'/%3E%3Cpath d='M9 10.5h14a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6.2L12 25v-3.5H9A2.5 2.5 0 0 1 6.5 19v-6A2.5 2.5 0 0 1 9 10.5Z' fill='%233cf29b'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/chatwith-landing.css?v=20261126a">
+
+  <!-- Tapfiliate (afiliados): solo si la persona acepta las cookies -->
+  <script>window.ChatWithConsent && window.ChatWithConsent.loadAffiliates();</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="brand" aria-label="ChatWith, inicio">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 7.5h14A4.5 4.5 0 0 1 27.5 12v6a4.5 4.5 0 0 1-4.5 4.5h-6L11 27v-4.5H9A4.5 4.5 0 0 1 4.5 18v-6A4.5 4.5 0 0 1 9 7.5Z"/><circle cx="11.5" cy="15" r="1.6"/><circle cx="16" cy="15" r="1.6"/><circle cx="20.5" cy="15" r="1.6"/></svg>
+        <span class="brand__name">Chat<span>With</span></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Principal">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#capacidades">Capacidades</a>
+        <a href="#planes">Planes</a>
+        <a href="#faq">FAQ</a>
+        <a href="myia-home.html" class="nav__login">Ingresar</a>
+      </nav>
+      <a href="myia-plans.html" class="btn btn--primary btn--sm nav__cta">Empezar</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="orb orb--a"></div>
+        <div class="orb orb--b"></div>
+        <div class="grid-floor"></div>
+      </div>
+
+      <div class="hero__copy">
+        <p class="eyebrow" data-reveal><span class="pulse-dot"></span> Asistentes de IA para tu web · by Crysantem</p>
+        <h1 class="hero__title" data-split>Tu web, ahora <em>conversa.</em></h1>
+        <p class="hero__lead" data-reveal>ChatWith es un asistente de IA entrenado con la información de tu negocio. Responde a tus clientes las 24 horas, agenda turnos y trabaja con tus planillas de Google. Sin una línea de código.</p>
+        <div class="hero__actions" data-reveal>
+          <a href="myia-plans.html" class="btn btn--primary btn--lg magnetic">Crear mi asistente <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a href="#como-funciona" class="btn btn--ghost btn--lg">Ver cómo funciona</a>
+        </div>
+      </div>
+
+      <div class="hero__stage">
+        <div class="device" id="heroDevice">
+          <div class="device__bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="device__url">tunegocio.com</span>
+            <span class="device__status"><span class="pulse-dot"></span> En línea</span>
+          </div>
+          <div class="device__body">
+            <aside class="device__side" aria-hidden="true">
+              <div class="sk sk--logo"></div>
+              <div class="sk"></div><div class="sk sk--short"></div><div class="sk"></div>
+              <div class="sk sk--img"></div>
+            </aside>
+            <div class="chat" id="heroChat" aria-label="Ejemplo de conversación con un asistente ChatWith" role="log">
+              <div class="chat__head">
+                <div class="avatar">C</div>
+                <div><strong>Asistente de Café Alma</strong><small>Responde al instante</small></div>
+              </div>
+              <div class="chat__messages" id="heroMessages"></div>
+              <div class="chat__input" aria-hidden="true"><span>Escribí tu mensaje…</span><i class="send"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="float-card float-card--a" aria-hidden="true"><span class="ico ico--cal"></span><div><strong>Reserva creada</strong><small>Google Calendar · Sáb 21:00</small></div></div>
+        <div class="float-card float-card--b" aria-hidden="true"><span class="ico ico--sheet"></span><div><strong>+1 fila</strong><small>Clientes.xlsx actualizado</small></div></div>
+      </div>
+
+      <a href="#manifiesto" class="scroll-hint" aria-label="Seguir bajando"><span></span></a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <section class="marquee" aria-label="Rubros que usan asistentes">
+      <div class="marquee__track">
+        <span>Restaurantes</span><span>Consultorios</span><span>Gimnasios</span><span>Inmobiliarias</span><span>E-commerce</span><span>Estudios contables</span><span>Academias</span><span>Hoteles</span><span>Talleres</span><span>Estéticas</span>
+        <span aria-hidden="true">Restaurantes</span><span aria-hidden="true">Consultorios</span><span aria-hidden="true">Gimnasios</span><span aria-hidden="true">Inmobiliarias</span><span aria-hidden="true">E-commerce</span><span aria-hidden="true">Estudios contables</span><span aria-hidden="true">Academias</span><span aria-hidden="true">Hoteles</span><span aria-hidden="true">Talleres</span><span aria-hidden="true">Estéticas</span>
+      </div>
+    </section>
+
+    <!-- ============ MANIFIESTO (palabras que se encienden) ============ -->
+    <section class="manifesto" id="manifiesto">
+      <p class="manifesto__text" data-words>Cada mensaje sin responder es un cliente que se va a la competencia. ChatWith contesta en segundos, con tu tono, con tus datos y a cualquier hora, para que vos te ocupes del resto.</p>
+    </section>
+
+    <!-- ============ CÓMO FUNCIONA (sección fijada) ============ -->
+    <section class="steps" id="como-funciona" aria-labelledby="stepsTitle">
+      <div class="steps__pin">
+        <div class="steps__copy">
+          <p class="eyebrow">Cómo funciona</p>
+          <h2 id="stepsTitle" class="h2">De cero a tu asistente <em>publicado</em>.</h2>
+          <ol class="steps__list">
+            <li class="step is-active" data-step="0">
+              <span class="step__num">01</span>
+              <div><h3>Elegí tu plan</h3><p>Según cuántos mensajes recibís y qué querés automatizar.</p></div>
+            </li>
+            <li class="step" data-step="1">
+              <span class="step__num">02</span>
+              <div><h3>Diseñá tu página</h3><p>Logo, colores, tipografía y estilo del chat. Lo ves en vivo mientras lo armás.</p></div>
+            </li>
+            <li class="step" data-step="2">
+              <span class="step__num">03</span>
+              <div><h3>Enseñale tu negocio</h3><p>Horarios, precios, políticas, el tono con el que hablás. Escrito como se lo explicarías a un empleado nuevo.</p></div>
+            </li>
+            <li class="step" data-step="3">
+              <span class="step__num">04</span>
+              <div><h3>Conectá Google y publicá</h3><p>Sheets o Calendar según tu plan. Tu asistente queda online con su propio link.</p></div>
+            </li>
+          </ol>
+          <div class="steps__progress" aria-hidden="true"><span id="stepsBar"></span></div>
+        </div>
+
+        <div class="steps__visual" aria-hidden="true">
+          <div class="panel is-active" data-panel="0">
+            <div class="mini-plans">
+              <div class="mini-plan"><small>01</small><b>Responde</b><i>1.000 msj</i></div>
+              <div class="mini-plan mini-plan--hot"><small>02</small><b>Asiste</b><i>2.500 msj</i></div>
+              <div class="mini-plan"><small>03</small><b>Automatiza</b><i>5.000 msj</i></div>
+            </div>
+          </div>
+          <div class="panel" data-panel="1">
+            <div class="builder">
+              <div class="builder__preview"><div class="bp-logo"></div><div class="bp-title"></div><div class="bp-chat"><i></i><i></i><i></i></div></div>
+              <div class="builder__controls">
+                <div class="swatches"><i style="--c:#3cf29b"></i><i style="--c:#7c5cff"></i><i style="--c:#ff7a59"></i><i style="--c:#f2f4f7"></i></div>
+                <div class="slider"><span></span></div>
+                <div class="slider slider--b"><span></span></div>
+                <div class="toggle-row"><i></i><i class="on"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel" data-panel="2">
+            <div class="prompt-card">
+              <div class="prompt-card__head">Instrucciones del asistente</div>
+              <p><span class="tok">Sos el asistente de Café Alma.</span> <span class="tok">Atendemos de martes a domingo de 9 a 23.</span> <span class="tok">Hablás de forma cálida y breve.</span> <span class="tok">Si piden reservar, consultá la agenda antes de confirmar.</span></p>
+              <div class="prompt-card__meter"><span></span></div>
+            </div>
+          </div>
+          <div class="panel" data-panel="3">
+            <div class="connect">
+              <div class="connect__hub"><svg viewBox="0 0 32 32"><path d="M9 7.5h14A4.5 4.5 0 0 1 27.5 12v6a4.5 4.5 0 0 1-4.5 4.5h-6L11 27v-4.5H9A4.5 4.5 0 0 1 4.5 18v-6A4.5 4.5 0 0 1 9 7.5Z"/></svg></div>
+              <span class="connect__node n1">Sheets</span><span class="connect__node n2">Drive</span><span class="connect__node n3">Calendar</span><span class="connect__node n4">Resúmenes</span>
+              <span class="connect__live"><span class="pulse-dot"></span> tunegocio.chatwith</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CAPACIDADES (scroll horizontal) ============ -->
+    <section class="caps" id="capacidades" aria-labelledby="capsTitle">
+      <div class="caps__head">
+        <p class="eyebrow">Capacidades</p>
+        <h2 id="capsTitle" class="h2">No es un chat de preguntas frecuentes. <em>Trabaja.</em></h2>
+      </div>
+      <div class="caps__viewport">
+        <div class="caps__track" id="capsTrack">
+          <article class="cap glow-card">
+            <span class="cap__tag">Todos los planes</span>
+            <h3>Responde con tu información</h3>
+            <p>Precios, horarios, servicios, políticas. Siempre con los datos que vos le diste, no con inventos.</p>
+            <div class="cap__art art-bubbles"><i></i><i></i><i></i></div>
+          </article>
+          <article class="cap glow-card">
+            <span class="cap__tag">Todos los planes</span>
+            <h3>Lee y escribe en Google Sheets</h3>
+            <p>Registra clientes, pedidos o consultas en tu planilla y la usa como base de datos para responder.</p>
+            <div class="cap__art art-sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="cap glow-card">
+            <span class="cap__tag">Desde Asiste</span>
+            <h3>Busca en tus documentos de Drive</h3>
+            <p>Catálogos, menús y fichas técnicas. Comparte el link correcto cuando el cliente lo necesita.</p>
+            <div class="cap__art art-files"><i></i><i></i><i></i></div>
+          </article>
+          <article class="cap glow-card">
+            <span class="cap__tag">Desde Asiste</span>
+            <h3>Respuestas que se ven bien</h3>
+            <p>Texto con formato, tarjetas, botones directos a WhatsApp o email e imágenes de tu negocio.</p>
+            <div class="cap__art art-rich"><i></i><i></i><b>WhatsApp →</b></div>
+          </article>
+          <article class="cap glow-card">
+            <span class="cap__tag">Desde Automatiza</span>
+            <h3>Agenda en Google Calendar</h3>
+            <p>Revisa disponibilidad, detecta choques de horario, propone alternativas y crea el evento.</p>
+            <div class="cap__art art-cal"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="cap glow-card">
+            <span class="cap__tag">Desde Automatiza</span>
+            <h3>Gráficos en el chat</h3>
+            <p>Cuando la respuesta es un número, la muestra como gráfico interactivo.</p>
+            <div class="cap__art art-chart"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:88%"></i><i style="--h:72%"></i></div>
+          </article>
+          <article class="cap glow-card">
+            <span class="cap__tag">Intelligence</span>
+            <h3>Resúmenes en tu email</h3>
+            <p>Cada semana te llega lo que preguntaron tus clientes y lo que el asistente no supo responder, para mejorarlo.</p>
+            <div class="cap__art art-mail"><i></i></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NÚMEROS ============ -->
+    <section class="stats" aria-label="ChatWith en números">
+      <div class="stat"><b data-count="24" data-suffix="/7">24/7</b><span>Atiende aunque tu equipo esté offline</span></div>
+      <div class="stat"><b data-count="4">4</b><span>Servicios de Google para conectar</span></div>
+      <div class="stat"><b data-count="5000" data-format="es">5.000</b><span>Mensajes por mes en el plan Automatiza</span></div>
+      <div class="stat"><b data-count="0">0</b><span>Líneas de código que tenés que escribir</span></div>
+    </section>
+
+    <!-- ============ PLANES ============ -->
+    <section class="pricing" id="planes" aria-labelledby="pricingTitle">
+      <div class="pricing__head">
+        <p class="eyebrow">Planes</p>
+        <h2 id="pricingTitle" class="h2">Un precio claro. <em>Sin costo de implementación.</em></h2>
+        <div class="billing" role="group" aria-label="Tipo de facturación">
+          <button class="billing__opt is-active" data-billing="monthly" aria-pressed="true">Mensual</button>
+          <button class="billing__opt" data-billing="annual" aria-pressed="false">Anual <span class="badge">2 meses gratis</span></button>
+          <span class="billing__pill" aria-hidden="true"></span>
+        </div>
+        <div class="currency" id="currencySwitch" role="group" aria-label="Moneda">
+          <button type="button" class="currency__opt is-active" data-currency="USD" aria-pressed="true">USD</button>
+          <button type="button" class="currency__opt" data-currency="ARS" aria-pressed="false">Pesos (ARS)</button>
+        </div>
+      </div>
+
+      <div class="plans">
+        <article class="plan glow-card">
+          <header><span class="plan__num">01</span><h3>Responde</h3><p>Para empezar a contestar al instante.</p></header>
+          <div class="plan__price" data-plan="responde"><span class="cur">$</span><b data-monthly="39" data-annual="32,50">39</b><span class="per">USD/mes</span></div>
+          <p class="plan__note" data-annual-note="Facturado anual: US$ 390">&nbsp;</p>
+          <p class="plan__unit">US$ 39 cada 1.000 mensajes</p>
+          <ul>
+            <li>Hasta <strong>1.000 mensajes</strong> por mes</li>
+            <li>Página propia con tu diseño</li>
+            <li>Google Sheets como base de datos</li>
+            <li>Permanencia mínima de 3 meses</li>
+          </ul>
+          <a href="myia-plans.html" class="btn btn--ghost btn--block">Elegir Responde</a>
+        </article>
+
+        <article class="plan glow-card">
+          <header><span class="plan__num">02</span><h3>Asiste</h3><p>Respuestas prolijas, con botones.</p></header>
+          <div class="plan__price" data-plan="asiste"><span class="cur">$</span><b data-monthly="59" data-annual="49,17">59</b><span class="per">USD/mes</span></div>
+          <p class="plan__note" data-annual-note="Facturado anual: US$ 590">&nbsp;</p>
+          <p class="plan__unit">US$ 23,60 cada 1.000 mensajes</p>
+          <ul>
+            <li>Hasta <strong>2.500 mensajes</strong> por mes</li>
+            <li>Todo lo de Responde</li>
+            <li>Texto Bonito: tarjetas y botones a WhatsApp</li>
+            <li>Permanencia mínima de 3 meses</li>
+          </ul>
+          <a href="myia-plans.html" class="btn btn--ghost btn--block">Elegir Asiste</a>
+        </article>
+
+        <article class="plan glow-card">
+          <header><span class="plan__num">03</span><h3>Automatiza</h3><p>Para agendar turnos y reservas.</p></header>
+          <div class="plan__price" data-plan="automatiza"><span class="cur">$</span><b data-monthly="109" data-annual="90,83">109</b><span class="per">USD/mes</span></div>
+          <p class="plan__note" data-annual-note="Facturado anual: US$ 1.090">&nbsp;</p>
+          <p class="plan__unit">US$ 21,80 cada 1.000 mensajes</p>
+          <ul>
+            <li>Hasta <strong>5.000 mensajes</strong> por mes</li>
+            <li>Todo lo de Asiste</li>
+            <li>Google Calendar: turnos y reservas</li>
+            <li>Gráficos en el chat</li>
+            <li>Permanencia mínima de 6 meses</li>
+          </ul>
+          <p class="plan__nudge">Por <strong data-nudge>US$ 10 más</strong>, Intelligence te da el doble de mensajes y resúmenes por email.</p>
+          <a href="myia-plans.html" class="btn btn--ghost btn--block">Elegir Automatiza</a>
+        </article>
+
+        <article class="plan plan--featured glow-card">
+          <span class="plan__ribbon">Mejor valor</span>
+          <header><span class="plan__num">04</span><h3>Intelligence</h3><p>Todo incluido, al mejor precio por mensaje.</p></header>
+          <div class="plan__price" data-plan="intelligence"><span class="cur">$</span><b data-monthly="119" data-annual="99,17">119</b><span class="per">USD/mes</span></div>
+          <p class="plan__note" data-annual-note="Facturado anual: US$ 1.190">&nbsp;</p>
+          <p class="plan__unit plan__unit--best">US$ 11,90 cada 1.000 mensajes · el más conveniente</p>
+          <ul>
+            <li>Hasta <strong>10.000 mensajes</strong> por mes</li>
+            <li>Todo lo de Automatiza</li>
+            <li>Resúmenes automáticos por email</li>
+            <li>Soporte prioritario</li>
+            <li>Permanencia mínima de 6 meses</li>
+          </ul>
+          <a href="myia-plans.html" class="btn btn--primary btn--block">Elegir Intelligence</a>
+        </article>
+      </div>
+      <p class="pricing__foot">¿Más de 10.000 mensajes? <a href="https://wa.me/13237093568?text=Hola,%20necesito%20un%20plan%20de%20ChatWith%20con%20m%C3%A1s%20de%2010.000%20mensajes" target="_blank" rel="noopener noreferrer">Lo armamos a medida</a>.</p>
+      <p class="pricing__foot" id="currencyFoot">Precios en dólares estadounidenses (USD).</p>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq" aria-labelledby="faqTitle">
+      <div class="faq__head">
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2 id="faqTitle" class="h2">Lo que todos <em>preguntan</em>.</h2>
+      </div>
+      <div class="faq__list">
+        <details>
+          <summary>¿Necesito saber programar?</summary>
+          <p>No. Todo se configura desde un asistente paso a paso: diseño, instrucciones e integraciones. Si sabés explicarle tu negocio a una persona, sabés configurar ChatWith.</p>
+        </details>
+        <details>
+          <summary>¿De dónde saca la información para responder?</summary>
+          <p>De las instrucciones que le escribís y, según tu plan, de tus planillas de Google Sheets, tus documentos de Drive y tu calendario. No responde con información de otros negocios.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa si llego al límite de mensajes?</summary>
+          <p>Desde el panel ves cuántos mensajes usaste y te avisamos al llegar al 80%. Si llegás al 100%, el asistente se pausa hasta el mes siguiente, o podés pasar a un plan superior.</p>
+        </details>
+        <details>
+          <summary>¿Puedo cambiar el diseño o las instrucciones después?</summary>
+          <p>Sí. Desde tu panel podés editar la página y el comportamiento del asistente cuando quieras.</p>
+        </details>
+        <details>
+          <summary>¿Cómo se cobra?</summary>
+          <p>Es una suscripción con cobro automático por Mercado Pago (pesos) o PayPal (dólares), mensual o anual (el anual tiene 2 meses de descuento). No hay costo de implementación.</p>
+        </details>
+        <details>
+          <summary>¿Qué permisos de Google necesita?</summary>
+          <p>Solo los de los servicios que conectás, autorizados por vos con Google. Podés revocar el acceso cuando quieras desde tu cuenta de Google.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="final" aria-labelledby="finalTitle">
+      <div class="final__reveal" id="finalReveal">
+        <h2 id="finalTitle" class="final__title">Empezá a <em>conversar.</em></h2>
+        <p>Tu asistente puede estar respondiendo a tus clientes hoy mismo.</p>
+        <div class="hero__actions">
+          <a href="myia-plans.html" class="btn btn--dark btn--lg magnetic">Crear mi asistente <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacto">
+    <div class="footer__inner">
+      <div>
+        <a href="index.html" class="brand brand--sm" aria-label="ChatWith">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 7.5h14A4.5 4.5 0 0 1 27.5 12v6a4.5 4.5 0 0 1-4.5 4.5h-6L11 27v-4.5H9A4.5 4.5 0 0 1 4.5 18v-6A4.5 4.5 0 0 1 9 7.5Z"/><circle cx="11.5" cy="15" r="1.6"/><circle cx="16" cy="15" r="1.6"/><circle cx="20.5" cy="15" r="1.6"/></svg>
+          <span class="brand__name">Chat<span>With</span></span>
+        </a>
+        <p class="footer__by">Un producto de Crysantem.</p>
+      </div>
+      <nav class="footer__links" aria-label="Legal y contacto">
+        <a href="legal.html">Legal y privacidad</a>
+        <a href="terminos-condiciones.html">Términos y condiciones</a>
+        <a href="politica-cookies.html">Política de cookies</a>
+        <a href="politicas-google.html">Políticas de Google</a>
+        <a href="#" onclick="window.ChatWithConsent &amp;&amp; window.ChatWithConsent.open(); return false;">Preferencias de cookies</a>
+        <a href="legal.html#arrepentimiento" class="footer__strong">Botón de arrepentimiento</a>
+        <a href="https://wa.me/13237093568" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </nav>
+    </div>
+    <p class="footer__copy">© <span id="year">2026</span> Crysantem. Todos los derechos reservados. · <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" target="_blank" rel="noopener noreferrer">Defensa de las y los Consumidores. Para reclamos ingrese aquí</a></p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/chatwith-pricing.js?v=20261126a" defer></script>
+  <script src="js/chatwith-landing.js?v=20261126a" defer></script>
+  <script src="js/chatwith-visit.js?v=20261203a" defer></script>
+</body>
+</html>

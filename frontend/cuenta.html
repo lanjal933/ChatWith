@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/chatwith-consent.js?v=20261109b"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi cuenta | ChatWith</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2306070a'/%3E%3Cpath d='M9 10.5h14a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6.2L12 25v-3.5H9A2.5 2.5 0 0 1 6.5 19v-6A2.5 2.5 0 0 1 9 10.5Z' fill='%233cf29b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/chatwith-app.css?v=20261109h">
+  <link rel="stylesheet" href="css/chatwith-account.css?v=20261126a">
+  <script src="js/config.js?v=20261109b"></script>
+  <script src="js/chatwith-auth.js?v=20261109s" data-require-login></script>
+  <script src="js/chatwith-shell.js?v=20261203a" defer></script>
+</head>
+<body>
+  <main class="cw-account">
+    <header class="cw-account__head">
+      <div>
+        <h1 class="cw-account__title">Hola<span id="helloName"></span></h1>
+        <p class="cw-account__sub" id="helloEmail">Cargando tu cuenta…</p>
+      </div>
+      <div class="cw-account__actions">
+        <a class="btn-primary" href="myia-plans.html">Crear asistente</a>
+        <button class="btn-secondary" type="button" id="logoutBtn">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <div class="cw-account__grid">
+      <section class="cw-panel" aria-labelledby="subsTitle">
+        <div class="cw-panel__head">
+          <h2 id="subsTitle">Mis asistentes y suscripciones</h2>
+          <a class="cw-link" href="myia-home.html">Ver todos</a>
+        </div>
+        <ul class="cw-subs" id="subsList"><li class="cw-skeleton"></li><li class="cw-skeleton"></li></ul>
+      </section>
+
+      <aside class="cw-panel" aria-labelledby="profileTitle">
+        <div class="cw-panel__head"><h2 id="profileTitle">Perfil</h2></div>
+        <dl class="cw-dl" id="profileList">
+          <div><dt>Nombre</dt><dd id="pfName">—</dd></div>
+          <div><dt>Email</dt><dd id="pfEmail">—</dd></div>
+          <div><dt>Ingresás con</dt><dd id="pfProvider">—</dd></div>
+          <div><dt>Cuenta creada</dt><dd id="pfCreated">—</dd></div>
+        </dl>
+        <p class="cw-panel__note">Para cancelar una suscripción, entrá a <a href="myia-home.html">Mis asistentes</a>. ¿Necesitás cambiar tus datos o dar de baja la cuenta? <a href="https://wa.me/13237093568" target="_blank" rel="noopener">Escribinos</a>.</p>
+      </aside>
+    </div>
+
+    <section class="cw-panel cw-ai" id="ia" aria-labelledby="aiTitle">
+      <div id="aiKeyPanel">
+        <div class="cw-panel__head">
+          <h2 id="aiTitle">Tu clave de IA</h2>
+          <span class="cw-panel__hint" id="aiHint"></span>
+        </div>
+        <p class="cw-ai__status" id="aiStatus">Cargando…</p>
+
+        <div class="cw-ai__providers" role="group" aria-label="Proveedor de IA">
+          <button type="button" class="cw-ai__provider is-active" data-provider="google" aria-pressed="true">Google Gemini</button>
+          <button type="button" class="cw-ai__provider" data-provider="openai" aria-pressed="false">OpenAI</button>
+          <button type="button" class="cw-ai__provider" data-provider="anthropic" aria-pressed="false">Anthropic Claude</button>
+        </div>
+
+        <div class="cw-ai__row">
+          <label class="form-label" for="aiKey">API key</label>
+          <div class="cw-ai__field">
+            <input class="form-input" id="aiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Pegá tu clave de Google">
+            <button type="button" class="btn-secondary" id="aiTest">Probar clave</button>
+          </div>
+          <p class="form-hint" id="aiHelp"></p>
+        </div>
+
+        <div class="cw-ai__row" id="aiModelRow" hidden>
+          <label class="form-label" for="aiModel">Modelo</label>
+          <select class="form-select" id="aiModel"></select>
+          <p class="form-hint">Los modelos más chicos son más rápidos y baratos; los grandes razonan mejor.</p>
+        </div>
+
+        <p class="cw-ai__msg" id="aiMsg" role="status" aria-live="polite"></p>
+
+        <div class="cw-ai__actions">
+          <button type="button" class="btn-primary" id="aiSave" hidden>Guardar</button>
+          <button type="button" class="btn-secondary" id="aiChangeModel" hidden>Cambiar modelo</button>
+          <button type="button" class="cw-link cw-ai__remove" id="aiRemove" hidden>Quitar clave</button>
+        </div>
+        <p class="cw-panel__note">La guardamos cifrada y nunca la mostramos completa. Nadie de ChatWith puede verla.</p>
+      </div>
+    </section>
+
+    <section class="cw-panel" aria-labelledby="payTitle">
+      <div class="cw-panel__head">
+        <h2 id="payTitle">Historial de pagos</h2>
+        <span class="cw-panel__hint">Se guarda para siempre, aunque borres un asistente.</span>
+      </div>
+      <div class="cw-table-wrap">
+        <table class="cw-table">
+          <thead><tr><th>Fecha</th><th>Movimiento</th><th>Asistente</th><th>Plan</th><th class="num">Monto</th><th>Estado</th></tr></thead>
+          <tbody id="payRows"><tr><td colspan="6" class="cw-table__empty">Cargando…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/chatwith-account.js?v=20261109c"></script>
+  <script src="js/chatwith-ai-key.js?v=20261203a"></script>
+  <script src="js/chatwith-paula.js?v=20261109a"></script>
+  <script src="js/chatwith-admin-link.js?v=20261203a"></script>
+</body>
+</html>

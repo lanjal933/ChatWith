@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/chatwith-consent.js?v=20261109b"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingresar | ChatWith</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2306070a'/%3E%3Cpath d='M9 10.5h14a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6.2L12 25v-3.5H9A2.5 2.5 0 0 1 6.5 19v-6A2.5 2.5 0 0 1 9 10.5Z' fill='%233cf29b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/chatwith-app.css?v=20261109h">
+  <link rel="stylesheet" href="css/chatwith-account.css?v=20261109b">
+</head>
+<body class="cw-auth-page">
+  <main class="cw-auth">
+    <a href="index.html" class="cw-brand cw-auth__brand" aria-label="ChatWith, inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 7.5h14A4.5 4.5 0 0 1 27.5 12v6a4.5 4.5 0 0 1-4.5 4.5h-6L11 27v-4.5H9A4.5 4.5 0 0 1 4.5 18v-6A4.5 4.5 0 0 1 9 7.5Z"/><circle cx="11.5" cy="15" r="1.6"/><circle cx="16" cy="15" r="1.6"/><circle cx="20.5" cy="15" r="1.6"/></svg>
+      <b class="cw-brand__name">Chat<span>With</span></b>
+    </a>
+
+    <section class="cw-auth__card" aria-labelledby="authTitle">
+      <h1 id="authTitle" class="cw-auth__title">Ingresá a tu cuenta</h1>
+      <p class="cw-auth__lead" id="authLead">Para crear y administrar tus asistentes.</p>
+
+      <div class="cw-auth__tabs" role="tablist">
+        <button type="button" role="tab" class="cw-auth__tab is-active" data-tab="login" aria-selected="true">Ingresar</button>
+        <button type="button" role="tab" class="cw-auth__tab" data-tab="register" aria-selected="false">Crear cuenta</button>
+      </div>
+
+      <button type="button" class="cw-google" id="googleBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.9-5.5 3.9-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3.1 14.7 2 12 2 6.5 2 2 6.5 2 12s4.5 10 10 10c5.8 0 9.6-4.1 9.6-9.8 0-.7-.1-1.2-.2-1.7H12z"/></svg>
+        Continuar con Google
+      </button>
+
+      <div class="cw-auth__divider"><span>o con tu email</span></div>
+
+      <div class="cw-auth__alert" id="authAlert" role="alert" hidden></div>
+
+      <!-- Ingresar -->
+      <form class="cw-auth__form" id="loginForm" data-panel="login" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email</label>
+          <input class="form-input" id="loginEmail" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Contraseña</label>
+          <input class="form-input" id="loginPassword" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn-primary btn-full" type="submit">Ingresar</button>
+        <button class="cw-link" type="button" id="useCodeBtn">Prefiero recibir un código por email</button>
+      </form>
+
+      <!-- Código por email -->
+      <form class="cw-auth__form" id="codeForm" data-panel="code" novalidate hidden>
+        <div class="form-group">
+          <label class="form-label" for="codeEmail">Email</label>
+          <input class="form-input" id="codeEmail" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-group" id="codeGroup" hidden>
+          <label class="form-label" for="codeValue">Código de 6 dígitos</label>
+          <input class="form-input cw-code" id="codeValue" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+          <p class="form-hint">Lo enviamos a tu email. Vence en 10 minutos.</p>
+        </div>
+        <button class="btn-primary btn-full" type="submit" id="codeSubmit">Enviarme un código</button>
+        <button class="cw-link" type="button" id="backToPasswordBtn">Volver a ingresar con contraseña</button>
+      </form>
+
+      <!-- Crear cuenta -->
+      <form class="cw-auth__form" id="registerForm" data-panel="register" novalidate hidden>
+        <div class="form-group">
+          <label class="form-label" for="regName">Nombre</label>
+          <input class="form-input" id="regName" type="text" autocomplete="name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regEmail">Email</label>
+          <input class="form-input" id="regEmail" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regPassword">Contraseña</label>
+          <input class="form-input" id="regPassword" type="password" autocomplete="new-password" minlength="8" required>
+          <p class="form-hint">Mínimo 8 caracteres.</p>
+        </div>
+        <label class="cw-check">
+          <input type="checkbox" id="regTerms" required>
+          <span>Acepto los <a href="terminos-condiciones.html" target="_blank" rel="noopener">términos y condiciones</a> y la <a href="politica-cookies.html" target="_blank" rel="noopener">política de cookies</a>.</span>
+        </label>
+        <button class="btn-primary btn-full" type="submit">Crear cuenta</button>
+      </form>
+    </section>
+
+    <p class="cw-auth__foot">¿Problemas para ingresar? <a href="https://wa.me/13237093568" target="_blank" rel="noopener">Escribinos por WhatsApp</a></p>
+  </main>
+
+  <script src="js/config.js?v=20261109b"></script>
+  <script src="js/chatwith-auth.js?v=20261109s"></script>
+  <script src="js/chatwith-login.js?v=20261109b"></script>
+  <script src="js/chatwith-visit.js?v=20261203a" defer></script>
+</body>
+</html>

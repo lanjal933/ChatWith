@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/chatwith-consent.js?v=20261109b"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pago Exitoso - ChatWith</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6.5">
+  <script src="js/config.js?v=20261109b"></script>
+  <script src="js/main.js?v=20261109s"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2306070a'/%3E%3Cpath d='M9 10.5h14a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6.2L12 25v-3.5H9A2.5 2.5 0 0 1 6.5 19v-6A2.5 2.5 0 0 1 9 10.5Z' fill='%233cf29b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/chatwith-app.css?v=20261109h">
+  <script src="js/chatwith-shell.js?v=20261203a" defer></script>
+  <script src="js/chatwith-auth.js?v=20261109s" data-require-login></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container navbar-content">
+      <a href="index.html" class="navbar-logo cw-brand" aria-label="ChatWith, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" style="width:28px;height:28px"><path d="M9 7.5h14A4.5 4.5 0 0 1 27.5 12v6a4.5 4.5 0 0 1-4.5 4.5h-6L11 27v-4.5H9A4.5 4.5 0 0 1 4.5 18v-6A4.5 4.5 0 0 1 9 7.5Z"/><circle cx="11.5" cy="15" r="1.6"/><circle cx="16" cy="15" r="1.6"/><circle cx="20.5" cy="15" r="1.6"/></svg><b class="cw-brand__name">Chat<span>With</span></b></a>
+      <button class="navbar-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="navbar-links">
+        <a href="index.html" class="navbar-link">ChatWith</a>
+        <a href="index.html#como-funciona" class="navbar-link">Demo</a>
+        <a href="index.html#planes" class="navbar-link">Planes</a>
+        <a href="index.html#faq" class="navbar-link">FAQ</a>
+        <a href="index.html#contacto" class="navbar-link">Contacto</a>
+        <div class="navbar-auth">
+          <button id="authBtn" class="navbar-auth-btn" aria-label="Cuenta de usuario">Account</button>
+          <div id="authDropdown" class="navbar-dropdown" role="menu" aria-label="Menú de cuenta">
+            <div id="userEmailDisplay" class="navbar-dropdown-item" style="cursor: default; font-weight: 500;"></div>
+            <button id="logoutBtn" class="navbar-dropdown-item navbar-dropdown-logout">Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="payment-container">
+    <div class="payment-card">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1 class="payment-title" id="payTitle">Confirmando tu pago…</h1>
+      <p class="payment-subtitle" id="paySubtitle">
+        Estamos confirmando el pago. Esto tarda unos segundos.
+      </p>
+      <button class="action-btn" onclick="redirectToBuilder()">
+        Ver mis asistentes
+      </button>
+      <button class="action-btn secondary-btn" onclick="goToDashboard()">
+        Ir al Dashboard
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Página a la que volvió el usuario (MP agrega ?pageId= desde el back_url).
+    const params = new URLSearchParams(window.location.search);
+    const pageId = params.get('pageId') || localStorage.getItem('pendingPageId');
+    if (pageId) localStorage.setItem('pendingPageId', pageId);
+    const provider = params.get('provider') === 'paypal' ? 'PayPal' : 'Mercado Pago';
+
+    function setStatus(title, subtitle) {
+      document.getElementById('payTitle').textContent = title;
+      document.getElementById('paySubtitle').textContent = subtitle;
+    }
+
+    async function syncPayment(attempt = 0) {
+      if (!pageId) {
+        setStatus('¡Gracias!', 'Si completaste el pago, tu asistente se activa automáticamente en unos minutos.');
+        return;
+      }
+      try {
+        const api = (window.API_CONFIG && window.API_CONFIG.backendUrl) || 'https://crysantem-backend.onrender.com';
+        const res = await fetch(`${api}/api/myia/subscription-sync/${encodeURIComponent(pageId)}`, { method: 'POST' });
+        const body = await res.json();
+        // payment_status es igual para Mercado Pago y PayPal (el campo status cambia según el proveedor).
+        if (body && body.data && body.data.payment_status === 'paid') {
+          setStatus('¡Pago confirmado!', 'Tu suscripción está activa. Terminá de configurar tu asistente para publicarlo.');
+          return;
+        }
+        if (attempt < 5) {
+          setTimeout(() => syncPayment(attempt + 1), 4000);
+          return;
+        }
+        setStatus('Pago en proceso', provider + ' todavía no confirmó el pago. No hace falta pagar de nuevo: tu asistente se activa solo cuando se acredite; podés seguir configurándolo.');
+      } catch (e) {
+        setStatus('Pago en proceso', 'No pudimos confirmar el estado ahora. Si pagaste, tu asistente se activa automáticamente.');
+      }
+    }
+    syncPayment();
+
+    async function redirectToBuilder() {
+      // Si el diseño ya está guardado en este navegador, ir directo al Resumen para publicarlo.
+      window.location.href = 'myia-home.html';
+    }
+
+    function goToDashboard() {
+      window.location.href = 'myia-home.html';
+    }
+  </script>
+  <script src="js/chatwith-paula.js?v=20261109a" data-paula="welcome"></script>
+  <script src="js/chatwith-visit.js?v=20261203a" defer></script>
+</body>
+</html>

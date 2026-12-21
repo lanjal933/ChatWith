@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/chatwith-consent.js?v=20261109b"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración del Prompt - ChatWith</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6.3">
+  <script src="js/config.js?v=20261109b"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2306070a'/%3E%3Cpath d='M9 10.5h14a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6.2L12 25v-3.5H9A2.5 2.5 0 0 1 6.5 19v-6A2.5 2.5 0 0 1 9 10.5Z' fill='%233cf29b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/chatwith-app.css?v=20261109h">
+  <script src="js/chatwith-shell.js?v=20261203a" defer></script>
+  <script src="js/chatwith-auth.js?v=20261109s" data-require-login></script>
+  <script src="js/chatwith-assist.js?v=20261109h" defer></script>
+</head>
+<body>
+  <div class="prompt-container">
+    <div class="prompt-header">
+      <div class="header-left">
+        <div class="header-title-row">
+          <h1 class="prompt-title">Configuración del Prompt</h1>
+          <span class="guide-badge">PROMPT</span>
+        </div>
+        <p class="prompt-subtitle">Define cómo debe comportarse tu agente de IA</p>
+      </div>
+      <div class="header-right">
+        <div class="navbar-auth">
+          <button id="authBtn" class="navbar-auth-btn" aria-label="Cuenta de usuario">Account</button>
+          <div id="authDropdown" class="navbar-dropdown" role="menu" aria-label="Menú de cuenta">
+            <div id="userEmailDisplay" class="navbar-dropdown-item" style="cursor: default; font-weight: 500;"></div>
+            <button id="logoutBtn" class="navbar-dropdown-item navbar-dropdown-logout">Cerrar sesión</button>
+          </div>
+        </div>
+        <button class="btn-secondary" id="backBtn">← Volver al Diseño</button>
+        <button class="btn-primary" id="continueBtn">Continuar a Integraciones →</button>
+      </div>
+    </div>
+
+    <div class="prompt-content">
+      <!-- Mensaje de Bienvenida -->
+      <div class="prompt-card">
+        <h3 class="prompt-card-title">Mensaje de Bienvenida</h3>
+        <p class="prompt-card-description">
+          El primer mensaje que tu agente mostrará a los usuarios. Debe ser amigable y establecer el tono de la conversación.
+        </p>
+        <div class="form-group">
+          <label class="form-label">Mensaje de bienvenida</label>
+          <textarea 
+            class="form-textarea" 
+            id="welcomeMessage" 
+            placeholder="Ej: Hola, soy el asistente virtual de [tu negocio]. ¿En qué puedo ayudarte hoy?"
+            maxlength="200"
+          ></textarea>
+          <div class="character-count" id="welcomeCount">0/200 caracteres</div>
+        </div>
+      </div>
+
+      <!-- System Prompt -->
+      <div class="prompt-card">
+        <h3 class="prompt-card-title">Instrucciones del Agente (System Prompt)</h3>
+        <p class="prompt-card-description">
+          Define el comportamiento, personalidad y conocimientos de tu agente. Este prompt guiará todas las respuestas de la IA.
+        </p>
+        <div class="form-group">
+          <label class="form-label">Nombre del negocio (para personalizar respuestas)</label>
+          <input type="text" class="form-input" id="businessNameInput" placeholder="Ej: Tienda de Ropa">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contexto y Personalidad del Negocio</label>
+          <textarea 
+            class="form-textarea" 
+            id="businessContext" 
+            placeholder="Describe el contexto de tu negocio y la personalidad que debe tener el agente:
+
+Ejemplo:
+Somos una clínica odontológica familiar. El agente debe ser:
+- Amigable y cercano
+- Profesional pero accesible
+- Paciente con preguntas de pacientes
+- Focalizado en tranquilizar a los pacientes
+
+El negocio ofrece:
+- Consultas generales
+- Limpieza dental
+- Ortodoncia
+- Implantes
+
+Ubicación: Buenos Aires, Argentina
+Horarios: Lun-Vie 9:00-18:00"
+            maxlength="2000"
+          ></textarea>
+          <div class="character-count" id="contextCount">0/2000 caracteres</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">System Prompt (instrucciones técnicas)</label>
+          <textarea 
+            class="form-textarea" 
+            id="systemPrompt" 
+            placeholder="Instrucciones técnicas adicionales para el comportamiento del agente..."
+            maxlength="4000"
+          ></textarea>
+          <div class="character-count" id="promptCount">0/4000 caracteres</div>
+        </div>
+
+        <div class="prompt-tips">
+          <div class="prompt-tips-title">TIPS Tips para un buen prompt:</div>
+          <ul class="prompt-tips-list">
+            <li>Usa "Contexto y Personalidad" para describir quiénes son y cómo se comportan (lenguaje humano)</li>
+            <li>Usa "System Prompt" para instrucciones técnicas (cómo procesar datos, formatos, etc.)</li>
+            <li>Define el tono (formal, casual, amigable, profesional)</li>
+            <li>Instruye sobre qué información debe y no debe compartir</li>
+            <li>Especifica cómo manejar preguntas fuera de contexto</li>
+          </ul>
+        </div>
+
+        <div class="prompt-examples">
+          <div class="prompt-examples-title">📝 Ejemplos de prompts:</div>
+          <div class="prompt-example" data-example="basic">
+            <div class="prompt-example-title">Básico - Atención al Cliente</div>
+            <div class="prompt-example-text">Somos una tienda de ropa online. El agente debe ser amigable y entusiasta, ayudando a los clientes a encontrar prendas según su estilo y presupuesto. Escucha sus preferencias y haz recomendaciones personalizadas.</div>
+          </div>
+          <div class="prompt-example" data-example="sales">
+            <div class="prompt-example-title">Ventas - Consultor de Productos</div>
+            <div class="prompt-example-text">Somos una empresa de software B2B. El agente debe ser profesional y consultivo, entendiendo las necesidades del cliente antes de ofrecer soluciones. Usa un tono de confianza y expertise.</div>
+          </div>
+          <div class="prompt-example" data-example="support">
+            <div class="prompt-example-title">Soporte Técnico</div>
+            <div class="prompt-example-text">Somos un servicio de soporte técnico. El agente debe ser paciente y claro, explicando conceptos técnicos de forma sencilla. Si no puede resolver, debe derivar a un especialista humano con los detalles del problema.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=20261109s"></script>
+  <script src="js/myia-prompt.js?v=20261109f"></script>
+
+  <!-- Modal de Autenticación -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Iniciar Sesión</h3>
+        <button class="modal-close" aria-label="Cerrar modal">×</button>
+      </div>
+      <form id="authForm"></form>
+    </div>
+  </div>
+
+  <!-- Script de autenticación -->
+  <script src="js/auth-modal.js?v=20261108"></script>
+</body>
+</html>

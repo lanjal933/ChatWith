@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/chatwith-consent.js?v=20261109b"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Editar Página - ChatWith</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6.5">
+  <script src="js/config.js?v=20261109b"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2306070a'/%3E%3Cpath d='M9 10.5h14a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6.2L12 25v-3.5H9A2.5 2.5 0 0 1 6.5 19v-6A2.5 2.5 0 0 1 9 10.5Z' fill='%233cf29b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/chatwith-app.css?v=20261109h">
+  <script src="js/chatwith-shell.js?v=20261203a" defer></script>
+  <script src="js/chatwith-auth.js?v=20261109s" data-require-login></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container navbar-content">
+      <a href="index.html" class="navbar-logo cw-brand" aria-label="ChatWith, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" style="width:28px;height:28px"><path d="M9 7.5h14A4.5 4.5 0 0 1 27.5 12v6a4.5 4.5 0 0 1-4.5 4.5h-6L11 27v-4.5H9A4.5 4.5 0 0 1 4.5 18v-6A4.5 4.5 0 0 1 9 7.5Z"/><circle cx="11.5" cy="15" r="1.6"/><circle cx="16" cy="15" r="1.6"/><circle cx="20.5" cy="15" r="1.6"/></svg><b class="cw-brand__name">Chat<span>With</span></b></a>
+      <button class="navbar-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="navbar-links">
+        <a href="index.html" class="navbar-link">ChatWith</a>
+        <a href="index.html#como-funciona" class="navbar-link">Demo</a>
+        <a href="index.html#planes" class="navbar-link">Planes</a>
+        <a href="index.html#faq" class="navbar-link">FAQ</a>
+        <a href="index.html#contacto" class="navbar-link">Contacto</a>
+        <div class="navbar-auth">
+          <button id="authBtn" class="navbar-auth-btn" aria-label="Cuenta de usuario">Account</button>
+          <div id="authDropdown" class="navbar-dropdown" role="menu" aria-label="Menú de cuenta">
+            <div id="userEmailDisplay" class="navbar-dropdown-item" style="cursor: default; font-weight: 500;"></div>
+            <button id="logoutBtn" class="navbar-dropdown-item navbar-dropdown-logout">Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="edit-flow-container">
+    <div class="container">
+      <div class="edit-flow-header">
+        <div>
+          <h1 class="edit-flow-title">Editar Página</h1>
+          <p class="edit-flow-subtitle">Modifica la configuración de tu página ChatWith</p>
+        </div>
+        <button class="btn-secondary" id="backBtn">← Volver al Dashboard</button>
+      </div>
+
+      <div class="progress-indicator">
+        <div class="progress-step active" data-step="builder">
+          <div class="progress-step-number">1</div>
+          <span>Diseño</span>
+        </div>
+        <div class="progress-step" data-step="prompt">
+          <div class="progress-step-number">2</div>
+          <span>Prompt</span>
+        </div>
+        <div class="progress-step" data-step="integrations">
+          <div class="progress-step-number">3</div>
+          <span>Integraciones</span>
+        </div>
+      </div>
+
+      <div id="loadingState" class="loading-state">
+        <div class="loading-spinner"></div>
+        <p>Cargando configuración...</p>
+      </div>
+
+      <div id="errorState" class="error-state" style="display: none;">
+        <p id="errorMessage">Error al cargar la configuración</p>
+      </div>
+
+      <!-- Sección: Diseño -->
+      <div id="builderSection" class="edit-section">
+        <div class="editor-section-card">
+          <h2 class="editor-section-title">Diseño del Chat</h2>
+          
+          <div class="form-group">
+            <label class="form-label">Nombre del Chat (Business Name)</label>
+            <input type="text" class="form-input" id="businessName" placeholder="Mi Negocio">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Slug (URL del chat)</label>
+            <input type="text" class="form-input" id="slug" placeholder="mi-chat">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Nombre del Bot</label>
+            <input type="text" class="form-input" id="botName" placeholder="Asistente">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Subtítulo del Header (Empresa)</label>
+            <input type="text" class="form-input" id="headerSubtitle" placeholder="Nombre de tu empresa">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Avatar del Bot (URL)</label>
+            <input type="text" class="form-input" id="botAvatar" placeholder="https://...">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tema del Chat</label>
+            <select class="form-select" id="chatTheme">
+              <option value="dark">Oscuro</option>
+              <option value="light">Claro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Color de Mensajes del Bot</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="messageBubbleColor" class="color-picker" value="#00ff88">
+              <input type="text" id="messageBubbleColorValue" class="color-value" value="#00ff88">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Color de Mensajes del Usuario</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="userBubbleColor" class="color-picker" value="#333333">
+              <input type="text" id="userBubbleColorValue" class="color-value" value="#333333">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tipo de Fondo</label>
+            <select class="form-select" id="backgroundType">
+              <option value="solid">Color Sólido</option>
+              <option value="gradient">Degradado</option>
+              <option value="image">Imagen</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="solidColorGroup">
+            <label class="form-label">Color de Fondo</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="backgroundColor" class="color-picker" value="#0d0d0d">
+              <input type="text" id="backgroundColorValue" class="color-value" value="#0d0d0d">
+            </div>
+          </div>
+
+          <div class="form-group" id="gradientGroup" style="display: none;">
+            <label class="form-label">Degradado (Abajo → Arriba)</label>
+            <div class="color-picker-wrapper" style="margin-bottom: 8px;">
+              <input type="color" id="gradientStart" class="color-picker" value="#0d0d0d">
+              <input type="text" id="gradientStartValue" class="color-value" value="#0d0d0d">
+            </div>
+            <div class="color-picker-wrapper">
+              <input type="color" id="gradientEnd" class="color-picker" value="#1a1a1a">
+              <input type="text" id="gradientEndValue" class="color-value" value="#1a1a1a">
+            </div>
+          </div>
+
+          <div class="form-group" id="imageGroup" style="display: none;">
+            <label class="form-label">URL de Imagen de Fondo</label>
+            <input type="text" class="form-input" id="backgroundImage" placeholder="https://...">
+          </div>
+        </div>
+        <div class="section-actions">
+          <button class="btn-secondary" id="builderBackBtn" disabled>← Atrás</button>
+          <button class="btn-primary" id="builderNextBtn">Siguiente →</button>
+        </div>
+      </div>
+
+      <!-- Sección: Prompt -->
+      <div id="promptSection" class="edit-section">
+        <div class="editor-section-card">
+          <h2 class="editor-section-title">Configuración del Prompt</h2>
+          
+          <div class="form-group">
+            <label class="form-label">Mensaje de Bienvenida</label>
+            <textarea class="form-textarea" id="welcomeMessage" placeholder="Ej: Hola, soy el asistente virtual de [tu negocio]. ¿En qué puedo ayudarte hoy?" maxlength="200"></textarea>
+            <div class="form-helper">Máximo 200 caracteres</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Nombre del negocio (para personalizar respuestas)</label>
+            <input type="text" class="form-input" id="businessNameInput" placeholder="Ej: Tienda de Ropa">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Contexto y Personalidad del Negocio</label>
+            <textarea class="form-textarea" id="businessContext" placeholder="Describe el contexto de tu negocio y la personalidad que debe tener el agente..." maxlength="2000"></textarea>
+            <div class="form-helper">Máximo 2000 caracteres</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">System Prompt (instrucciones técnicas)</label>
+            <textarea class="form-textarea" id="systemPrompt" placeholder="Instrucciones técnicas adicionales para el comportamiento del agente..." maxlength="4000"></textarea>
+            <div class="form-helper">Máximo 4000 caracteres</div>
+          </div>
+        </div>
+        <div class="section-actions">
+          <button class="btn-secondary" id="promptBackBtn">← Atrás</button>
+          <button class="btn-primary" id="promptNextBtn">Siguiente →</button>
+        </div>
+      </div>
+
+      <!-- Sección: Integraciones -->
+      <div id="integrationsSection" class="edit-section">
+        <div class="editor-section-card">
+          <h2 class="editor-section-title">Integraciones</h2>
+          
+          <h3 style="margin: 20px 0 12px; font-size: 1.1rem; font-weight: 600;">Google Sheets</h3>
+          <div class="form-group">
+            <label class="form-label">Sheet ID de base de datos</label>
+            <input type="text" class="form-input" id="databaseSheetId" placeholder="Ej: 1AbCdeFGhIJkLmNopQRsTuvWXyz123456789">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Indicaciones para la IA</label>
+            <input type="text" class="form-input" id="sheetsPrompt" placeholder="Describe cómo usar este sheet">
+          </div>
+
+          <h3 style="margin: 20px 0 12px; font-size: 1.1rem; font-weight: 600;">Google Drive</h3>
+          <div class="form-group">
+            <label class="form-label">Folder ID</label>
+            <input type="text" class="form-input" id="driveFolderId" placeholder="Ej: 1AbCdeFGhIJkLmNopQRsTuvWXyz123456789">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Indicaciones para la IA</label>
+            <input type="text" class="form-input" id="drivePrompt" placeholder="Describe cómo usar esta carpeta">
+          </div>
+
+          <h3 style="margin: 20px 0 12px; font-size: 1.1rem; font-weight: 600;">Google Calendar</h3>
+          <div class="form-group">
+            <label class="form-label">Calendar ID</label>
+            <input type="text" class="form-input" id="calendarId" placeholder="primary o ID específico">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Indicaciones para la IA</label>
+            <input type="text" class="form-input" id="calendarPrompt" placeholder="Describe cómo usar el calendario">
+          </div>
+
+        </div>
+        <div class="section-actions">
+          <button class="btn-secondary" id="integrationsBackBtn">← Atrás</button>
+          <button class="btn-primary" id="saveBtn">Guardar Cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Autenticación -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Iniciar Sesión</h3>
+        <button class="modal-close" aria-label="Cerrar modal">×</button>
+      </div>
+      <form id="authForm"></form>
+    </div>
+  </div>
+
+  <script src="js/config.js?v=20261109b"></script>
+  <script src="js/main.js?v=20261109s"></script>
+  <script src="js/myia-edit-flow.js?v=1.3"></script>
+  <script src="js/auth-modal.js?v=20261108"></script>
+  <script src="js/chatwith-paula.js?v=20261109a"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Robots.txt de ChatWith (crysantem.tech)
+User-agent: *
+Allow: /
+# Páginas públicas de la app
+Allow: /myia-plans.html
+# Panel, pagos y configuración: requieren cuenta, no se indexan
+Disallow: /myia-
+Disallow: /cuenta.html
+Disallow: /ingresar.html
+Disallow: /api/
+
+Sitemap: https://crysantem.tech/sitemap.xml

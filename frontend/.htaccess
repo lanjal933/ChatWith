@@ -1,0 +1,40 @@
+RewriteEngine On
+
+# Anti-cache para archivos HTML y JS
+<IfModule mod_headers.c>
+  # Desactivar cache para archivos HTML
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "Wed, 11 Jan 1984 05:00:00 GMT"
+  </FilesMatch>
+
+  # Desactivar cache para archivos JS
+  <FilesMatch "\.js$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "Wed, 11 Jan 1984 05:00:00 GMT"
+  </FilesMatch>
+
+  # Desactivar cache para archivos CSS
+  <FilesMatch "\.css$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "Wed, 11 Jan 1984 05:00:00 GMT"
+  </FilesMatch>
+</IfModule>
+
+# No reescribir archivos estáticos (js, css, imágenes, etc.)
+RewriteCond %{REQUEST_URI} \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ [NC]
+RewriteRule .* - [L]
+
+# Redirigir según el slug al archivo HTML correspondiente
+RewriteRule ^responde-.*$ myia-responde.html [L]
+RewriteRule ^asiste-.*$ myia-asiste.html [L]
+RewriteRule ^automatiza-.*$ myia-automatiza.html [L]
+RewriteRule ^intelligence-.*$ myia-intelligence.html [L]
+
+# Para todo lo demás, redirigir a myia-responde.html (por defecto)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ myia-responde.html [L,QSA]

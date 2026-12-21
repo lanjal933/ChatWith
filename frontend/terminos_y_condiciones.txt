@@ -1,0 +1,511 @@
+# TÉRMINOS Y CONDICIONES DE USO — CRYSANTEM
+
+**Última actualización:** 12 de octubre de 2026  
+**Sitio web:** https://crysantem.tech
+
+## 1. Identificación y objeto
+
+Los presentes Términos y Condiciones regulan el acceso y uso del sitio web de Crysantem, sus demostraciones, servicios digitales, agentes de inteligencia artificial, automatizaciones, planes comerciales y canales de contacto.
+
+Crysantem desarrolla soluciones tecnológicas que pueden incluir agentes de inteligencia artificial, chatbots, sitios web personalizados, automatizaciones e integraciones con plataformas de terceros.
+
+**Titular del servicio:** [Nombre completo o razón social del titular].  
+**Identificación fiscal:** [CUIT u otro identificador aplicable].  
+**Domicilio legal:** [Domicilio legal].  
+**Contacto:** consultas@crysantem.tech.
+
+En adelante, «Crysantem» identifica al proveedor del servicio y «Cliente» o «Usuario» identifica a quien accede, contrata o utiliza sus servicios, según corresponda.
+
+## 2. Aceptación de los términos
+
+El acceso al sitio implica la aceptación de las disposiciones aplicables a su utilización. La contratación de un servicio requiere, además, la aceptación de las condiciones comerciales correspondientes.
+
+Antes de contratar, el Cliente debe poder consultar las condiciones aplicables, las funcionalidades incluidas, el precio, los límites y las condiciones de cancelación.
+
+Si el Cliente no está de acuerdo con las condiciones aplicables, deberá abstenerse de utilizar las funcionalidades correspondientes, sin perjuicio de los derechos que legalmente le asistan respecto de una contratación ya realizada.
+
+Cuando una condición particular de un presupuesto o contrato firmado difiera de estos términos generales, prevalecerá la condición particular para el servicio contratado, salvo que contradiga una norma imperativa.
+
+## 3. Descripción de los servicios
+
+Crysantem puede ofrecer, entre otros:
+
+- Agentes de IA para atención al cliente.
+- Chatbots integrados en sitios web, Telegram, Discord u otros canales compatibles.
+- Sistemas personalizados de preguntas y respuestas.
+- Automatizaciones de procesos comerciales.
+- Integraciones con Google Calendar, Gmail y Google Drive.
+- Gestión de citas, notificaciones y comunicaciones automatizadas.
+- Desarrollo de sitios web y soluciones digitales a medida.
+- Servicios de configuración, mantenimiento y soporte.
+
+Las características concretas de cada servicio serán las indicadas en la oferta vigente, el presupuesto aceptado y las condiciones particulares correspondientes.
+
+Las demostraciones gratuitas tienen finalidad ilustrativa. Su comportamiento, disponibilidad y funcionalidades no constituyen por sí solos una garantía de que un servicio contratado tendrá resultados idénticos.
+
+## 4. Información comercial, precios y contratación
+
+Los precios, límites y características publicados en el sitio corresponden a la oferta comercial vigente al momento de la consulta y podrán actualizarse para futuras contrataciones.
+
+Los cambios de precio no modificarán retroactivamente importes ya abonados ni condiciones contractuales vigentes, salvo que exista una base contractual y legal válida para ello.
+
+Antes de confirmar una contratación, Crysantem informará el precio aplicable, la modalidad de pago, la periodicidad de los cargos, las prestaciones incluidas y los costos adicionales que correspondan.
+
+Las integraciones, desarrollos y funcionalidades no incluidas expresamente en el plan o presupuesto contratado no se consideran incluidas por el solo hecho de ser técnicamente posibles.
+
+Una consulta, reunión comercial o solicitud de presupuesto no constituye una obligación de contratar para ninguna de las partes.
+
+## 5. Obligaciones del Cliente
+
+El Cliente se compromete a:
+
+1. Proporcionar información veraz, actualizada y suficiente para configurar el servicio.
+2. Contar con los derechos y autorizaciones necesarios sobre textos, imágenes, documentos, marcas y demás materiales que facilite.
+3. Revisar la configuración y el comportamiento del agente antes de utilizarlo en producción.
+4. Mantener el control de sus cuentas, credenciales y permisos de terceros.
+5. Utilizar el servicio conforme a la ley y a las condiciones contratadas.
+6. Pagar los importes acordados dentro de los plazos correspondientes.
+7. No intentar acceder sin autorización a sistemas, credenciales, datos o recursos de Crysantem o de otros clientes.
+8. No utilizar el servicio para fraude, spam, suplantación de identidad, acoso, actividades ilícitas o vulneraciones de derechos.
+9. Informar oportunamente los errores reproducibles y aportar la información razonablemente necesaria para diagnosticarlos.
+10. Designar a una persona autorizada para aprobar cambios y tomar decisiones sobre el proyecto.
+
+El Cliente es responsable de la exactitud de la información comercial, técnica y operativa que suministre al agente de IA.
+
+## 6. Inteligencia artificial y límites de funcionamiento
+
+Los agentes de IA generan respuestas y pueden ejecutar acciones automatizadas según su configuración, sus instrucciones, las herramientas disponibles y la información accesible.
+
+Por la naturaleza de esta tecnología, pueden producir respuestas incorrectas, incompletas, desactualizadas o inesperadas. Las integraciones externas también pueden fallar, limitar solicitudes o modificar su funcionamiento.
+
+Salvo que se pacte expresamente una prestación diferente, Crysantem no garantiza:
+
+- Que toda respuesta de IA sea correcta o completa.
+- Que el agente convierta todas las consultas en ventas.
+- Un número determinado de clientes, reservas, ingresos o conversiones.
+- La disponibilidad ininterrumpida de servicios de terceros.
+- La ausencia absoluta de errores técnicos.
+- La compatibilidad permanente con plataformas externas que puedan modificar sus sistemas.
+
+Cuando una acción tenga consecuencias comerciales, económicas, contractuales o relevantes para terceros, el Cliente deberá establecer los controles y las verificaciones humanas que correspondan.
+
+Las funcionalidades automáticas de agenda, correo electrónico y otras integraciones deberán probarse y configurarse de manera adecuada antes de su uso operativo.
+
+## 7. Alcance del soporte técnico
+
+El soporte comprende la asistencia razonablemente necesaria para utilizar y mantener las funcionalidades incluidas en el servicio contratado.
+
+Salvo que se acuerde por escrito, el soporte no incluye:
+
+- Desarrollar funcionalidades nuevas.
+- Rediseñar el proyecto por cambios de preferencia del Cliente.
+- Corregir modificaciones efectuadas por terceros.
+- Resolver problemas originados exclusivamente en servicios, cuentas o infraestructura ajenos a Crysantem.
+- Capacitación ilimitada o asistencia fuera de los canales y horarios acordados.
+- Reconstruir configuraciones alteradas por el Cliente o por terceros.
+- Ejecutar tareas que no formen parte del alcance contratado.
+
+Las solicitudes adicionales podrán presupuestarse de forma independiente.
+
+Crysantem no garantiza tiempos de respuesta o resolución específicos salvo que se haya pactado un SLA por escrito.
+
+## 8. Solicitudes, cambios y comunicación
+
+Las instrucciones sobre cambios, entregas, configuraciones y aprobaciones deberán comunicarse por los canales oficiales indicados para el proyecto.
+
+Cuando exista una persona designada por el Cliente como responsable del proyecto, Crysantem podrá basarse en las instrucciones de esa persona mientras no se notifique válidamente un cambio de autorización.
+
+Las solicitudes contradictorias o incompletas podrán requerir aclaraciones antes de su ejecución.
+
+Los cambios de alcance, las modificaciones importantes y las solicitudes extraordinarias podrán requerir presupuesto y plazo adicionales.
+
+Crysantem no está obligado a ejecutar inmediatamente solicitudes urgentes que no formen parte del servicio contratado.
+
+## 9. Conducta y prevención de abusos
+
+Crysantem mantiene una política de trato profesional y espera el mismo trato por parte de sus clientes.
+
+No se tolerarán conductas como:
+
+- Amenazas, insultos reiterados o acoso dirigido al personal.
+- Discriminación, intimidación o difusión deliberada de información falsa.
+- Intentos de obtener trabajo adicional mediante amenazas o coacciones.
+- Solicitudes reiteradas que ya hayan sido respondidas, cuando se utilicen para hostigar o impedir injustificadamente el trabajo.
+- Accesos no autorizados, ataques, manipulación de sistemas o abuso de recursos.
+- Exigencias de prestaciones que no hayan sido contratadas, acompañadas de amenazas o conductas abusivas.
+
+Ante estas situaciones, Crysantem podrá establecer un canal único de comunicación, solicitar que las instrucciones se consoliden por escrito, limitar las comunicaciones no esenciales o suspender temporalmente el acceso cuando sea necesario para proteger la seguridad o evitar un daño.
+
+Cuando corresponda, se documentarán los incidentes y se comunicará al Cliente la medida adoptada y, si procede, cómo regularizar la situación.
+
+La existencia de una queja, un reclamo legítimo o el ejercicio de un derecho legal no constituye por sí solo una conducta abusiva ni justifica una represalia.
+
+Las medidas de suspensión o terminación deberán ser proporcionales a la situación y respetar los derechos legales del Cliente.
+
+## 10. Propiedad intelectual
+
+Salvo acuerdo escrito en contrario, Crysantem conserva los derechos que le correspondan sobre su código reutilizable, componentes, arquitectura, plantillas, herramientas internas, metodologías, sistemas de automatización y conocimientos técnicos preexistentes.
+
+El Cliente conserva los derechos que le correspondan sobre los materiales propios que aporte, sujeto a las licencias o autorizaciones de terceros que resulten aplicables.
+
+La contratación de un servicio no implica automáticamente la cesión del código fuente, de las herramientas internas ni de la propiedad intelectual de Crysantem.
+
+El alcance de las licencias, entregables y derechos de uso se determinará en las condiciones particulares o el presupuesto aceptado.
+
+Ninguna disposición de esta sección restringe los derechos que correspondan al Cliente por normas imperativas ni las licencias de terceros aplicables.
+
+## 11. Servicios de terceros
+
+El funcionamiento de los servicios puede depender de plataformas externas, proveedores de infraestructura, APIs, servicios de IA, sistemas de mensajería y cuentas del propio Cliente.
+
+El uso de estos servicios puede estar sujeto a términos, tarifas, límites, políticas y requisitos propios.
+
+Crysantem no controla las decisiones comerciales, interrupciones o cambios de funcionamiento de proveedores independientes. No obstante, cuando una incidencia afecte una prestación contratada, Crysantem actuará dentro de su ámbito de control para diagnosticarla y, cuando sea razonablemente posible, ofrecer una solución alternativa.
+
+Los costos de terceros que no estén expresamente incluidos en la oferta serán informados antes de su contratación o utilización facturable.
+
+## 12. Pagos, mora y suspensión
+
+El Cliente deberá abonar los importes acordados según la modalidad, moneda, periodicidad y vencimientos informados al contratar.
+
+En los servicios de suscripción, la falta de pago podrá dar lugar a la suspensión de las prestaciones afectadas, previa notificación cuando corresponda y respetando las exigencias legales aplicables.
+
+Cuando sea posible, Crysantem informará el importe pendiente, el motivo de la suspensión y las condiciones para reactivar el servicio.
+
+La suspensión no extingue automáticamente las obligaciones de pago ya devengadas ni autoriza a cobrar importes que no correspondan.
+
+Los cargos, intereses y costos de gestión por mora solo podrán aplicarse cuando estén debidamente informados, sean contractualmente válidos y estén permitidos por la normativa aplicable.
+
+## 13. Cancelación y derecho de arrepentimiento
+
+El Cliente podrá solicitar la cancelación de una suscripción mediante el procedimiento y canal informados al contratar.
+
+La cancelación impedirá futuras renovaciones desde la fecha efectiva que corresponda conforme a las condiciones contratadas y a la normativa aplicable. Los importes pendientes por prestaciones ya realizadas o períodos devengados se tratarán de acuerdo con el contrato y la ley.
+
+Cuando resulte aplicable el derecho de arrepentimiento previsto para contrataciones a distancia, Crysantem respetará el plazo, procedimiento y efectos establecidos por la legislación correspondiente.
+
+No se entenderá que el Cliente renuncia a derechos legales por el mero hecho de aceptar estos términos.
+
+Los reembolsos, cuando correspondan, se tramitarán conforme a las condiciones informadas al contratar y a la normativa aplicable.
+
+## 14. Protección de datos
+
+El tratamiento de datos personales y de datos obtenidos mediante servicios de terceros se regirá por la Política de Privacidad aplicable, que complementa estos términos.
+
+Las integraciones con Google se rigen además por la política específica de uso de datos de Google OAuth publicada por Crysantem.
+
+El Cliente deberá contar con las bases legales, avisos y autorizaciones que le correspondan para incorporar datos de sus clientes a los sistemas que contrate.
+
+## 15. Disponibilidad y mantenimiento
+
+Crysantem podrá realizar tareas razonables de mantenimiento, actualizaciones, correcciones de seguridad y cambios técnicos necesarios para operar el servicio.
+
+Cuando sea viable, las interrupciones planificadas se comunicarán con antelación.
+
+No se garantiza una disponibilidad del 100 % salvo acuerdo expreso y escrito.
+
+Si se contrata un SLA, sus condiciones específicas prevalecerán sobre esta cláusula en lo que resulte aplicable.
+
+## 16. Limitación de responsabilidad
+
+Crysantem responderá por los incumplimientos y daños que legalmente le sean imputables, dentro de los límites permitidos por la legislación aplicable.
+
+En la medida permitida por la ley, Crysantem no será responsable por pérdidas ocasionadas exclusivamente por información incorrecta proporcionada por el Cliente, modificaciones no autorizadas, uso contrario a las instrucciones, fallos de servicios externos fuera de su control o decisiones tomadas por el Cliente sin las verificaciones necesarias.
+
+Esta cláusula no excluye ni limita responsabilidades que legalmente no puedan excluirse, los derechos irrenunciables de los consumidores ni las garantías que correspondan.
+
+## 17. Modificaciones de los términos
+
+Crysantem podrá actualizar estos términos para reflejar cambios normativos, técnicos o comerciales.
+
+Las modificaciones se publicarán indicando su fecha de vigencia. Cuando un cambio afecte sustancialmente una suscripción vigente, se comunicará al Cliente y se aplicará conforme al contrato y a la normativa correspondiente.
+
+Las modificaciones no podrán eliminar retroactivamente derechos adquiridos ni alterar unilateralmente condiciones esenciales cuando la ley o el contrato no lo permitan.
+
+## 18. Resolución de conflictos
+
+Las partes procurarán resolver de buena fe cualquier desacuerdo mediante comunicación escrita y una descripción concreta del problema.
+
+El Cliente deberá aportar, cuando sea razonablemente posible, ejemplos, fechas, capturas u otros elementos que permitan evaluar el reclamo.
+
+Esta solicitud de información no condiciona el ejercicio de derechos legales ni impide acudir a los organismos o autoridades competentes.
+
+Las relaciones contractuales se regirán por la legislación aplicable. Cuando corresponda una relación de consumo, se respetarán las reglas de competencia y jurisdicción que protejan al consumidor.
+
+## 19. Divisibilidad
+
+Si una disposición de estos términos fuera declarada inválida o inaplicable, ello no afectará automáticamente la validez de las restantes disposiciones.
+
+La disposición afectada se interpretará o sustituirá, en la medida legalmente posible, por otra que respete la normativa y conserve la finalidad legítima perseguida.
+
+## 20. Contacto
+
+Para consultas contractuales, solicitudes de soporte o comunicaciones formales:
+
+**Correo electrónico:** consultas@crysantem.tech  
+**Sitio web:** https://crysantem.tech
+
+**Fin de los Términos y Condiciones generales de Crysantem.**
+
+# CONDICIONES PARTICULARES DE LOS SERVICIOS, MANTENIMIENTO Y LICENCIA DE USO — CRYSANTEM
+
+**Última actualización:** 12 de octubre de 2026  
+**Proveedor:** Crysantem  
+**Sitio web:** https://crysantem.tech
+
+Estas condiciones complementan los Términos y Condiciones generales de Crysantem y regulan específicamente la contratación, configuración, uso, mantenimiento y continuidad de los agentes de IA, sitios web personalizados, automatizaciones e integraciones.
+
+## 1. Alcance del contrato
+
+El servicio contratado será el que figure en el plan, presupuesto, orden de trabajo o propuesta aceptada por el Cliente.
+
+El documento de contratación deberá identificar, según corresponda:
+
+- Las funcionalidades incluidas.
+- Los canales de comunicación habilitados.
+- Los límites de uso.
+- Las integraciones incluidas.
+- Los entregables.
+- El plazo estimado de implementación.
+- El precio de implementación, si corresponde.
+- El mantenimiento mensual.
+- Los costos de terceros.
+- Las condiciones de soporte.
+- Los requisitos que deberá proporcionar el Cliente.
+
+Las funciones que no estén incluidas expresamente se considerarán fuera del alcance y podrán contratarse por separado.
+
+La descripción comercial general no sustituye la definición concreta de una funcionalidad personalizada.
+
+## 2. Planes estándar y límites de uso
+
+Los planes estándar publicados en Crysantem podrán incluir las siguientes prestaciones, de acuerdo con la oferta vigente:
+
+**Responde:** atención automatizada básica y hasta 1.000 mensajes mensuales.
+
+**Asiste:** funciones de asistencia contextual, integración con Google Drive cuando esté incluida y hasta 2.500 mensajes mensuales.
+
+**Automatiza:** funciones operativas e integración con Google Calendar cuando esté incluida, con hasta 5.000 mensajes mensuales.
+
+**Crysantem Intelligence:** funciones avanzadas e integraciones con Gmail, Google Drive y Google Calendar cuando estén habilitadas, con límites de uso definidos según la oferta correspondiente.
+
+Las características, precios y límites exactos serán los informados al contratar. Si la oferta vigente difiere de esta descripción general, prevalecerá la oferta concreta aceptada.
+
+### 2.1. Medición de mensajes
+
+El Cliente deberá consultar la definición de mensaje y la metodología de medición aplicables a su plan antes de contratar.
+
+Si el límite se alcanza, Crysantem podrá restringir temporalmente las nuevas interacciones, proponer un plan superior o presupuestar capacidad adicional.
+
+No se considerará incluido un volumen ilimitado cuando la oferta indique un límite.
+
+### 2.2. Uso extraordinario
+
+Crysantem podrá aplicar medidas proporcionales frente a un uso que exceda los límites contratados, comprometa la estabilidad del servicio o genere costos externos extraordinarios no contemplados en el plan.
+
+Cuando sea posible, informará al Cliente y ofrecerá alternativas antes de aplicar cargos adicionales.
+
+No se cobrarán ampliaciones de capacidad no aceptadas por el Cliente, salvo que exista una autorización previa y válida para el consumo correspondiente.
+
+## 3. Implementación y entrega
+
+El trabajo comenzará cuando se hayan cumplido los requisitos de inicio informados para el proyecto, que podrán incluir el pago inicial, la entrega de materiales, la aprobación del alcance y la concesión de los accesos necesarios.
+
+Los plazos de implementación serán estimativos salvo que se establezca por escrito una fecha de entrega vinculante.
+
+Los retrasos causados por la falta de información, accesos, aprobaciones o materiales del Cliente podrán desplazar proporcionalmente el calendario.
+
+Si la falta de colaboración impide continuar, Crysantem notificará los elementos pendientes y las consecuencias previsibles. Cuando corresponda, las partes acordarán un nuevo calendario o la terminación del proyecto conforme al contrato y a la ley.
+
+Crysantem no será responsable de retrasos que no le sean imputables, sin perjuicio de sus obligaciones de comunicación y mitigación.
+
+## 4. Revisión y aceptación de entregables
+
+Cuando un proyecto incluya entregables verificables, Crysantem podrá solicitar al Cliente que los revise y comunique defectos reproducibles en un plazo acordado por escrito.
+
+Los informes de errores deberán describir, en la medida posible, el comportamiento observado, el resultado esperado y los pasos para reproducirlo.
+
+La aceptación de un entregable no libera a Crysantem de corregir defectos que correspondan conforme al contrato o a las garantías legales aplicables.
+
+La falta de respuesta del Cliente no se interpretará como una renuncia a derechos legales ni como aceptación automática de defectos conocidos. Las consecuencias de la falta de revisión deberán establecerse expresamente en el contrato y respetar la normativa aplicable.
+
+## 5. Cambios de alcance y solicitudes adicionales
+
+Una solicitud se considerará un cambio de alcance cuando requiera una funcionalidad no incluida, una integración adicional, un rediseño sustancial, un cambio en la lógica aprobada o una modificación que exceda el soporte contratado.
+
+Antes de ejecutar un cambio facturable, Crysantem comunicará su alcance, precio y efecto estimado sobre los plazos, y solicitará la aprobación correspondiente.
+
+Crysantem podrá rechazar solicitudes que sean técnicamente inviables, inseguras, ilegales o incompatibles con las limitaciones razonables del servicio.
+
+Los cambios de preferencia del Cliente posteriores a una aprobación no serán automáticamente gratuitos. Su tratamiento dependerá del alcance original, del estado del proyecto y de las condiciones contractuales.
+
+## 6. Mantenimiento mensual
+
+El mantenimiento comprende las tareas especificadas en la oferta contratada, que pueden incluir supervisión técnica, correcciones, actualizaciones, conservación de integraciones y soporte operativo.
+
+El mantenimiento no implica que todo desarrollo nuevo, cambio comercial, rediseño o ampliación funcional quede incluido sin costo adicional.
+
+La necesidad de mantenimiento, su precio y su periodicidad deberán informarse antes de la contratación.
+
+Cuando el mantenimiento sea una condición necesaria para mantener operativo el agente, esta circunstancia deberá comunicarse claramente al Cliente.
+
+## 7. Suscripciones, renovación y cancelación
+
+Las suscripciones se facturarán con la periodicidad informada al contratar.
+
+Si se trata de una suscripción con renovación automática, el Cliente deberá ser informado previamente sobre su periodicidad, precio, mecanismo de cobro y procedimiento de cancelación.
+
+El Cliente podrá cancelar la renovación mediante el canal habilitado. La fecha efectiva de cancelación y el tratamiento del período ya abonado se determinarán conforme a las condiciones informadas y a la legislación aplicable.
+
+La cancelación de una suscripción no autoriza a Crysantem a retener importes que deban reembolsarse legalmente.
+
+Cuando corresponda el derecho de arrepentimiento en una contratación a distancia, se respetarán sus condiciones legales.
+
+Los proyectos a medida y los servicios digitales personalizados se regirán por el alcance contratado y por las normas aplicables a su naturaleza. La personalización no elimina automáticamente todos los derechos de cancelación, devolución o reparación que pudieran corresponder.
+
+## 8. Mora y suspensión del servicio
+
+Si el Cliente no abona un importe vencido, Crysantem podrá notificar la deuda y solicitar su regularización.
+
+Cuando el incumplimiento persista, podrá suspender las funcionalidades afectadas en la medida permitida por el contrato y la ley, considerando la gravedad del incumplimiento, los avisos efectuados y las consecuencias previsibles.
+
+La suspensión podrá impedir el funcionamiento del agente, de las automatizaciones o de las integraciones dependientes del servicio.
+
+La suspensión no constituye una transferencia de propiedad sobre los datos del Cliente ni autoriza a destruirlos arbitrariamente.
+
+Una vez regularizada la situación, Crysantem podrá reactivar el servicio conforme a las condiciones de contratación y a los tiempos técnicos razonables.
+
+Los costos de reactivación solo se aplicarán si fueron informados previamente y son legalmente procedentes.
+
+## 9. Finalización del servicio y transición
+
+Al terminar la relación contractual, las partes deberán cumplir las obligaciones pendientes que les correspondan.
+
+El Cliente podrá solicitar la información o los materiales que le correspondan y que sean técnicamente exportables, sujetos a los derechos de terceros, las condiciones de licencia y las obligaciones legales aplicables.
+
+La entrega de código fuente, configuraciones internas, flujos propietarios, credenciales de infraestructura o documentación técnica interna no estará incluida automáticamente, salvo que se haya pactado expresamente.
+
+Cuando corresponda, las partes podrán contratar por separado servicios de migración, transferencia técnica o asistencia para la transición.
+
+La terminación no habilita a Crysantem a retener datos personales en contra de la ley ni a impedir injustificadamente que el Cliente acceda a los datos que legalmente le correspondan.
+
+## 10. Licencia de uso y propiedad intelectual
+
+Salvo pacto escrito en contrario, Crysantem conserva la titularidad de su código fuente reutilizable, librerías propias, componentes, arquitectura, plantillas, sistemas de automatización, metodologías y herramientas internas preexistentes.
+
+Una vez satisfechas las condiciones de pago aplicables, el Cliente obtiene una licencia de uso del servicio contratado, limitada al propósito, duración y alcance acordados.
+
+La licencia no implica una cesión automática de propiedad intelectual ni autoriza a revender, sublicenciar, copiar o distribuir componentes propietarios de Crysantem fuera de lo permitido contractualmente.
+
+Los materiales aportados por el Cliente continúan sujetos a los derechos que correspondan a sus titulares. El Cliente autoriza su uso únicamente en la medida necesaria para prestar el servicio contratado.
+
+Los componentes de código abierto y servicios de terceros se rigen por sus respectivas licencias y condiciones.
+
+Si el Cliente requiere propiedad exclusiva, entrega de código fuente o cesión de derechos, estas condiciones deberán negociarse expresamente y documentarse por escrito.
+
+## 11. Integraciones con Google y otras plataformas
+
+Las integraciones dependen de las autorizaciones, APIs, permisos y políticas de los proveedores correspondientes.
+
+El Cliente deberá autorizar las conexiones requeridas y mantener sus cuentas en condiciones de uso.
+
+Crysantem no solicitará que el Cliente entregue su contraseña de Google directamente a Crysantem cuando la integración utilice OAuth.
+
+Los permisos se solicitarán según las funcionalidades contratadas. El Cliente podrá revocar las autorizaciones desde la configuración de su cuenta.
+
+La revocación, expiración de tokens, cambios de API, restricciones de cuota o modificaciones de políticas de terceros pueden interrumpir funciones dependientes de esas plataformas.
+
+Crysantem procurará diagnosticar y resolver las incidencias que estén dentro de su ámbito de control, pero no garantiza que un proveedor externo mantenga indefinidamente una API o funcionalidad.
+
+El tratamiento de los datos obtenidos mediante Google se rige por la Política de Privacidad y Uso de Datos de Google publicada por Crysantem.
+
+## 12. Seguridad y responsabilidades del Cliente
+
+El Cliente deberá proteger sus credenciales, dispositivos, cuentas externas y permisos de acceso.
+
+También deberá notificar a Crysantem cualquier sospecha razonable de acceso no autorizado que pueda afectar al servicio.
+
+Crysantem podrá aplicar medidas de seguridad razonables, como revocar credenciales comprometidas, limitar solicitudes, deshabilitar temporalmente una integración o solicitar una nueva autorización.
+
+Estas medidas deberán ser proporcionales al riesgo y no se utilizarán para eludir obligaciones contractuales.
+
+El Cliente no deberá utilizar los servicios para procesar información de forma ilícita ni cargar datos que no tenga derecho a utilizar.
+
+Cuando el servicio trate información personal de terceros, cada parte será responsable de las obligaciones que le correspondan según su función y la normativa aplicable.
+
+## 13. Incidentes, errores y mantenimiento correctivo
+
+Cuando se detecte un error, las partes colaborarán razonablemente para determinar su origen.
+
+Crysantem podrá solicitar registros técnicos, capturas, ejemplos y pasos de reproducción, evitando pedir contraseñas u otra información innecesaria.
+
+Si el error corresponde a una prestación incluida, Crysantem lo tratará conforme al soporte y a las garantías aplicables.
+
+Si la causa se encuentra exclusivamente en una cuenta del Cliente, un cambio realizado por un tercero o un servicio externo, las tareas adicionales podrán presupuestarse, previa comunicación de su alcance.
+
+Ninguna de estas disposiciones elimina las garantías legales aplicables a los servicios contratados.
+
+## 14. Conductas abusivas y protección de la relación profesional
+
+Las diferencias técnicas, los reclamos por errores y las solicitudes razonables de cumplimiento forman parte normal de una relación contractual.
+
+Sin embargo, Crysantem podrá adoptar medidas proporcionales cuando existan amenazas, acoso reiterado, intentos de coacción, accesos indebidos, abuso deliberado de recursos o conductas que pongan en riesgo al personal, los sistemas o a otros clientes.
+
+Las medidas podrán incluir:
+
+- Centralizar la comunicación en un canal escrito.
+- Solicitar que varias observaciones se consoliden en un único informe.
+- Limitar comunicaciones repetitivas que no aporten información nueva.
+- Suspender temporalmente accesos afectados por un riesgo de seguridad.
+- Dar por terminada la prestación en los supuestos previstos contractualmente y permitidos por la ley.
+
+Cuando la situación lo permita, Crysantem informará el motivo de la medida y las acciones necesarias para resolverla.
+
+El uso de estos mecanismos no puede impedir el ejercicio de derechos legales, el acceso a autoridades competentes ni la presentación de reclamaciones legítimas.
+
+## 15. Responsabilidad por decisiones automatizadas
+
+El Cliente es responsable de determinar si las funciones automatizadas son adecuadas para sus procesos y de establecer controles humanos cuando sean necesarios.
+
+Salvo pacto específico, los agentes de IA no sustituyen asesoramiento profesional jurídico, médico, financiero ni otras evaluaciones especializadas.
+
+Crysantem no garantiza que una respuesta automatizada constituya una decisión correcta para todos los casos.
+
+Cuando el agente pueda realizar reservas, enviar comunicaciones o modificar datos, el Cliente deberá revisar las reglas de funcionamiento, las autorizaciones y los mecanismos de corrección disponibles.
+
+La responsabilidad de cada parte se determinará conforme a sus obligaciones contractuales y a la legislación aplicable.
+
+## 16. Confidencialidad
+
+Las partes se comprometen a tratar como confidencial la información no pública que reciban de la otra parte con motivo del servicio, cuando su naturaleza o las circunstancias indiquen razonablemente que debe mantenerse reservada.
+
+Esta obligación no se aplicará a información que sea pública legítimamente, que ya se conociera de manera lícita, que se obtenga legítimamente de un tercero o cuya divulgación sea exigida por una autoridad competente.
+
+La información confidencial solo podrá utilizarse para ejecutar el contrato, salvo autorización o fundamento legal distinto.
+
+## 17. Cambios de proveedor y continuidad técnica
+
+Si un proveedor externo deja de ofrecer una funcionalidad, modifica sus condiciones o introduce costos nuevos, Crysantem evaluará las alternativas razonablemente disponibles.
+
+Las modificaciones que impliquen nuevos costos para el Cliente deberán comunicarse antes de asumir compromisos facturables adicionales.
+
+Si una funcionalidad esencial deja de estar disponible y no existe una alternativa razonable, las partes podrán acordar una modificación del alcance o la terminación de la parte afectada, conforme al contrato y a los derechos que correspondan.
+
+## 18. Prevalencia y aceptación
+
+Estas condiciones se aplican junto con los Términos y Condiciones generales de Crysantem.
+
+El presupuesto, orden de trabajo o contrato particular identificará las condiciones comerciales específicas de cada servicio.
+
+En caso de contradicción, prevalecerá el acuerdo particular para el alcance contratado, siempre que sea válido y no contradiga normas imperativas.
+
+La aceptación deberá registrarse mediante un mecanismo que permita identificar la versión de las condiciones aceptadas y la contratación correspondiente.
+
+## 19. Contacto
+
+Para cuestiones relativas al alcance, mantenimiento, licencias, integraciones o terminación de servicios:
+
+**Correo electrónico:** consultas@crysantem.tech  
+**Sitio web:** https://crysantem.tech
+
+**Fin de las Condiciones Particulares de los Servicios de Crysantem.**

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/chatwith-consent.js?v=20261109b"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crysantem COWORKERS</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6.6">
+  <script src="js/config.js?v=20261109b"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2306070a'/%3E%3Cpath d='M9 10.5h14a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6.2L12 25v-3.5H9A2.5 2.5 0 0 1 6.5 19v-6A2.5 2.5 0 0 1 9 10.5Z' fill='%233cf29b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/chatwith-app.css?v=20261109h">
+  <script src="js/chatwith-shell.js?v=20261203a" defer></script>
+  <script src="js/chatwith-auth.js?v=20261109s" data-require-login></script>
+</head>
+<body class="myia-page">
+  <nav class="navbar">
+    <div class="container navbar-content">
+      <a href="index.html" class="navbar-logo cw-brand" aria-label="ChatWith, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" style="width:28px;height:28px"><path d="M9 7.5h14A4.5 4.5 0 0 1 27.5 12v6a4.5 4.5 0 0 1-4.5 4.5h-6L11 27v-4.5H9A4.5 4.5 0 0 1 4.5 18v-6A4.5 4.5 0 0 1 9 7.5Z"/><circle cx="11.5" cy="15" r="1.6"/><circle cx="16" cy="15" r="1.6"/><circle cx="20.5" cy="15" r="1.6"/></svg><b class="cw-brand__name">Chat<span>With</span></b></a>
+      <button class="navbar-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="navbar-links">
+        <a href="index.html" class="navbar-link">ChatWith</a>
+        <a href="index.html#como-funciona" class="navbar-link">Demo</a>
+        <a href="index.html#planes" class="navbar-link">Planes</a>
+        <a href="index.html#faq" class="navbar-link">FAQ</a>
+        <a href="index.html#contacto" class="navbar-link">Contacto</a>
+        <div class="navbar-auth">
+          <button id="authBtn" class="navbar-auth-btn" aria-label="Cuenta de usuario">Account</button>
+          <div id="authDropdown" class="navbar-dropdown" role="menu" aria-label="Menú de cuenta">
+            <div id="userEmailDisplay" class="navbar-dropdown-item" style="cursor: default; font-weight: 500;"></div>
+            <button id="logoutBtn" class="navbar-dropdown-item navbar-dropdown-logout">Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container myia-container">
+    <div class="coworkers-header">
+      <div class="coworkers-badge">COWORKERS</div>
+      <h1 class="coworkers-title">Bienvenido al equipo</h1>
+      <p class="coworkers-subtitle">
+        Como miembro del equipo Crysantem, puedes crear páginas ChatWith gratuitamente usando el plan Responde (01) sin necesidad de conectar tu cuenta de Google. Ideal para demos y pruebas.
+      </p>
+    </div>
+
+    <div class="coworkers-content">
+      <div class="coworkers-info">
+        <div class="coworkers-info-card">
+          <div class="coworkers-info-icon">✓</div>
+          <h3>Plan Responde (01) Gratuito</h3>
+          <p>Acceso completo al plan básico sin costo para demos.</p>
+        </div>
+
+        <div class="coworkers-info-card">
+          <div class="coworkers-info-icon">🔓</div>
+          <h3>Sin OAuth Requerido</h3>
+          <p>No necesitas conectar tu cuenta de Google para crear páginas.</p>
+        </div>
+
+        <div class="coworkers-info-card">
+          <div class="coworkers-info-icon">🎯</div>
+          <h3>Para Demos y Pruebas</h3>
+          <p>Crea páginas para mostrar tus demos a clientes potenciales.</p>
+        </div>
+      </div>
+
+      <div class="coworkers-actions">
+        <div class="coworkers-current-user">
+          <p><strong>Email:</strong> <span id="userEmail">Cargando...</span></p>
+          <p><strong>Estado:</strong> <span class="status-active">Coworker Verificado</span></p>
+        </div>
+
+        <button id="createCoworkerPage" class="btn btn-primary btn-large">
+          Crear Nueva Página
+        </button>
+
+        <a href="myia-home.html" class="btn btn-secondary">
+          Ver Mis Páginas
+        </a>
+      </div>
+    </div>
+
+    <div class="coworkers-note">
+      <p>
+        <strong>Nota:</strong> Las páginas creadas desde esta sección están configuradas automáticamente con el plan Responde (01) y no requieren OAuth. Solo se pueden crear desde emails autorizados por el administrador.
+      </p>
+    </div>
+  </div>
+
+  <script src="js/myia-coworkers.js?v=6.3"></script>
+</body>
+</html>

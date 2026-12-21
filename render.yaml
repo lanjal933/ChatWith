@@ -1,0 +1,103 @@
+# ChatWith · Blueprint de Render: API (Node) + sitio estático (frontend).
+# Render → New → Blueprint → este repositorio → rama main → Blueprint path `render.yaml`.
+# Los secretos llevan `sync: false`: Render los pide y nunca pasan por GitHub.
+# Plantilla completa de variables: backend/.env.example
+services:
+  - type: web
+    name: chatwith-api
+    runtime: node
+    region: oregon
+    plan: free                # en el plan gratuito el servicio se duerme tras 15 min sin uso
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_FRONTEND
+        value: "false"
+      - key: APP_URL                      # dirección del frontend (cámbiala si usas dominio propio)
+        value: https://chatwith-web.onrender.com
+      - key: ALLOWED_ORIGINS
+        value: https://chatwith-web.onrender.com
+      - key: API_PUBLIC_URL               # dirección de esta API
+        value: https://chatwith-api.onrender.com
+      - key: PUBLIC_API_URL
+        value: https://chatwith-api.onrender.com
+      - key: EMAIL_FROM
+        value: noreply@crysantem.tech
+      - key: EMAIL_FROM_NAME
+        value: ChatWith
+      # ── Secretos (cargarlos en Render → chatwith-api → Environment) ──
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AI_KEYS_ENCRYPTION_KEY       # 32 bytes en base64; NO cambiarla después: cifra las claves guardadas
+        generateValue: true
+      - key: N8N_WEBHOOK_SECRET
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI
+        sync: false
+      - key: MP_ACCESS_TOKEN
+        sync: false
+      - key: MP_PUBLIC_KEY
+        sync: false
+      - key: MP_WEBHOOK_SECRET
+        sync: false
+      - key: PAYPAL_ENV
+        sync: false
+      - key: PAYPAL_CLIENT_ID
+        sync: false
+      - key: PAYPAL_CLIENT_SECRET
+        sync: false
+      - key: PAYPAL_WEBHOOK_ID
+        sync: false
+      - key: PLATFORM_AI_API_KEY
+        sync: false
+      - key: WEBHOOK_RESPONDE
+        sync: false
+      - key: WEBHOOK_ASISTE
+        sync: false
+      - key: WEBHOOK_AUTOMATIZA
+        sync: false
+      - key: WEBHOOK_INTELLIGENCE
+        sync: false
+      - key: WEBHOOK_PAULA
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: OWNER_NOTIFY_EMAIL
+        sync: false
+
+  - type: web
+    name: chatwith-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: echo "sin compilacion"
+    staticPublishPath: .
+    autoDeploy: true
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN

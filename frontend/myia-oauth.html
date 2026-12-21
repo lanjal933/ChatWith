@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/chatwith-consent.js?v=20261109b"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conexión Google OAuth - ChatWith</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6.5">
+  <script src="js/config.js?v=20261109b"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2306070a'/%3E%3Cpath d='M9 10.5h14a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6.2L12 25v-3.5H9A2.5 2.5 0 0 1 6.5 19v-6A2.5 2.5 0 0 1 9 10.5Z' fill='%233cf29b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/chatwith-app.css?v=20261109h">
+  <script src="js/chatwith-shell.js?v=20261203a" defer></script>
+  <script src="js/chatwith-auth.js?v=20261109s" data-require-login></script>
+</head>
+<body>
+  <div class="oauth-container">
+    <div class="oauth-header">
+      <h1 class="oauth-title">Conexión Google OAuth</h1>
+      <p class="oauth-subtitle">Conecta tu cuenta de Google para habilitar las integraciones de tu plan</p>
+    </div>
+
+    <div class="oauth-card">
+      <h3 id="planTitle">Conexión Google</h3>
+      <p id="planDescription">Para habilitar las integraciones de tu plan, necesitas conectar tu cuenta de Google con los permisos necesarios.</p>
+
+      <div class="oauth-scopes" id="scopesContainer">
+        <h4>Permisos requeridos:</h4>
+        <ul id="scopesList"></ul>
+      </div>
+
+      <div id="oauthStatus" class="oauth-status"></div>
+
+      <button id="connectGoogleBtn" class="btn btn-primary google-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+        </svg>
+        Conectar con Google
+      </button>
+
+      <button id="skipBtn" class="btn btn-secondary" style="margin-top: 12px; width: 100%; display: none;">
+        Omitir por ahora
+      </button>
+    </div>
+
+    <div class="nav-buttons">
+      <a href="myia-integrations.html" class="back-btn">
+        ← Volver a Integraciones
+      </a>
+      <button id="continueBtn" class="btn btn-primary" disabled>
+        Continuar al Resumen →
+      </button>
+    </div>
+  </div>
+
+  <script src="js/config.js?v=20261109b"></script>
+  <script src="js/main.js?v=20261109s"></script>
+  <script src="js/auth-modal-v2.js?v=20261108"></script>
+  <script>
+    const plan = localStorage.getItem('selectedPlan') || 'responde';
+    const planScopes = {
+      responde: {
+        title: 'Plan Responde',
+        description: 'Este plan no requiere conexión con Google OAuth. Solo necesitas configurar las integraciones básicas.',
+        scopes: [],
+        skip: true
+      },
+      asiste: {
+        title: 'Plan Asiste',
+        description: 'Conectá Google para que ChatWith cree la planilla de tu asistente. Es un solo permiso y solo alcanza a la planilla que creemos o elijas, no al resto de tu Drive.',
+        scopes: ['email', 'profile', 'Crear y usar solo la planilla de tu asistente (no ve el resto de tu Drive)']
+      },
+      automatiza: {
+        title: 'Plan Automatiza',
+        description: 'Conectá Google para que ChatWith cree tu planilla y tu asistente pueda agendar turnos en tu calendario.',
+        scopes: ['email', 'profile', 'Crear y usar solo la planilla de tu asistente (no ve el resto de tu Drive)', 'Google Calendar (agendar turnos)']
+      },
+      intelligence: {
+        title: 'Plan Intelligence',
+        description: 'Conectá Google para que ChatWith cree tu planilla y tu asistente pueda agendar turnos. Los resúmenes por email los manda ChatWith: no hace falta darnos acceso a tu Gmail.',
+        scopes: ['email', 'profile', 'Crear y usar solo la planilla de tu asistente (no ve el resto de tu Drive)', 'Google Calendar (agendar turnos)']
+      }
+    };
+
+    const planConfig = planScopes[plan] || planScopes.responde;
+
+    document.getElementById('planTitle').textContent = planConfig.title;
+    document.getElementById('planDescription').textContent = planConfig.description;
+
+    const scopesList = document.getElementById('scopesList');
+    if (planConfig.scopes.length > 0) {
+      planConfig.scopes.forEach(scope => {
+        const li = document.createElement('li');
+        li.textContent = scope;
+        scopesList.appendChild(li);
+      });
+    } else {
+      document.getElementById('scopesContainer').style.display = 'none';
+    }
+
+    if (planConfig.skip) {
+      document.getElementById('connectGoogleBtn').style.display = 'none';
+      document.getElementById('skipBtn').style.display = 'block';
+      document.getElementById('continueBtn').disabled = false;
+    }
+
+    const statusEl = document.getElementById('oauthStatus');
+    const connectBtn = document.getElementById('connectGoogleBtn');
+    function showStatus(kind, text) {
+      statusEl.className = 'oauth-status ' + kind;
+      statusEl.textContent = text;
+      statusEl.style.display = 'block';
+    }
+    // Avisa al resumen que Google quedó conectado (lo guarda junto al asistente).
+    function markConnected() {
+      try {
+        const pc = JSON.parse(localStorage.getItem('paymentConfig') || '{}');
+        pc.googleConnected = true;
+        localStorage.setItem('paymentConfig', JSON.stringify(pc));
+      } catch (e) { /* sin storage */ }
+    }
+
+    connectBtn.addEventListener('click', async () => {
+      // Google solo vuelve a crysantem.tech: en una copia local no puede completar la conexión.
+      if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+        showStatus('error', 'La conexión con Google solo funciona en crysantem.tech. Probala desde el sitio publicado.');
+        return;
+      }
+      const label = connectBtn.lastChild.textContent;
+      connectBtn.disabled = true;
+      connectBtn.lastChild.textContent = ' Abriendo Google…';
+      try {
+        const api = (window.ChatWithAuth && window.ChatWithAuth.api()) || window.API_CONFIG?.backendUrl || 'https://crysantem-backend.onrender.com';
+        const back = location.origin + location.pathname; // sin ?token= de un intento anterior
+        const response = await fetch(`${api}/api/auth/google?state=${encodeURIComponent(plan)}&redirectUrl=${encodeURIComponent(back)}`);
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.authUrl) throw new Error(data.error || 'Sin link de Google');
+        window.location.href = data.authUrl;
+      } catch (error) {
+        console.error('Google OAuth:', error);
+        connectBtn.disabled = false;
+        connectBtn.lastChild.textContent = label;
+        showStatus('error', 'No pudimos abrir Google. Revisá tu conexión y probá de nuevo. Si sigue sin abrir, podés saltear este paso y conectarlo después desde "Editar".');
+        document.getElementById('skipBtn').style.display = 'block';
+      }
+    });
+
+    // Vuelta desde Google con éxito
+    const urlParams = new URLSearchParams(window.location.search);
+    const oauthToken = urlParams.get('token');
+
+    if (oauthToken) {
+      localStorage.setItem('authToken', oauthToken);
+      history.replaceState(null, '', location.pathname); // el token no queda en la barra ni en el historial
+      markConnected();
+      showStatus('success', '✅ Google quedó conectado. Te llevamos al resumen…');
+      connectBtn.style.display = 'none';
+      document.getElementById('continueBtn').disabled = false;
+      setTimeout(() => { window.location.href = 'myia-summary.html?google_connected=true'; }, 1800);
+    } else if (urlParams.get('error')) {
+      showStatus('error', 'Google no autorizó la conexión. Podés intentar de nuevo o saltear este paso.');
+      document.getElementById('skipBtn').style.display = 'block';
+    }
+
+    document.getElementById('skipBtn').addEventListener('click', () => {
+      window.location.href = 'myia-summary.html';
+    });
+
+    document.getElementById('continueBtn').addEventListener('click', () => {
+      window.location.href = 'myia-summary.html';
+    });
+
+    // Verificar si ya está conectado con Google
+    async function checkGoogleConnection() {
+      try {
+        const response = await fetch(`${window.API_CONFIG?.backendUrl || window.BACKEND_API_URL}/api/auth/profile`, {
+          headers: {
+            'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+          }
+        });
+        const data = await response.json();
+        
+        // Haber entrado con Google NO da permisos de Sheets/Calendar: el botón queda visible
+        // para darlos. Solo se informa y se habilita seguir.
+        if (!oauthToken && data.user && data.user.auth_provider === 'google' && !planConfig.skip) {
+          showStatus('success', 'Tu cuenta usa Google. Tocá "Conectar con Google" para darle a tu asistente los permisos de tu plan.');
+          document.getElementById('continueBtn').disabled = false;
+        }
+      } catch (error) {
+        console.error('Error verificando conexión Google:', error);
+      }
+    }
+
+    // Si ya conectó Google con los permisos del plan (por ejemplo desde Integraciones), se puede seguir.
+    async function checkGrantedScopes() {
+      if (planConfig.skip || oauthToken || !localStorage.getItem('authToken')) return;
+      try {
+        const api = (window.ChatWithAuth && window.ChatWithAuth.api()) || window.API_CONFIG?.backendUrl || 'https://crysantem-backend.onrender.com';
+        const r = await fetch(`${api}/api/myia/google/status`, { headers: { Authorization: `Bearer ${localStorage.getItem('authToken')}` } });
+        const j = await r.json();
+        const d = j && j.data;
+        if (r.ok && d && d.connected && d.sheets && (plan === 'asiste' || d.calendar)) {
+          markConnected();
+          showStatus('success', '✅ Google ya está conectado con los permisos de tu plan. Podés seguir.');
+          document.getElementById('continueBtn').disabled = false;
+          connectBtn.lastChild.textContent = ' Volver a conectar';
+        }
+      } catch (error) { /* sin conexión: queda el botón */ }
+    }
+    checkGrantedScopes();
+
+    checkGoogleConnection();
+  </script>
+</body>
+</html>

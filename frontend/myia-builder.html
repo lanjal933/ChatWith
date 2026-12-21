@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/chatwith-consent.js?v=20261109b"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Constructor de Chat - ChatWith</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=8.0">
+  <script src="js/config.js?v=20261109b"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2306070a'/%3E%3Cpath d='M9 10.5h14a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6.2L12 25v-3.5H9A2.5 2.5 0 0 1 6.5 19v-6A2.5 2.5 0 0 1 9 10.5Z' fill='%233cf29b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/chatwith-app.css?v=20261109h">
+  <script src="js/chatwith-shell.js?v=20261203a" defer></script>
+  <script src="js/chatwith-auth.js?v=20261109s" data-require-login></script>
+  <script src="js/chatwith-assist.js?v=20261109h" defer></script>
+</head>
+<body>
+  <div class="builder-container">
+    <div class="builder-header">
+      <div class="header-left">
+        <div class="header-title-row">
+          <h1 class="builder-title">Constructor de Chat</h1>
+          <span class="guide-badge">DISEÑO</span>
+        </div>
+        <p class="builder-subtitle">Personaliza la apariencia visual de tu chat</p>
+      </div>
+      <div class="header-right">
+        <div class="navbar-auth">
+          <button id="authBtn" class="navbar-auth-btn" aria-label="Cuenta de usuario">Account</button>
+          <div id="authDropdown" class="navbar-dropdown" role="menu" aria-label="Menú de cuenta">
+            <div id="userEmailDisplay" class="navbar-dropdown-item" style="cursor: default; font-weight: 500;"></div>
+            <button id="logoutBtn" class="navbar-dropdown-item navbar-dropdown-logout">Cerrar sesión</button>
+          </div>
+        </div>
+        <button class="btn-secondary" id="cancelBtn">← Cancelar</button>
+        <button class="btn-primary" id="summaryBtn">Siguiente →</button>
+      </div>
+    </div>
+
+    <div class="builder-content">
+      <div class="builder-sidebar">
+        <h3 class="sidebar-title">Configuración del Chat</h3>
+
+        <div class="form-group">
+          <label class="form-label">Nombre del Chat (Business Name)</label>
+          <input type="text" id="businessName" class="form-input" placeholder="Mi Negocio">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Slug (URL del chat)</label>
+          <input type="text" id="slug" class="form-input" placeholder="mi-chat">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Nombre del Bot</label>
+          <input type="text" id="botName" class="form-input" placeholder="Asistente">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Subtítulo del Header (Empresa)</label>
+          <input type="text" id="headerSubtitle" class="form-input" placeholder="Nombre de tu empresa">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Avatar del Bot (URL)</label>
+          <input type="text" id="botAvatar" class="form-input" placeholder="https://...">
+          <input type="file" id="botAvatarFile" accept="image/*" style="margin-top: 8px;">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Tema del Chat</label>
+          <select id="chatTheme" class="form-input">
+            <option value="dark">Oscuro</option>
+            <option value="light">Claro</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Color de Mensajes del Bot</label>
+          <div class="color-picker-wrapper">
+            <input type="color" id="messageBubbleColor" class="color-picker" value="#00ff88">
+            <input type="text" id="messageBubbleColorValue" class="color-value" value="#00ff88">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Color de Mensajes del Usuario</label>
+          <div class="color-picker-wrapper">
+            <input type="color" id="userBubbleColor" class="color-picker" value="#333333">
+            <input type="text" id="userBubbleColorValue" class="color-value" value="#333333">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Tipo de Fondo</label>
+          <select id="backgroundType" class="form-input">
+            <option value="solid">Color Sólido</option>
+            <option value="gradient">Degradado</option>
+            <option value="image">Imagen</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="solidColorGroup">
+          <label class="form-label">Color de Fondo</label>
+          <div class="color-picker-wrapper">
+            <input type="color" id="backgroundColor" class="color-picker" value="#0d0d0d">
+            <input type="text" id="backgroundColorValue" class="color-value" value="#0d0d0d">
+          </div>
+        </div>
+
+        <div class="form-group" id="gradientGroup" style="display: none;">
+          <label class="form-label">Degradado (Abajo → Arriba)</label>
+          <div class="color-picker-wrapper" style="margin-bottom: 8px;">
+            <input type="color" id="gradientStart" class="color-picker" value="#0d0d0d">
+            <input type="text" id="gradientStartValue" class="color-value" value="#0d0d0d">
+          </div>
+          <div class="color-picker-wrapper">
+            <input type="color" id="gradientEnd" class="color-picker" value="#1a1a1a">
+            <input type="text" id="gradientEndValue" class="color-value" value="#1a1a1a">
+          </div>
+        </div>
+
+        <div class="form-group" id="imageGroup" style="display: none;">
+          <label class="form-label">URL de Imagen de Fondo</label>
+          <input type="text" id="backgroundImage" class="form-input" placeholder="https://...">
+          <input type="file" id="backgroundImageFile" accept="image/*" style="margin-top: 8px;">
+        </div>
+      </div>
+
+      <div class="preview-section">
+        <h3 class="preview-title">Vista Previa</h3>
+        <div class="chat-preview" id="chatPreview">
+          <div class="chat-header">
+            <div class="chat-avatar" id="previewAvatar">
+              🤖
+            </div>
+            <div class="chat-header-info">
+              <div class="chat-header-name" id="previewBotName">Asistente</div>
+              <div class="chat-header-subtitle" id="previewSubtitle">Mi Empresa</div>
+            </div>
+          </div>
+          <div class="chat-messages">
+            <div class="message message-bot">
+              ¡Hola! ¿En qué puedo ayudarte hoy?
+            </div>
+            <div class="message message-user">
+              Necesito información sobre tus servicios
+            </div>
+            <div class="message message-bot">
+              Claro, con gusto te ayudo. ¿Qué te gustaría saber?
+            </div>
+          </div>
+          <div class="chat-input">
+            <input type="text" placeholder="Escribe un mensaje..." disabled>
+            <button>➤</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Autenticación -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Iniciar Sesión</h3>
+        <button class="modal-close" aria-label="Cerrar modal">×</button>
+      </div>
+      <form id="authForm"></form>
+    </div>
+  </div>
+
+  <!-- Script de autenticación -->
+  <script src="js/auth-modal.js?v=20261108"></script>
+  <script src="js/myia-builder.js?v=8.3"></script>
+</body>
+</html>

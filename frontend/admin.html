@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel | ChatWith</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/chatwith-app.css?v=20261109h">
+  <link rel="stylesheet" href="css/chatwith-admin.css?v=20261203a">
+  <script src="js/config.js?v=20261109b"></script>
+  <script src="js/chatwith-auth.js?v=20261109s" data-require-login></script>
+</head>
+<body>
+  <main class="adm">
+    <header class="adm__head">
+      <div>
+        <h1>Panel de ChatWith</h1>
+        <p class="adm__muted" id="admStatus" role="status">Cargando…</p>
+      </div>
+      <nav class="adm__nav">
+        <a class="btn-secondary" href="cuenta.html">Mi cuenta</a>
+      </nav>
+    </header>
+
+    <div id="admGate" hidden></div>
+
+    <div id="admBody" hidden>
+      <div class="adm__range" role="group" aria-label="Período">
+        <button type="button" data-days="7">7 días</button>
+        <button type="button" data-days="28" class="is-active">28 días</button>
+        <button type="button" data-days="90">90 días</button>
+      </div>
+
+      <section class="adm__tiles" id="admTiles" aria-label="Resumen"></section>
+
+      <section class="adm__panel">
+        <h2>Visitas por día</h2>
+        <p class="adm__muted" id="visitsNote"></p>
+        <div id="visitsChart"></div>
+        <div class="adm__cols">
+          <div><h3>Páginas más vistas</h3><div id="topPages"></div></div>
+          <div><h3>De dónde llegan</h3><div id="topSources"></div></div>
+          <div><h3>Dispositivo</h3><div id="topDevices"></div></div>
+        </div>
+        <p class="adm__muted">Para ver qué buscan en Google y en qué posición aparecés, usá <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a>.</p>
+      </section>
+
+      <section class="adm__panel">
+        <h2>Ingresos</h2>
+        <p class="adm__muted">Cobros confirmados, antes de comisiones e impuestos. Pesos y dólares van por separado.</p>
+        <div id="money"></div>
+        <h3>Métodos de pago</h3>
+        <div class="cw-table-wrap"><table class="cw-table"><thead><tr><th>Método</th><th>Moneda</th><th class="num">Cobros</th><th class="num">Neto</th></tr></thead><tbody id="methods"></tbody></table></div>
+      </section>
+
+      <section class="adm__panel">
+        <h2>Compradores</h2>
+        <div class="cw-table-wrap"><table class="cw-table"><thead><tr><th>Cliente</th><th>Negocio</th><th>Plan</th><th>Método</th><th>Desde</th><th>Estado</th></tr></thead><tbody id="customers"></tbody></table></div>
+      </section>
+
+      <section class="adm__panel">
+        <h2>Últimos cobros</h2>
+        <div class="cw-table-wrap"><table class="cw-table"><thead><tr><th>Fecha</th><th>Cliente</th><th>Asistente</th><th>Método</th><th class="num">Monto</th><th>Estado</th></tr></thead><tbody id="payments"></tbody></table></div>
+      </section>
+
+      <section class="adm__panel">
+        <h2>Dónde queda la plata</h2>
+        <p class="adm__muted">Mirá el saldo y las acreditaciones en
+          <a href="https://www.mercadopago.com.ar/activities" target="_blank" rel="noopener">Mercado Pago</a> y en
+          <a href="https://www.paypal.com/activities" target="_blank" rel="noopener">PayPal</a>.</p>
+      </section>
+    </div>
+  </main>
+  <script src="js/chatwith-admin.js?v=20261203a"></script>
+</body>
+</html>
