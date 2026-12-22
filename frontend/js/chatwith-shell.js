@@ -6,7 +6,7 @@
   'use strict';
 
   var LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 7.5h14A4.5 4.5 0 0 1 27.5 12v6a4.5 4.5 0 0 1-4.5 4.5h-6L11 27v-4.5H9A4.5 4.5 0 0 1 4.5 18v-6A4.5 4.5 0 0 1 9 7.5Z"/><circle cx="11.5" cy="15" r="1.6"/><circle cx="16" cy="15" r="1.6"/><circle cx="20.5" cy="15" r="1.6"/></svg>';
-  var BRAND = '<a href="index.html" class="cw-brand" aria-label="Hablaris, inicio">' + LOGO + '<b class="cw-brand__name">Chat<span>With</span></b></a>';
+  var BRAND = '<a href="index.html" class="cw-brand" aria-label="Hablaris, inicio">' + LOGO + '<b class="cw-brand__name">Habla<span>ris</span></b></a>';
 
   // Orden del flujo: primero se arma el asistente y se paga al final, cuando ya sabés qué comprás.
   var STEPS = [
