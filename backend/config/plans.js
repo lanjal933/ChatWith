@@ -1,4 +1,4 @@
-// Única fuente de verdad de los planes de ChatWith.
+// Única fuente de verdad de los planes de Hablaris.
 // Precios en dos monedas: USD (predeterminada, se cobra con PayPal) y ARS (Mercado Pago).
 // `monthly` y `annualTotal` son los montos en ARS; `usd` tiene los mismos campos en dólares.
 // El frontend los obtiene con GET /api/myia/plans. No duplicar estos valores en otro lado.

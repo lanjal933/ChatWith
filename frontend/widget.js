@@ -1,4 +1,4 @@
-/* ChatWith · Widget para instalar el asistente en cualquier web.
+/* Hablaris · Widget para instalar el asistente en cualquier web.
    <script src="https://crysantem.tech/widget.js" data-chat="asiste-mi-negocio" async></script>
    Opcionales: data-color="#3cf29b"  data-position="left"  data-label="¿Te ayudo?" */
 (function () {

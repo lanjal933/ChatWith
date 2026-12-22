@@ -1,4 +1,4 @@
-/* ChatWith · Sesión del usuario
+/* Hablaris · Sesión del usuario
    - Guarda el JWT del backend en localStorage.authToken (lo leen config.js y el resto del JS).
    - ChatWithAuth.require(): si no hay sesión válida, manda a ingresar.html y después vuelve.
    Uso en una página privada: <script src="js/chatwith-auth.js" data-require-login></script> */

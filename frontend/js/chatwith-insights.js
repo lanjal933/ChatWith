@@ -1,4 +1,4 @@
-/* ChatWith · Panel de un asistente: actividad, cupo y qué preguntan los clientes. */
+/* Hablaris · Panel de un asistente: actividad, cupo y qué preguntan los clientes. */
 (function () {
   'use strict';
   var A = window.ChatWithAuth;
@@ -69,7 +69,7 @@
     var d = body.data, p = d.page, t = d.totals;
     var url = location.origin + '/' + p.slug;
     $('insights').setAttribute('aria-busy', 'false');
-    document.title = (p.business_name || 'Asistente') + ' · Panel | ChatWith';
+    document.title = (p.business_name || 'Asistente') + ' · Panel | Hablaris';
 
     // Encabezado
     text($('insName'), p.business_name || p.slug);
@@ -200,7 +200,7 @@
     });
   }
 
-  // Resúmenes por email (Intelligence). Los envía ChatWith; no se usa el Gmail del usuario.
+  // Resúmenes por email (Intelligence). Los envía Hablaris; no se usa el Gmail del usuario.
   function renderSummary(p) {
     var panel = $('sumPanel');
     if (!panel) return;

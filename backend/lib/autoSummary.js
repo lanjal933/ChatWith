@@ -1,5 +1,5 @@
 // Resúmenes automáticos por email (Auto Gmails) del plan Intelligence.
-// Los manda ChatWith desde su propio remitente (Brevo): el usuario no conecta su Gmail.
+// Los manda Hablaris desde su propio remitente (Brevo): el usuario no conecta su Gmail.
 // Cada resumen se arma con los datos de ESE asistente: preguntas, personas, lo más consultado,
 // lo que no supo responder y el cupo del mes.
 

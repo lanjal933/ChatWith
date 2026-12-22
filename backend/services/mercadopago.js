@@ -72,7 +72,7 @@ async function createPreference({ title, quantity = 1, unitPrice, externalRefere
     back_urls: backUrls,
     auto_return: 'approved',
     binary_mode: true, // aprobado o rechazado, sin estados intermedios largos
-    statement_descriptor: 'CHATWITH',
+    statement_descriptor: 'HABLARIS',
     metadata: metadata || {},
   };
   if (payerEmail) body.payer = { email: payerEmail };

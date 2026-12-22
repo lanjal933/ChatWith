@@ -1,5 +1,5 @@
 // Script simplificado solo para autenticación modal
-// Para usar en páginas ChatWith que no tienen el navbar completo
+// Para usar en páginas Hablaris que no tienen el navbar completo
 // v1.14 - Timestamp cache bust: 202501151930
 
 const getApiUrl = () => {

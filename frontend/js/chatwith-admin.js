@@ -1,4 +1,4 @@
-/* ChatWith · Panel de administración. Los datos solo salen del servidor para las cuentas habilitadas. */
+/* Hablaris · Panel de administración. Los datos solo salen del servidor para las cuentas habilitadas. */
 (function () {
   'use strict';
   var A = window.ChatWithAuth;

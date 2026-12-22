@@ -1,4 +1,4 @@
-/* ChatWith · Paula: ayuda para configurar el asistente, en un chat desplegable.
+/* Hablaris · Paula: ayuda para configurar el asistente, en un chat desplegable.
    Aparece después de pagar (myia-payment-success) y desde ahí en las pantallas de la cuenta.
    En la página de pago aprobado se abre sola con un saludo (data-paula="welcome" en el <script>). */
 (function () {
@@ -70,7 +70,7 @@
     var root = document.createElement('div');
     root.className = 'cw-paula';
     root.innerHTML =
-      '<section class="cw-paula__panel" role="dialog" aria-label="Paula, ayuda de ChatWith" hidden>' +
+      '<section class="cw-paula__panel" role="dialog" aria-label="Paula, ayuda de Hablaris" hidden>' +
       '  <header class="cw-paula__head">' +
       '    <span class="cw-paula__avatar" aria-hidden="true">P</span>' +
       '    <div><b>Paula</b><small>Te ayuda a configurar tu asistente</small></div>' +

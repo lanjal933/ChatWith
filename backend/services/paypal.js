@@ -45,13 +45,13 @@ function planVar(planId, billingType) {
   return `PAYPAL_PLAN_${String(planId).toUpperCase()}_${billingType === 'annual' ? 'ANNUAL' : 'MONTHLY'}`;
 }
 
-// ID del plan de PayPal para un plan de ChatWith + facturación.
+// ID del plan de PayPal para un plan de Hablaris + facturación.
 function paypalPlanFor(planId, billingType) {
   const v = String(process.env[planVar(planId, billingType)] || '').trim();
   return /^P-[A-Z0-9]+$/i.test(v) ? v : null;
 }
 
-// Plan y facturación de ChatWith que corresponden a un plan de PayPal (para validar lo que llega).
+// Plan y facturación de Hablaris que corresponden a un plan de PayPal (para validar lo que llega).
 function planForPaypalPlan(paypalPlanId, planIds) {
   const id = String(paypalPlanId || '');
   for (const planId of planIds) {
@@ -69,7 +69,7 @@ function isConfigured(planIds = []) {
 
 // --- suscripciones ---
 const getSubscription = (id) => call('get', `/v1/billing/subscriptions/${encodeURIComponent(stripPrefix(id))}`);
-const cancelSubscription = (id, reason = 'Cancelada desde ChatWith') =>
+const cancelSubscription = (id, reason = 'Cancelada desde Hablaris') =>
   call('post', `/v1/billing/subscriptions/${encodeURIComponent(stripPrefix(id))}/cancel`, { reason: String(reason).slice(0, 128) });
 
 // --- alta de producto y planes (lo usa scripts/paypal-setup.js) ---

@@ -1,4 +1,4 @@
-// Tests de la API de ChatWith: autorización, cobros y chat.
+// Tests de la API de Hablaris: autorización, cobros y chat.
 // Sin red ni base real: Supabase en memoria y axios simulado.
 // Ejecutar: cd backend && npm test
 
@@ -139,7 +139,7 @@ test('imágenes: el asistente recibe solo las que entran en su plan', async () =
   const count = (txt) => txt.split('\n').filter((l) => l.startsWith('- ')).length;
   assert.equal(count(imagesPrompt(list, 'automatiza')), 10);
   assert.equal(count(imagesPrompt(list, 'intelligence')), 12);
-  assert.ok(imagesPrompt(list, 'automatiza').includes('![img0](https://crysantem-backend.onrender.com/api/myia/images/'));
+  assert.ok(imagesPrompt(list, 'automatiza').includes('![img0](https://chatwith-api-vxfu.onrender.com/api/myia/images/'));
 });
 
 // ------------------------------------------------------------ Google: planilla del cliente

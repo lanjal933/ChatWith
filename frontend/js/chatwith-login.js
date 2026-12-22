@@ -1,4 +1,4 @@
-/* ChatWith · Página de acceso (ingresar.html) */
+/* Hablaris · Página de acceso (ingresar.html) */
 (function () {
   'use strict';
   var A = window.ChatWithAuth;

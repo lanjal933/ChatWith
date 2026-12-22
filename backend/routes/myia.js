@@ -1,4 +1,4 @@
-// API de ChatWith (ex MyIA). Montada en /api/myia.
+// API de Hablaris (ex MyIA). Montada en /api/myia.
 //
 // Reglas de esta capa (ver AUDITORIA_MYIA.md / PLAN_CHATWITH.md S1-S3):
 // - El usuario SIEMPRE sale del JWT (requireUser), nunca del body o de la URL.
@@ -756,7 +756,7 @@ router.get('/insights/:pageId', requireUser, async (req, res) => {
 });
 
 // ---------------------------------------------------------------- resúmenes automáticos (migración 004)
-// Solo Intelligence. Los envía ChatWith (no el Gmail del usuario).
+// Solo Intelligence. Los envía Hablaris (no el Gmail del usuario).
 const SUMMARY_FREQUENCIES = ['off', 'daily', 'weekly'];
 const summaryTestCooldown = new Map(); // pageId → último envío de prueba
 
@@ -777,7 +777,7 @@ router.put('/pages/:pageId/summary-settings', generalLimiter, requireUser, async
     if (!SUMMARY_FREQUENCIES.includes(frequency)) return bad(res, 400, 'Frecuencia inválida', 'INVALID_FREQUENCY');
     if (frequency !== 'off' && !isIntelligence(page)) return bad(res, 403, 'Los resúmenes automáticos son parte del plan Intelligence.', 'PLAN_REQUIRED');
     // Destino: solo el email de la cuenta (vacío) o el que ya se verificó con código. Uno nuevo
-    // pasa por /summary-email/start y /confirm: así nadie usa ChatWith para mandarle mails a terceros.
+    // pasa por /summary-email/start y /confirm: así nadie usa Hablaris para mandarle mails a terceros.
     const update = { summary_frequency: frequency, updated_at: new Date().toISOString() };
     if (email !== undefined) {
       const cleanEmail = String(email || '').trim().toLowerCase();
@@ -984,7 +984,7 @@ router.get('/user-message-limit/:userId', requireUser, async (req, res) => {
 });
 
 // ---------------------------------------------------------------- IA del motor propio (incluida o clave propia)
-// Por defecto el asistente responde con la IA de ChatWith (incluida en el plan, con cupo mensual).
+// Por defecto el asistente responde con la IA de Hablaris (incluida en el plan, con cupo mensual).
 // Opcionalmente la cuenta conecta su propia API key (Google, OpenAI o Anthropic): responde sin cupo y
 // la IA la paga el cliente. La clave se guarda cifrada (lib/secretBox.js) y nunca vuelve al navegador.
 // Migración 008. Por ahora usan este motor los planes de OWN_ENGINE_PLANS; el resto sigue por n8n.
@@ -1257,7 +1257,7 @@ router.post('/create-subscription', generalLimiter, requireUser, async (req, res
     } else {
       pageId = crypto.randomUUID();
       const { error } = await supabase.from('myia_page_config').insert({
-        id: pageId, user_id: req.user.id, slug: `borrador-${pageId.slice(0, 8)}`, page_name: `ChatWith ${plan.name} (en configuración)`,
+        id: pageId, user_id: req.user.id, slug: `borrador-${pageId.slice(0, 8)}`, page_name: `Hablaris ${plan.name} (en configuración)`,
         ...planStateFields(plan.id), billing_type: billingType, is_active: false, payment_status: 'pending',
       });
       if (error) return serverError(res, 'create-subscription/draft', error);
@@ -1269,7 +1269,7 @@ router.post('/create-subscription', generalLimiter, requireUser, async (req, res
     let pre;
     try {
       pre = await mp.createPreapproval({
-        reason: `ChatWith ${plan.name} - ${charge.label}`,
+        reason: `Hablaris ${plan.name} - ${charge.label}`,
         externalReference: pageId,
         payerEmail: email,
         charge,
@@ -1363,7 +1363,7 @@ router.post('/paypal/prepare', generalLimiter, requireUser, async (req, res) => 
     } else {
       pageId = crypto.randomUUID();
       const { error } = await supabase.from('myia_page_config').insert({
-        id: pageId, user_id: req.user.id, slug: `borrador-${pageId.slice(0, 8)}`, page_name: `ChatWith ${plan.name} (en configuración)`,
+        id: pageId, user_id: req.user.id, slug: `borrador-${pageId.slice(0, 8)}`, page_name: `Hablaris ${plan.name} (en configuración)`,
         ...planStateFields(plan.id), billing_type: billingType, is_active: false, payment_status: 'pending',
       });
       if (error) return serverError(res, 'paypal/prepare/draft', error);
@@ -1537,7 +1537,7 @@ router.post('/google/sheets/create', generalLimiter, requireUser, async (req, re
     const token = await gsheets.getAccessToken(supabase, req.user.id);
     if (!gsheets.hasSheetsScope(await gsheets.grantedScopes(token))) return bad(res, 403, 'Falta el permiso de Google para crear la planilla.', 'MISSING_SCOPE');
     const raw = String((req.body && req.body.title) || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 100);
-    const data = await gsheets.createTemplate(token, { title: raw || 'Base de datos ChatWith', extra: parseInt(req.body && req.body.extra, 10) || 0 });
+    const data = await gsheets.createTemplate(token, { title: raw || 'Base de datos Hablaris', extra: parseInt(req.body && req.body.extra, 10) || 0 });
     res.json({ success: true, data });
   } catch (e) { return googleFail(res, e); }
 });
@@ -1655,7 +1655,7 @@ router.post('/credits/checkout', generalLimiter, requireUser, async (req, res) =
     let pref;
     try {
       pref = await mp.createPreference({
-        title: `ChatWith · ${pack.name} para ${page.business_name || page.slug}`,
+        title: `Hablaris · ${pack.name} para ${page.business_name || page.slug}`,
         unitPrice: pack.price,
         externalReference: `pack:${purchase.id}`,
         payerEmail: req.user.email,
@@ -1769,7 +1769,7 @@ router.post('/dev-checkout', generalLimiter, requireUser, async (req, res) => {
       pageId = crypto.randomUUID();
       const { error } = await supabase.from('myia_page_config').insert({
         id: pageId, user_id: req.user.id, slug: 'borrador-' + pageId.slice(0, 8),
-        page_name: 'ChatWith ' + plan.name + ' (prueba de desarrollo)', ...activation,
+        page_name: 'Hablaris ' + plan.name + ' (prueba de desarrollo)', ...activation,
       });
       if (error) return serverError(res, 'dev-checkout/insert', error);
     }

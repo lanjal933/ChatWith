@@ -1,4 +1,4 @@
-# Robots.txt de ChatWith (crysantem.tech)
+# Robots.txt de Hablaris (crysantem.tech)
 User-agent: *
 Allow: /
 # Páginas públicas de la app

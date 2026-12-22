@@ -1,4 +1,4 @@
-# Información legal de ChatWith
+# Información legal de Hablaris
 
 > **Fuente única de la página `frontend/legal.html`.** Si cambiás este texto, regenerá la página con
 > `node docs/legal/build-legal.js`. Revisalo con un abogado antes del lanzamiento: es un modelo
@@ -8,7 +8,7 @@
 
 ## 1. Quiénes somos
 
-ChatWith es un servicio de Crysantem que permite a negocios crear un asistente con inteligencia artificial que responde a sus clientes a través de una página propia, un link, un código QR o un botón de chat instalado en su sitio web.
+Hablaris es un servicio de Crysantem que permite a negocios crear un asistente con inteligencia artificial que responde a sus clientes a través de una página propia, un link, un código QR o un botón de chat instalado en su sitio web.
 
 - **Responsable:** Crysantem
 - **Razón social:** {{RAZON_SOCIAL}}
@@ -16,7 +16,7 @@ ChatWith es un servicio de Crysantem que permite a negocios crear un asistente c
 - **Domicilio legal:** {{DOMICILIO}}
 - **Contacto:** consultas@crysantem.tech · WhatsApp +1 (323) 709-3568
 
-En este documento, "nosotros" es Crysantem; "Cliente" es quien contrata ChatWith para su negocio; y "Visitante" es quien conversa con el asistente de un Cliente.
+En este documento, "nosotros" es Crysantem; "Cliente" es quien contrata Hablaris para su negocio; y "Visitante" es quien conversa con el asistente de un Cliente.
 
 ## 2. Resumen en lenguaje simple
 
@@ -31,7 +31,7 @@ En este documento, "nosotros" es Crysantem; "Cliente" es quien contrata ChatWith
 
 ### 3.1 El servicio
 
-ChatWith permite configurar un asistente con la información del negocio (instrucciones, horarios, productos, preguntas frecuentes), elegir su diseño, conectarlo opcionalmente con Google Sheets y Google Calendar, y publicarlo en una dirección propia de crysantem.tech. Incluye un panel con estadísticas y, en el plan Intelligence, resúmenes automáticos por email.
+Hablaris permite configurar un asistente con la información del negocio (instrucciones, horarios, productos, preguntas frecuentes), elegir su diseño, conectarlo opcionalmente con Google Sheets y Google Calendar, y publicarlo en una dirección propia de crysantem.tech. Incluye un panel con estadísticas y, en el plan Intelligence, resúmenes automáticos por email.
 
 ### 3.2 Cuenta
 
@@ -59,7 +59,7 @@ Conforme a la Ley 24.240 de Defensa del Consumidor y la Resolución 424/2020, el
 
 ### 3.7 Uso aceptable
 
-No está permitido usar ChatWith para:
+No está permitido usar Hablaris para:
 
 - actividades ilegales, fraudes, estafas o suplantación de identidad;
 - enviar spam o mensajes no solicitados;
@@ -80,7 +80,7 @@ Trabajamos para que el servicio esté disponible las 24 horas, pero puede haber 
 
 ### 3.10 Propiedad intelectual
 
-El Cliente conserva la titularidad de su contenido (textos, logos, imágenes y datos). Nos otorga el permiso necesario para usarlo únicamente con el fin de prestar el servicio. El software, el diseño y la marca ChatWith pertenecen a Crysantem.
+El Cliente conserva la titularidad de su contenido (textos, logos, imágenes y datos). Nos otorga el permiso necesario para usarlo únicamente con el fin de prestar el servicio. El software, el diseño y la marca Hablaris pertenecen a Crysantem.
 
 ### 3.11 Responsabilidad
 
@@ -144,7 +144,7 @@ Usamos conexiones cifradas (HTTPS), contraseñas guardadas con hash, códigos de
 
 ### 4.7 Menores de edad
 
-ChatWith está dirigido a negocios. No está destinado a menores de 18 años para contratar el servicio.
+Hablaris está dirigido a negocios. No está destinado a menores de 18 años para contratar el servicio.
 
 ## 5. Datos de los Visitantes de cada asistente
 

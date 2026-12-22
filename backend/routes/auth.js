@@ -25,7 +25,7 @@ router.get('/google', (req, res) => {
   if (!scopes && state) {
     const planScopes = {
       responde: 'email profile',
-      // drive.file: ChatWith solo ve las planillas que crea o que la persona elige (no todo su Drive).
+      // drive.file: Hablaris solo ve las planillas que crea o que la persona elige (no todo su Drive).
       asiste: 'email profile https://www.googleapis.com/auth/drive.file',
       automatiza: 'email profile https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/calendar',
       intelligence: 'email profile https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/drive.file'

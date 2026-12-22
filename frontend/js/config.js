@@ -28,7 +28,7 @@ if (!window.API_CONFIG) {
   };
 }
 
-// === Autenticación automática hacia la API de ChatWith ===
+// === Autenticación automática hacia la API de Hablaris ===
 // Toda llamada a /api/myia/* lleva el JWT guardado en localStorage (authToken).
 // Si el backend responde 401 en una página privada, se pide iniciar sesión de nuevo.
 (function () {

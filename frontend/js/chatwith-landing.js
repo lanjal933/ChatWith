@@ -1,4 +1,4 @@
-/* ChatWith · Landing
+/* Hablaris · Landing
    El contenido es visible sin JS. Si GSAP no carga o el usuario prefiere
    movimiento reducido, la página queda estática y completa. */
 (function () {

@@ -1,4 +1,4 @@
-/* ChatWith · Aviso sobre la clave de IA (Mis asistentes y Revisar).
+/* Hablaris · Aviso sobre la clave de IA (Mis asistentes y Revisar).
    Con la IA incluida la clave propia es opcional: solo se avisa si la clave cargada fue rechazada.
    Sin IA incluida en el servidor, sin clave el asistente no responde y se avisa. */
 (function () {

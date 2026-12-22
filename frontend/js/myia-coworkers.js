@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     localStorage.setItem('selectedPlan', 'responde');
     localStorage.setItem('coworkerSkipOAuth', 'true');
 
-    // Redirigir al flujo normal de ChatWith
+    // Redirigir al flujo normal de Hablaris
     window.location.href = 'myia-builder.html';
   });
 

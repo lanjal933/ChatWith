@@ -1,4 +1,4 @@
-/* ChatWith · Precios en dos monedas (USD predeterminada, ARS opcional).
+/* Hablaris · Precios en dos monedas (USD predeterminada, ARS opcional).
    Los montos vienen de GET /api/myia/plans (backend/config/plans.js). La tabla de abajo es solo
    el respaldo para que la página muestre precios aunque la API no responda.
    API: ChatWithPricing.currency() / setCurrency(c) / plan(id) / text(id, billing, currency) / onChange(fn) */

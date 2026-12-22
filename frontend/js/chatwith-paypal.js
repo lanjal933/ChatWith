@@ -1,4 +1,4 @@
-/* ChatWith · Pago en USD con PayPal, dentro de la app (botones de PayPal, sin salir de ChatWith).
+/* Hablaris · Pago en USD con PayPal, dentro de la app (botones de PayPal, sin salir de Hablaris).
    Lo usa myia-payment.html (js/myia-payment-simple.js): si la moneda elegida es USD
    (ChatWithPricing.currency()) y el backend responde enabled en /paypal/status, dibuja los botones en
    #paypalButtons en lugar del botón de Mercado Pago. Requiere las variables PAYPAL_* en Render
@@ -15,7 +15,7 @@
     return ((window.API_CONFIG && window.API_CONFIG.backendUrl) || window.BACKEND_API_URL || 'https://chatwith-api-vxfu.onrender.com').replace(/\/$/, '');
   }
 
-  // config.js agrega el token de sesión a los fetch hacia la API de ChatWith.
+  // config.js agrega el token de sesión a los fetch hacia la API de Hablaris.
   function post(path, body) {
     return fetch(apiBase() + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); })

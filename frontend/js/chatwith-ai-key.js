@@ -1,4 +1,4 @@
-/* ChatWith · Tu clave de IA (sección #ia en cuenta.html)
+/* Hablaris · Tu clave de IA (sección #ia en cuenta.html)
    Cada cuenta conecta su propia clave de Google, OpenAI o Anthropic. El backend la prueba
    (lista los modelos, sin gastar), la guarda cifrada y nunca la devuelve. */
 (function () {

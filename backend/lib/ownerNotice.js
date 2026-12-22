@@ -1,4 +1,4 @@
-// Aviso por email al dueño de ChatWith cuando entra una venta, con la cuenta donde queda la plata.
+// Aviso por email al dueño de Hablaris cuando entra una venta, con la cuenta donde queda la plata.
 const supabase = require('../config/supabase');
 const { noticeEmails } = require('./admins');
 const { sendSaleNotice } = require('../services/emailService');

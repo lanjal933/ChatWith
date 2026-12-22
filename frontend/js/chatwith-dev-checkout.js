@@ -1,4 +1,4 @@
-/* ChatWith · "Prueba desarrollo" en Planes (TEMPORAL)
+/* Hablaris · "Prueba desarrollo" en Planes (TEMPORAL)
    Solo aparece si el backend habilita la cuenta (coworkers / DEV_CHECKOUT_EMAILS).
    Crea la suscripción como prueba (sin cobro), la registra en el historial y sigue al Diseño. */
 (function () {

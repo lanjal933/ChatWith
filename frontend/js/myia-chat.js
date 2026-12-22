@@ -33,7 +33,7 @@ async function loadChat() {
       document.getElementById('chat-container').style.display = 'flex';
       
       // Aplicar configuración
-      document.title = config.business_name || 'ChatWith Chat';
+      document.title = config.business_name || 'Hablaris Chat';
       console.log('Business name:', config.business_name);
       
       // Nombre del bot (usar business_name como fallback si bot_name es default)

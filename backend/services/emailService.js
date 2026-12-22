@@ -28,11 +28,11 @@ async function sendVerificationCode(email, code) {
   }
   await send({
     to: email,
-    subject: 'Tu código para entrar a ChatWith',
+    subject: 'Tu código para entrar a Hablaris',
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
         <h2 style="color: #1aa86a;">Tu código de acceso</h2>
-        <p>Usá este código para entrar a ChatWith:</p>
+        <p>Usá este código para entrar a Hablaris:</p>
         <div style="background: #f5f5f5; padding: 20px; text-align: center; border-radius: 8px; margin: 20px 0;">
           <span style="font-size: 32px; font-weight: bold; letter-spacing: 5px; color: #333;">${esc(code)}</span>
         </div>
@@ -70,7 +70,7 @@ async function sendQuotaAlert({ to, businessName, level, used, limit, extra, pan
   });
 }
 
-// Aviso al dueño de ChatWith: entró una venta.
+// Aviso al dueño de Hablaris: entró una venta.
 async function sendSaleNotice({ to, kind, provider, saleId, business, plan, billingType, amount, currency, buyer, buyerName, depositText, depositAccount, depositUrl, panelUrl }) {
   const money = amount == null || amount === '' ? 'importe a confirmar'
     : `${currency === 'USD' ? 'US$' : 'ARS '}${Number(amount).toLocaleString('es-AR', { maximumFractionDigits: 2 })}`;
@@ -101,7 +101,7 @@ async function sendSaleNotice({ to, kind, provider, saleId, business, plan, bill
   });
 }
 
-// Resumen automático del asistente (plan Intelligence). Lo manda ChatWith, no el Gmail del usuario.
+// Resumen automático del asistente (plan Intelligence). Lo manda Hablaris, no el Gmail del usuario.
 async function sendAssistantSummary({ to, businessName, period, data, panelUrl, editUrl, chatUrl }) {
   const d = data || {};
   const nf = (n) => Number(n || 0).toLocaleString('es-AR');
@@ -159,7 +159,7 @@ async function sendAssistantSummary({ to, businessName, period, data, panelUrl, 
         <p style="margin:22px 0;">
           <a href="${esc(panelUrl)}" style="background:#3cf29b;color:#04140c;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:bold;">Ver el panel completo</a>
         </p>
-        <p style="color:#888;font-size:12px;line-height:1.5;">Te llega porque tu asistente tiene activados los resúmenes automáticos de ChatWith. Podés cambiar la frecuencia o apagarlos desde el panel.</p>
+        <p style="color:#888;font-size:12px;line-height:1.5;">Te llega porque tu asistente tiene activados los resúmenes automáticos de Hablaris. Podés cambiar la frecuencia o apagarlos desde el panel.</p>
       </div>`,
   });
 }
@@ -173,7 +173,7 @@ async function sendSummaryEmailCode({ to, code, businessName, ownerEmail }) {
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color:#222;">
         <h2 style="margin:0 0 10px;">Confirmá este email</h2>
-        <p style="font-size:15px;line-height:1.5;">La cuenta <b>${esc(ownerEmail)}</b> quiere que los resúmenes de <b>${esc(businessName)}</b> lleguen a esta dirección. Para aceptar, ingresá este código en ChatWith:</p>
+        <p style="font-size:15px;line-height:1.5;">La cuenta <b>${esc(ownerEmail)}</b> quiere que los resúmenes de <b>${esc(businessName)}</b> lleguen a esta dirección. Para aceptar, ingresá este código en Hablaris:</p>
         <div style="background:#f5f5f5;padding:20px;text-align:center;border-radius:8px;margin:20px 0;">
           <span style="font-size:32px;font-weight:bold;letter-spacing:5px;color:#333;">${esc(code)}</span>
         </div>
@@ -191,7 +191,7 @@ async function sendWithdrawalReceipt({ to, code, name, detail, contractedOn, at 
     html: `
       <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;color:#222;">
         <h2 style="margin:0 0 10px;">Recibimos tu pedido</h2>
-        <p style="font-size:15px;line-height:1.5;">Hola ${esc(name)}, registramos tu pedido de arrepentimiento de la contratación de ChatWith.</p>
+        <p style="font-size:15px;line-height:1.5;">Hola ${esc(name)}, registramos tu pedido de arrepentimiento de la contratación de Hablaris.</p>
         <div style="background:#f5f5f5;padding:16px;border-radius:8px;margin:16px 0;">
           <p style="margin:0;font-size:13px;color:#666;">Código de trámite</p>
           <p style="margin:4px 0 0;font-size:24px;font-weight:bold;letter-spacing:2px;">${esc(code)}</p>

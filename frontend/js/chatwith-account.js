@@ -1,4 +1,4 @@
-/* ChatWith · Mi cuenta (cuenta.html) */
+/* Hablaris · Mi cuenta (cuenta.html) */
 (function () {
   'use strict';
   var A = window.ChatWithAuth;

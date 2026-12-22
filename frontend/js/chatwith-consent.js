@@ -1,4 +1,4 @@
-/* ChatWith · Google Tag Manager con consentimiento de cookies.
+/* Hablaris · Google Tag Manager con consentimiento de cookies.
    Se carga en el <head> (sin async ni defer) para que el consentimiento quede definido
    ANTES de que GTM dispare cualquier etiqueta.
    - Por defecto todo lo de medición y publicidad queda "denied" (Consent Mode v2).
@@ -88,7 +88,7 @@
     box.className = 'cw-consent';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'Preferencias de cookies');
-    box.innerHTML = '<p>Usamos cookies propias para que el sitio funcione y, si aceptás, cookies de Google para medir visitas y mejorar ChatWith. No usamos cookies de publicidad. <a href="politica-cookies.html">Más información</a></p>' +
+    box.innerHTML = '<p>Usamos cookies propias para que el sitio funcione y, si aceptás, cookies de Google para medir visitas y mejorar Hablaris. No usamos cookies de publicidad. <a href="politica-cookies.html">Más información</a></p>' +
       '<div class="cw-consent__row"><button type="button" data-v="denied">Solo necesarias</button><button type="button" class="is-primary" data-v="granted">Aceptar</button></div>';
     box.addEventListener('click', function (e) {
       var v = e.target && e.target.getAttribute('data-v');

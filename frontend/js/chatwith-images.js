@@ -1,4 +1,4 @@
-/* ChatWith · Integraciones: imágenes que el asistente puede mostrar.
+/* Hablaris · Integraciones: imágenes que el asistente puede mostrar.
    - Se suben una por una, ya comprimidas, y se pueden subir más hasta agotar el cupo del plan.
    - Guarda las referencias en localStorage.integrationsConfig.images.uploaded (lo que lee el resumen). */
 (function () {

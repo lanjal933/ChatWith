@@ -1,5 +1,5 @@
-// Planillas de Google del cliente: crear la plantilla de ChatWith, validar una planilla elegida
-// y leer los permisos reales que dio. Con el permiso "drive.file" ChatWith solo ve las planillas
+// Planillas de Google del cliente: crear la plantilla de Hablaris, validar una planilla elegida
+// y leer los permisos reales que dio. Con el permiso "drive.file" Hablaris solo ve las planillas
 // que crea o que la persona elige con el selector de Google; el resto de su Drive queda fuera.
 const axios = require('axios');
 
@@ -31,7 +31,7 @@ function mapGoogleError(err) {
   const reason = err && err.response && err.response.data && err.response.data.error;
   if (err && err.googleCode) return err;
   if (status === 401) return googleError(409, 'GOOGLE_REVOKED', 'Google cerró la conexión. Volvé a conectarlo.');
-  if (status === 403 || status === 404) return googleError(404, 'SHEET_NOT_ACCESSIBLE', 'ChatWith no puede abrir esa planilla.');
+  if (status === 403 || status === 404) return googleError(404, 'SHEET_NOT_ACCESSIBLE', 'Hablaris no puede abrir esa planilla.');
   if (status === 429) return googleError(429, 'GOOGLE_BUSY', 'Google está con mucha demanda. Probá en un minuto.');
   console.error('[google] error', status || '', (reason && (reason.status || reason.message)) || (err && err.message) || '');
   return googleError(502, 'GOOGLE_ERROR', 'Google no respondió. Probá de nuevo en un momento.');
@@ -126,7 +126,7 @@ function describe(id, url, title, extra) {
   };
 }
 
-// Comprueba que ChatWith puede abrir una planilla (elegida con el selector o pegada) y devuelve su primera pestaña.
+// Comprueba que Hablaris puede abrir una planilla (elegida con el selector o pegada) y devuelve su primera pestaña.
 async function getSheetInfo(accessToken, id) {
   if (!SHEET_ID_RE.test(String(id))) throw googleError(400, 'INVALID_SHEET_ID', 'Ese ID de planilla no es válido.');
   try {

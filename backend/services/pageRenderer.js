@@ -1,4 +1,4 @@
-// Renderizado HTML de las páginas públicas de ChatWith (GET /api/myia/render/:slug).
+// Renderizado HTML de las páginas públicas de Hablaris (GET /api/myia/render/:slug).
 // Recibe la config YA saneada por sanitizePageConfig() de lib/html.js.
 function generatePageHTML(config, webhookUrl) {
   const titleFont = config.title_font || config.font_family;
@@ -336,7 +336,7 @@ function generatePageHTML(config, webhookUrl) {
 
   <script src="/js/myia-auth.js?v=1.4"></script>
   <script>
-    // Markdown Renderer - Simplificado para páginas ChatWith
+    // Markdown Renderer - Simplificado para páginas Hablaris
     class MarkdownRenderer {
       constructor() {
         this.chartCounter = 0;

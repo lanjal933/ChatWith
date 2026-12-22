@@ -1,4 +1,4 @@
-/* ChatWith · Centro legal: índice activo, preferencias de cookies y botón de arrepentimiento. */
+/* Hablaris · Centro legal: índice activo, preferencias de cookies y botón de arrepentimiento. */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };

@@ -54,7 +54,7 @@ app.get('/healthz', (req, res) => res.json({ ok: true, missingEnv }));
 
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/legal', require('./routes/legal'));
-// /api/ai y /api/config se quitaron: eran de la versión vieja, sin login, y ChatWith no los usa.
+// /api/ai y /api/config se quitaron: eran de la versión vieja, sin login, y Hablaris no los usa.
 app.use('/api/myia', require('./routes/myia'));
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api/track', require('./routes/admin').track);

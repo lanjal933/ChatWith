@@ -1,4 +1,4 @@
-# ChatWith · Blueprint de Render: API (Node) + sitio estático (frontend).
+# Hablaris · Blueprint de Render: API (Node) + sitio estático (frontend).
 # Render → New → Blueprint → este repositorio → rama main → Blueprint path `render.yaml`.
 # Los secretos llevan `sync: false`: Render los pide y nunca pasan por GitHub.
 # Plantilla completa de variables: backend/.env.example
@@ -31,7 +31,7 @@ services:
       - key: EMAIL_FROM
         value: noreply@crysantem.tech
       - key: EMAIL_FROM_NAME
-        value: ChatWith
+        value: Hablaris
       # ── Secretos (cargarlos en Render → chatwith-api-vxfu → Environment) ──
       - key: SUPABASE_URL
         sync: false

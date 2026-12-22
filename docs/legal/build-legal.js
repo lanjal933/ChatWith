@@ -94,8 +94,8 @@ const html = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <script src="js/chatwith-consent.js?v=20261109b"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Legal | ChatWith</title>
-  <meta name="description" content="Términos del servicio, privacidad, uso de datos de Google, cookies, defensa del consumidor y botón de arrepentimiento de ChatWith.">
+  <title>Legal | Hablaris</title>
+  <meta name="description" content="Términos del servicio, privacidad, uso de datos de Google, cookies, defensa del consumidor y botón de arrepentimiento de Hablaris.">
   <meta name="theme-color" content="#06070a">
   <link rel="canonical" href="https://crysantem.tech/legal.html">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2306070a'/%3E%3Cpath d='M9 10.5h14a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6.2L12 25v-3.5H9A2.5 2.5 0 0 1 6.5 19v-6A2.5 2.5 0 0 1 9 10.5Z' fill='%233cf29b'/%3E%3C/svg%3E">
@@ -109,7 +109,7 @@ const html = `<!DOCTYPE html>
 <body>
   <a class="lg-skip" href="#contenido">Saltar al contenido</a>
   <header class="lg-top">
-    <a href="index.html" class="lg-brand" aria-label="ChatWith, inicio">
+    <a href="index.html" class="lg-brand" aria-label="Hablaris, inicio">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 7.5h14A4.5 4.5 0 0 1 27.5 12v6a4.5 4.5 0 0 1-4.5 4.5h-6L11 27v-4.5H9A4.5 4.5 0 0 1 4.5 18v-6A4.5 4.5 0 0 1 9 7.5Z"/></svg>
       <b>Chat<span>With</span></b>
     </a>
@@ -119,7 +119,7 @@ const html = `<!DOCTYPE html>
   <main class="lg" id="contenido">
     <div class="lg-hero">
       <p class="lg-eyebrow">Centro legal</p>
-      <h1>Información legal de ChatWith</h1>
+      <h1>Información legal de Hablaris</h1>
       <p class="lg-lead">Términos del servicio, privacidad, datos de Google, cookies y tus derechos como consumidor, en un solo lugar y en lenguaje claro.</p>
       <p class="lg-meta">Última actualización: ${esc(updated)} · <button type="button" class="lg-print" onclick="window.print()">Imprimir o guardar PDF</button></p>
     </div>
@@ -135,7 +135,7 @@ ${out.join('\n')}
 
 <section class="lg-sec lg-withdraw" id="arrepentimiento" aria-labelledby="h-arrepentimiento">
   <h2 id="h-arrepentimiento">Botón de arrepentimiento</h2>
-  <p>Si contrataste ChatWith hace <strong>10 días corridos o menos</strong>, podés revocar la contratación sin costo ni explicaciones. Completá el formulario: te enviamos un código de trámite por email y gestionamos la cancelación y el reintegro total por el mismo medio de pago.</p>
+  <p>Si contrataste Hablaris hace <strong>10 días corridos o menos</strong>, podés revocar la contratación sin costo ni explicaciones. Completá el formulario: te enviamos un código de trámite por email y gestionamos la cancelación y el reintegro total por el mismo medio de pago.</p>
   <form class="lg-form" id="withdrawForm" novalidate>
     <div class="lg-field"><label for="wName">Nombre y apellido</label><input id="wName" name="name" autocomplete="name" required maxlength="120"></div>
     <div class="lg-field"><label for="wEmail">Email de la cuenta</label><input id="wEmail" name="email" type="email" autocomplete="email" required maxlength="254"></div>

@@ -1,4 +1,4 @@
-/* ChatWith · Asistencia en cada paso del flujo
+/* Hablaris · Asistencia en cada paso del flujo
    Agrega textos simples, ayudas y atajos SIN cambiar la lógica de cada página:
    escribe en los mismos campos y dispara los mismos eventos que usaría la persona. */
 (function () {
@@ -164,7 +164,7 @@
     var group = target && target.closest('.form-group');
     if (group && !$('.cw-palettes')) {
       var PALETTES = [
-        { name: 'ChatWith', bot: '#3cf29b', user: '#1d2230', bg: '#06070a' },
+        { name: 'Hablaris', bot: '#3cf29b', user: '#1d2230', bg: '#06070a' },
         { name: 'Océano', bot: '#4c8bf5', user: '#e8eefc', bg: '#0b1324' },
         { name: 'Coral', bot: '#ff7a59', user: '#2a1d1a', bg: '#140d0b' },
         { name: 'Violeta', bot: '#7c5cff', user: '#ece8ff', bg: '#0f0b1f' },

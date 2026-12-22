@@ -1,4 +1,4 @@
-// Flujo de edición de páginas ChatWith
+// Flujo de edición de páginas Hablaris
 let currentPageId = null;
 let pageConfig = null;
 let currentStep = 'builder';

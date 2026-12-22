@@ -1,4 +1,4 @@
-/* ChatWith · En "Mi cuenta", el acceso al panel aparece solo si el servidor reconoce la cuenta. */
+/* Hablaris · En "Mi cuenta", el acceso al panel aparece solo si el servidor reconoce la cuenta. */
 (function () {
   'use strict';
   var A = window.ChatWithAuth;

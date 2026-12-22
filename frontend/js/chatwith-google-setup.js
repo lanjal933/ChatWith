@@ -1,6 +1,6 @@
-/* ChatWith · Integraciones: planilla y calendario de Google sin copiar IDs.
-   - "Crear mi planilla": ChatWith crea en el Drive de la persona una planilla con las pestañas listas.
-   - "Elegir una que ya tengo": selector oficial de Google (ChatWith solo accede a la que se elige).
+/* Hablaris · Integraciones: planilla y calendario de Google sin copiar IDs.
+   - "Crear mi planilla": Hablaris crea en el Drive de la persona una planilla con las pestañas listas.
+   - "Elegir una que ya tengo": selector oficial de Google (Hablaris solo accede a la que se elige).
    - Guarda la elección en localStorage.integrationsConfig, que es lo que lee el resumen. */
 (function () {
   'use strict';
@@ -110,7 +110,7 @@
   function renderConnect(text) {
     main.innerHTML = '';
     main.appendChild(el('h4', null, 'Conectá Google para crear tu planilla'));
-    main.appendChild(el('p', null, text || 'Con un clic ChatWith crea tu planilla lista para usar. Solo accede a la planilla que creemos o elijas: nunca al resto de tu Drive.'));
+    main.appendChild(el('p', null, text || 'Con un clic Hablaris crea tu planilla lista para usar. Solo accede a la planilla que creemos o elijas: nunca al resto de tu Drive.'));
     var b = el('button', 'btn-primary', 'Conectar Google');
     b.type = 'button';
     b.addEventListener('click', function () { connectGoogle(b); });
@@ -166,7 +166,7 @@
     say('');
     busy(btn, true, 'Creando tu planilla…');
     var name = businessName();
-    call('/google/sheets/create', { method: 'POST', body: { title: name ? 'ChatWith · ' + name : 'Base de datos ChatWith', extra: EXTRA_SHEETS } })
+    call('/google/sheets/create', { method: 'POST', body: { title: name ? 'Hablaris · ' + name : 'Base de datos Hablaris', extra: EXTRA_SHEETS } })
       .then(function (r) {
         if (!r.ok) throw r;
         var d = r.json.data;
@@ -206,7 +206,7 @@
       if (btn) busy(btn, false, 'Elegir una que ya tengo');
       var code = r && r.json && r.json.code;
       say(code === 'SHEET_NOT_ACCESSIBLE'
-        ? 'ChatWith no puede abrir esa planilla. Usá "Elegir una que ya tengo" para darle acceso solo a esa.'
+        ? 'Hablaris no puede abrir esa planilla. Usá "Elegir una que ya tengo" para darle acceso solo a esa.'
         : ((r && r.json && r.json.error) || 'No pudimos revisar la planilla.'), true);
     });
   }

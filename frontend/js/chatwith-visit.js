@@ -1,4 +1,4 @@
-/* ChatWith · Contador de visitas propio: página, sitio de origen y tipo de pantalla.
+/* Hablaris · Contador de visitas propio: página, sitio de origen y tipo de pantalla.
    Sin cookies, sin identificadores y sin la parte "?..." de la dirección. */
 (function () {
   'use strict';

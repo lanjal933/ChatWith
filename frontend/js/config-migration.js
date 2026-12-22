@@ -1,8 +1,8 @@
 /**
- * Sistema de Migración de Configuración ChatWith
+ * Sistema de Migración de Configuración Hablaris
  *
  * Este archivo contiene la lógica para migrar configuraciones antiguas a la nueva estructura
- * de ChatWith Builder 2.0, asegurando compatibilidad con sitios existentes.
+ * de Hablaris Builder 2.0, asegurando compatibilidad con sitios existentes.
  */
 
 /**

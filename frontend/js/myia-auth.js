@@ -1,4 +1,4 @@
-// Módulo de autenticación para páginas ChatWith
+// Módulo de autenticación para páginas Hablaris
 // Comparte window.authToken con la landing principal a través de localStorage
 // v1.4 - Agregado manejo de Google OAuth y logging detallado
 

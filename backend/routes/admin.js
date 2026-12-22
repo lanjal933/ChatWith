@@ -1,4 +1,4 @@
-// Panel de administración de ChatWith (solo cuentas de ADMIN_EMAILS) y contador de visitas.
+// Panel de administración de Hablaris (solo cuentas de ADMIN_EMAILS) y contador de visitas.
 const express = require('express');
 const rateLimit = require('express-rate-limit');
 const supabase = require('../config/supabase');

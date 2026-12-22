@@ -1,11 +1,11 @@
-/* ChatWith · Acceso anticipado en "Elegí tu plan".
+/* Hablaris · Acceso anticipado en "Elegí tu plan".
    Tapa la página con un modal que invita a pedir acceso. Quien tiene la clave la escribe
    en la sección oculta ("Tengo una clave"); el servidor la valida (EARLY_ACCESS_CODE en Render)
    y el navegador recuerda que ya pasó. */
 (function () {
   'use strict';
   var KEY = 'cw_early_access_v1';
-  var WHATSAPP = 'https://wa.me/13237093568?text=' + encodeURIComponent('Hola! Quiero solicitar el acceso anticipado a ChatWith.');
+  var WHATSAPP = 'https://wa.me/13237093568?text=' + encodeURIComponent('Hola! Quiero solicitar el acceso anticipado a Hablaris.');
 
   try { if (localStorage.getItem(KEY) === '1') return; } catch (e) { /* sin storage: se muestra */ }
 
