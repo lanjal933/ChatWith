@@ -90,6 +90,20 @@ services:
     rootDir: frontend
     buildCommand: echo "sin compilacion"
     staticPublishPath: .
+    # Las páginas publicadas viven en /<plan>-<nombre> (por ejemplo /intelligence-farmacia). Se sirven con la plantilla del plan.
+    routes:
+      - type: rewrite
+        source: /responde-*
+        destination: /myia-responde.html
+      - type: rewrite
+        source: /asiste-*
+        destination: /myia-asiste.html
+      - type: rewrite
+        source: /automatiza-*
+        destination: /myia-automatiza.html
+      - type: rewrite
+        source: /intelligence-*
+        destination: /myia-intelligence.html
     autoDeploy: true
     headers:
       - path: /*
