@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       // Actualizar UI con información de la página
       document.getElementById('pageTitle').textContent = pageConfig.business_name || 'Dashboard';
-      document.getElementById('pageSlug').textContent = `crysantem.tech/${pageConfig.slug}`;
+      document.getElementById('pageSlug').textContent = `${location.host}/${pageConfig.slug}`;
       document.getElementById('businessName').textContent = pageConfig.business_name || '-';
       document.getElementById('planName').textContent = pageConfig.plan || '-';
       document.getElementById('aiModel').textContent = pageConfig.ai_model === 'gemini-pro' ? 'Gemini Pro' : 'Gemini Flash';

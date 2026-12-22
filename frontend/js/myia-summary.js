@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     console.log('slug establecido:', config.slug);
   }
   if (urlEl) {
-    urlEl.textContent = `crysantem.tech/${config.slug || '-'}`;
+    urlEl.textContent = `${location.host}/${config.slug || '-'}`;
   }
 
   // Nuevos campos de chat

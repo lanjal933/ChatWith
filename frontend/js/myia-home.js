@@ -116,7 +116,7 @@ function renderAppsList(apps) {
       <div class="app-card-header">
         <div>
           <h3 class="app-card-title">${app.business_name || 'Sin nombre'}</h3>
-          <div class="app-card-slug">crysantem.tech/${app.slug}</div>
+          <div class="app-card-slug">${location.host}/${app.slug}</div>
         </div>
         <span class="app-card-status ${app.is_active ? 'active' : 'inactive'}">
           ${app.is_active ? 'Activo' : 'Inactivo'}

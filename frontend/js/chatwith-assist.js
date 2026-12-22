@@ -142,7 +142,7 @@
       slug.parentNode.insertBefore(preview, slug.nextSibling);
       var updateUrl = function () {
         var s = slug.value || 'tu-negocio';
-        preview.innerHTML = 'Tu página va a quedar en <strong>crysantem.tech/' + esc(PLAN) + '-' + esc(s) + '</strong>';
+        preview.innerHTML = 'Tu página va a quedar en <strong>' + location.host + '/' + esc(PLAN) + '-' + esc(s) + '</strong>';
       };
       slug.addEventListener('input', updateUrl);
       updateUrl();
@@ -384,8 +384,8 @@
   }
 
   function openShare(slug, name) {
-    var url = 'https://crysantem.tech/' + slug;
-    var snippet = '<script src="https://crysantem.tech/widget.js" data-chat="' + slug + '" async></script>';
+    var url = location.origin + '/' + slug;
+    var snippet = '<script src="' + location.origin + '/widget.js" data-chat="' + slug + '" async></script>';
     var dlg = el('dialog', 'cw-dialog',
       '<form method="dialog" class="cw-dialog__close"><button aria-label="Cerrar">×</button></form>' +
       '<h2>Compartí ' + esc(name || 'tu asistente') + '</h2>' +
