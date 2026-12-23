@@ -3,7 +3,7 @@
 // v1.5 - Agregados console.logs para depuración
 
 // Usar API_URL global si está definido, sino usar API_CONFIG
-const API_URL = window.API_URL || window.API_CONFIG?.backendUrl || 'https://chatwith-api-vxfu.onrender.com';
+const API_URL = window.API_URL || window.API_CONFIG?.backendUrl || 'https://crysantem-backend.onrender.com';
 
 // Modo: 'strict' (verifica al cargar) o 'demo' (verifica solo al interactuar)
 const AUTH_MODE = window.AUTH_MODE || 'demo';

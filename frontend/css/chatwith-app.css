@@ -722,3 +722,12 @@ a.navbar-dropdown-item:hover { background: rgba(255, 255, 255, 0.05) !important;
 /* Datos obligatorios */
 .cw-invalid { border-color: var(--danger) !important; box-shadow: 0 0 0 3px var(--danger-soft) !important; }
 .cw-field-error { margin: 6px 0 0; color: #ff9b9b; font-size: 0.82rem; line-height: 1.4; }
+
+/* Celular: Paula pasa a ser un botón redondo chico y la página deja espacio abajo para que no tape botones */
+@media (max-width: 640px) {
+  .cw-paula:not(.is-open) .cw-paula__label { display: none; }
+  .cw-paula:not(.is-open) .cw-paula__fab { padding: 6px; }
+  .cw-paula:not(.is-open) { left: auto; }
+  body:has(.cw-paula) { padding-bottom: 76px; }
+  .cw-toast { bottom: 84px; }
+}

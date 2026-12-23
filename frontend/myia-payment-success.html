@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2306070a'/%3E%3Cpath d='M9 10.5h14a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6.2L12 25v-3.5H9A2.5 2.5 0 0 1 6.5 19v-6A2.5 2.5 0 0 1 9 10.5Z' fill='%233cf29b'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/chatwith-app.css?v=20261109h">
+  <link rel="stylesheet" href="css/chatwith-app.css?v=20261223a">
   <script src="js/chatwith-shell.js?v=20261203a" defer></script>
   <script src="js/chatwith-auth.js?v=20261109s" data-require-login></script>
 </head>
@@ -83,7 +83,7 @@
         return;
       }
       try {
-        const api = (window.API_CONFIG && window.API_CONFIG.backendUrl) || 'https://chatwith-api-vxfu.onrender.com';
+        const api = (window.API_CONFIG && window.API_CONFIG.backendUrl) || 'https://crysantem-backend.onrender.com';
         const res = await fetch(`${api}/api/myia/subscription-sync/${encodeURIComponent(pageId)}`, { method: 'POST' });
         const body = await res.json();
         // payment_status es igual para Mercado Pago y PayPal (el campo status cambia según el proveedor).

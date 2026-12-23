@@ -14,10 +14,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2306070a'/%3E%3Cpath d='M9 10.5h14a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6.2L12 25v-3.5H9A2.5 2.5 0 0 1 6.5 19v-6A2.5 2.5 0 0 1 9 10.5Z' fill='%233cf29b'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/chatwith-app.css?v=20261109h">
+  <link rel="stylesheet" href="css/chatwith-app.css?v=20261223a">
   <script src="js/chatwith-shell.js?v=20261203a" defer></script>
   <script src="js/chatwith-auth.js?v=20261109s" data-require-login></script>
-  <script src="js/chatwith-ai-key-banner.js?v=20261203a" defer></script>
+  <script src="js/chatwith-ai-key-banner.js?v=20261223a" defer></script>
   <script src="js/chatwith-assist.js?v=20261109h" defer></script>
 </head>
 <body>
@@ -124,7 +124,7 @@
         }
 
         // Obtener userId del token
-        const responseProfile = await fetch('https://chatwith-api-vxfu.onrender.com/api/auth/profile', {
+        const responseProfile = await fetch('https://crysantem-backend.onrender.com/api/auth/profile', {
           headers: { 'Authorization': `Bearer ${token}` }
         });
 
@@ -137,7 +137,7 @@
         const userId = profileResult.user.id;
         localStorage.setItem('userId', userId);
 
-        const response = await fetch(`https://chatwith-api-vxfu.onrender.com/api/myia/user-apps/${userId}`, {
+        const response = await fetch(`https://crysantem-backend.onrender.com/api/myia/user-apps/${userId}`, {
           headers: {
             'Authorization': `Bearer ${localStorage.getItem('authToken') || localStorage.getItem('token')}`
           }
@@ -371,7 +371,7 @@
       }
 
       try {
-        const response = await fetch(`https://chatwith-api-vxfu.onrender.com/api/myia/delete/${appId}`, {
+        const response = await fetch(`https://crysantem-backend.onrender.com/api/myia/delete/${appId}`, {
           method: 'DELETE',
           headers: {
             'Authorization': `Bearer ${localStorage.getItem('authToken') || localStorage.getItem('token')}`
@@ -403,7 +403,7 @@
 
     async function checkPayment(appId) {
       try {
-        const response = await fetch(`https://chatwith-api-vxfu.onrender.com/api/myia/subscription-sync/${encodeURIComponent(appId)}`, { method: 'POST' });
+        const response = await fetch(`https://crysantem-backend.onrender.com/api/myia/subscription-sync/${encodeURIComponent(appId)}`, { method: 'POST' });
         const result = await response.json();
         const paid = result.success && result.data && result.data.payment_status === 'paid';
         alert(paid ? 'Pago confirmado.' : 'El pago todavía no está confirmado. No hace falta pagar de nuevo; si sigue así, escribinos a consultas@crysantem.tech.');
@@ -419,7 +419,7 @@
         return;
       }
       try {
-        const response = await fetch(`https://chatwith-api-vxfu.onrender.com/api/myia/cancel-subscription/${encodeURIComponent(appId)}`, { method: 'POST' });
+        const response = await fetch(`https://crysantem-backend.onrender.com/api/myia/cancel-subscription/${encodeURIComponent(appId)}`, { method: 'POST' });
         const result = await response.json();
         alert(result.success ? 'Suscripción cancelada.' : (result.error || 'No pudimos cancelar la suscripción.'));
         loadUserApps();

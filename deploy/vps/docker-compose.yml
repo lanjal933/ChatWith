@@ -1,4 +1,4 @@
-# ChatWith · frontend en el VPS, detrás del Traefik de Easypanel (no toca Easypanel ni n8n).
+# Hablaris · frontend en el VPS, detrás del Traefik de Easypanel (no toca Easypanel ni n8n).
 # Deploy: ver deploy/vps/README.md
 services:
   web:

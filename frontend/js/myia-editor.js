@@ -19,7 +19,7 @@ async function loadPageConfig() {
       return;
     }
 
-    const response = await fetch(`https://chatwith-api-vxfu.onrender.com/api/myia/config-by-id/${currentPageId}`, {
+    const response = await fetch(`https://crysantem-backend.onrender.com/api/myia/config-by-id/${currentPageId}`, {
       headers: {
         'Authorization': `Bearer ${token}`
       }
@@ -72,7 +72,7 @@ function renderEditor() {
         </div>
 
         <div class="form-group">
-          <label class="form-label">System Prompt</label>
+          <label class="form-label">Instrucciones del asistente</label>
           <textarea 
             class="form-textarea" 
             id="systemPrompt"
@@ -317,7 +317,7 @@ async function saveChanges() {
       }
     };
 
-    const response = await fetch(`https://chatwith-api-vxfu.onrender.com/api/myia/edit-page/${currentPageId}`, {
+    const response = await fetch(`https://crysantem-backend.onrender.com/api/myia/edit-page/${currentPageId}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

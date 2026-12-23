@@ -11,7 +11,7 @@
     'color:#f2f4f7;font:500 .9rem/1.45 Inter,system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.45)}' +
     '.cw-aikey-bar a{flex:none;color:#06140c;background:#3cf29b;padding:8px 14px;border-radius:999px;font-weight:700;text-decoration:none}' +
     '.cw-aikey-bar button{flex:none;background:none;border:0;color:#8e97a6;font-size:1.2rem;cursor:pointer;padding:0 2px}' +
-    '@media (max-width:520px){.cw-aikey-bar{flex-wrap:wrap}}';
+    '@media (max-width:640px){.cw-aikey-bar{bottom:84px}}@media (max-width:520px){.cw-aikey-bar{flex-wrap:wrap}}';
 
   function show(text) {
     var style = document.createElement('style');

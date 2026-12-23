@@ -32,7 +32,7 @@
   var form = $('withdrawForm');
   if (!form) return;
   var msg = $('wMsg');
-  var api = (window.API_CONFIG && window.API_CONFIG.backendUrl) || window.BACKEND_API_URL || 'https://chatwith-api-vxfu.onrender.com';
+  var api = (window.API_CONFIG && window.API_CONFIG.backendUrl) || window.BACKEND_API_URL || 'https://crysantem-backend.onrender.com';
   function say(text, kind) { msg.textContent = text; msg.className = 'lg-form__msg' + (kind ? ' is-' + kind : ''); }
   form.addEventListener('submit', function (e) {
     e.preventDefault();

@@ -95,7 +95,7 @@
 
   // Actualiza los montos con los del servidor (si responde). Si no, quedan los de respaldo.
   function refresh() {
-    var base = (window.API_CONFIG && window.API_CONFIG.backendUrl) || window.BACKEND_API_URL || 'https://chatwith-api-vxfu.onrender.com';
+    var base = (window.API_CONFIG && window.API_CONFIG.backendUrl) || window.BACKEND_API_URL || 'https://crysantem-backend.onrender.com';
     if (typeof fetch !== 'function') return;
     fetch(base.replace(/\/$/, '') + '/api/myia/plans')
       .then(function (r) { return r.ok ? r.json() : null; })

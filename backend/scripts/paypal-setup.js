@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Crea en PayPal el producto "ChatWith" y los 8 planes de suscripción (4 planes × mensual/anual,
+// Crea en PayPal el producto "Hablaris" y los 8 planes de suscripción (4 planes × mensual/anual,
 // con los precios en USD de config/plans.js) e imprime las variables PAYPAL_PLAN_* para pegar en Render.
 //
 // Uso (PowerShell), con las credenciales de la app REST de PayPal en el entorno de esa sesión:
@@ -20,7 +20,7 @@ async function main() {
   const env = process.env.PAYPAL_ENV === 'live' ? 'live' : 'sandbox';
   console.error(`Entorno: ${env}. Creando producto y planes en PayPal…`);
 
-  const product = await paypal.createProduct('ChatWith', 'Asistente de IA para tu página web');
+  const product = await paypal.createProduct('Hablaris', 'Asistente de IA para tu página web');
   console.error(`Producto creado: ${product.id}`);
 
   const lines = [`PAYPAL_ENV=${env}`];
@@ -29,8 +29,8 @@ async function main() {
       const amount = billingType === 'annual' ? plan.usd.annualTotal : plan.usd.monthly;
       const created = await paypal.createPlan({
         productId: product.id,
-        name: `ChatWith ${plan.name} ${billingType === 'annual' ? 'anual' : 'mensual'}`,
-        description: `ChatWith ${plan.name} - facturación ${billingType === 'annual' ? 'anual' : 'mensual'}`,
+        name: `Hablaris ${plan.name} ${billingType === 'annual' ? 'anual' : 'mensual'}`,
+        description: `Hablaris ${plan.name} - facturación ${billingType === 'annual' ? 'anual' : 'mensual'}`,
         amount, billingType,
       });
       console.error(`  ${plan.name} ${billingType}: US$ ${amount} → ${created.id}`);

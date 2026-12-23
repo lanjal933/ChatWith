@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
 
       // Configurar botones
-      const pageUrl = `https://chatwith-api-vxfu.onrender.com/api/myia/render/${pageConfig.slug}`;
+      const pageUrl = `https://crysantem-backend.onrender.com/api/myia/render/${pageConfig.slug}`;
       document.getElementById('viewPageBtn').href = pageUrl;
       document.getElementById('viewPageAction').href = pageUrl;
       document.getElementById('editPageBtn').href = `myia-builder.html?pageId=${pageId}`;

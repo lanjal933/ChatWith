@@ -325,7 +325,7 @@ const googleAuth = async (req, res) => {
 
     const token = generateToken(user, { verified: userInfoResponse.data.verified_email !== false });
 
-    // Si viene de ChatWith con un plan en el state, guardarlo y redirigir con el plan en la URL
+    // Si viene de Hablaris con un plan en el state, guardarlo y redirigir con el plan en la URL
     if (plan) {
       // Definir scopes según el plan
       const planScopes = {

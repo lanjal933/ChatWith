@@ -25,7 +25,7 @@ const authenticateToken = (req, res, next) => {
   }
 };
 
-// Rutas privadas de ChatWith: exige sesión válida. El userId SIEMPRE sale de acá, nunca del body.
+// Rutas privadas de Hablaris: exige sesión válida. El userId SIEMPRE sale de acá, nunca del body.
 const requireUser = (req, res, next) => {
   const token = readBearer(req);
   if (!token) return res.status(401).json({ success: false, error: 'Iniciá sesión para continuar', code: 'AUTH_REQUIRED' });

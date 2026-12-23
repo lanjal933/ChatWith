@@ -133,6 +133,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       document.getElementById('aiModel').textContent = planInfo.aiModel;
       document.getElementById('tokenLimit').textContent = planInfo.messagesLimit;
+      const months = (plan === 'automatiza' || plan === 'intelligence') ? 6 : 3;
+      const commit = document.getElementById('commitNote');
+      if (commit) commit.textContent = 'Permanencia mínima de ' + months + ' meses. Podés cancelar cuando quieras desde "Mis asistentes" y los cobros se cortan al instante, y la permanencia mínima se respeta según los términos legales.';
     }
 
     currencyNote.hidden = !(ready && wantsUsd && !paypalEnabled);
@@ -196,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       // Crear suscripción en el backend
-      const API_URL = window.API_CONFIG?.backendUrl || 'https://chatwith-api-vxfu.onrender.com';
+      const API_URL = window.API_CONFIG?.backendUrl || 'https://crysantem-backend.onrender.com';
       const response = await fetch(`${API_URL}/api/myia/create-subscription`, {
         method: 'POST',
         headers: {

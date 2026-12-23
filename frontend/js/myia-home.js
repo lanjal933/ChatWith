@@ -36,7 +36,7 @@ async function loadUserApps() {
     console.log('Token encontrado en localStorage');
 
     // Obtener userId del token
-    const API_URL = window.API_CONFIG?.backendUrl || 'https://chatwith-api-vxfu.onrender.com';
+    const API_URL = window.API_CONFIG?.backendUrl || 'https://crysantem-backend.onrender.com';
     const responseProfile = await fetch(`${API_URL}/api/auth/profile`, {
       headers: { 'Authorization': `Bearer ${token}` }
     });
@@ -222,7 +222,7 @@ async function deleteApp(appId) {
   }
 
   try {
-    const response = await fetch(`https://chatwith-api-vxfu.onrender.com/api/myia/delete/${appId}`, {
+    const response = await fetch(`https://crysantem-backend.onrender.com/api/myia/delete/${appId}`, {
       method: 'DELETE',
       headers: {
         'Authorization': `Bearer ${localStorage.getItem('authToken')}`

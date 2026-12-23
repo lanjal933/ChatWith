@@ -1,6 +1,6 @@
 // Usar configuración centralizada desde config.js
 // Fallback directo a backend en Render si config.js no carga correctamente
-const API_URL = window.API_CONFIG?.backendUrl || 'https://chatwith-api-vxfu.onrender.com';
+const API_URL = window.API_CONFIG?.backendUrl || 'https://crysantem-backend.onrender.com';
 
 // Exportar API_CONFIG para que otros archivos puedan usarlo
 window.API_URL = API_URL;

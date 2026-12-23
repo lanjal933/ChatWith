@@ -18,8 +18,8 @@ async function loadChat() {
   }
 
   try {
-    console.log('Haciendo fetch a:', `https://chatwith-api-vxfu.onrender.com/api/myia/config-by-slug/${slug}`);
-    const response = await fetch(`https://chatwith-api-vxfu.onrender.com/api/myia/config-by-slug/${slug}`);
+    console.log('Haciendo fetch a:', `https://crysantem-backend.onrender.com/api/myia/config-by-slug/${slug}`);
+    const response = await fetch(`https://crysantem-backend.onrender.com/api/myia/config-by-slug/${slug}`);
     const result = await response.json();
     
     console.log('Respuesta del backend:', result);
@@ -233,7 +233,7 @@ async function sendToBackend(message, config) {
   sendButton.disabled = true;
   
   try {
-    const response = await fetch('https://chatwith-api-vxfu.onrender.com/api/myia/chat-message', {
+    const response = await fetch('https://crysantem-backend.onrender.com/api/myia/chat-message', {
       method: 'POST',
       headers: Object.assign({ 'Content-Type': 'application/json' }, token ? { 'Authorization': `Bearer ${token}` } : {}),
       body: JSON.stringify({

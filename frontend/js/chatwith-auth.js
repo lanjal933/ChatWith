@@ -6,7 +6,7 @@
   'use strict';
 
   function api() {
-    return (window.API_CONFIG && window.API_CONFIG.backendUrl) || window.BACKEND_API_URL || 'https://chatwith-api-vxfu.onrender.com';
+    return (window.API_CONFIG && window.API_CONFIG.backendUrl) || window.BACKEND_API_URL || 'https://crysantem-backend.onrender.com';
   }
 
   function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }

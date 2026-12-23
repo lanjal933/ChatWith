@@ -5,7 +5,7 @@
   try {
     if (navigator.doNotTrack === '1' || typeof fetch !== 'function') return;
     var local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-    var api = window.BACKEND_API_URL || (local ? location.origin : 'https://chatwith-api-vxfu.onrender.com');
+    var api = window.BACKEND_API_URL || (local ? location.origin : 'https://crysantem-backend.onrender.com');
     var first = !sessionStorage.getItem('cwVisit');
     sessionStorage.setItem('cwVisit', '1');
     var source = '';

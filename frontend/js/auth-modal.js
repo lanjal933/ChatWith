@@ -3,7 +3,7 @@
 // v1.14 - Timestamp cache bust: 202501151930
 
 const getApiUrl = () => {
-  return window.API_CONFIG?.backendUrl || window.BACKEND_API_URL || 'https://chatwith-api-vxfu.onrender.com';
+  return window.API_CONFIG?.backendUrl || window.BACKEND_API_URL || 'https://crysantem-backend.onrender.com';
 };
 
 console.log('=== DEBUG: auth-modal.js cargado v1.13, API_URL:', getApiUrl());
