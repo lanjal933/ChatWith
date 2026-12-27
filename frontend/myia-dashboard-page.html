@@ -17,7 +17,9 @@
   <script src="js/chatwith-auth.js?v=20261109s" data-require-login></script>
   <script src="js/chatwith-shell.js?v=20261203a" defer></script>
   <script src="js/chatwith-assist.js?v=20261109h" defer></script>
-  <script src="js/chatwith-insights.js?v=20261109d" defer></script>
+  <script src="js/chatwith-insights.js?v=20261227a" defer></script>
+  <script src="js/hablaris-embed.js?v=20261227a" defer></script>
+  <script src="js/hablaris-subnav.js?v=20261227a" defer></script>
 </head>
 <body>
   <main class="cw-account cw-ins" id="insights" aria-busy="true">
@@ -38,9 +40,13 @@
       </div>
     </header>
 
+    <nav class="cw-subnav" data-subnav aria-label="Secciones del panel">
+      <a href="#resumen">Resumen</a><a href="#actividad">Actividad</a><a href="#preguntas">Preguntas</a><a href="#instalar">Instalar en tu web</a><a href="#sumPanel">Resúmenes por email</a>
+    </nav>
+
     <div class="cw-ins__alert" id="insAlert" hidden></div>
 
-    <section class="cw-ins__kpis" aria-label="Resumen de los últimos 30 días">
+    <section class="cw-ins__kpis" id="resumen" aria-label="Resumen de los últimos 30 días">
       <article class="cw-kpi"><span class="cw-kpi__label">Preguntas</span><strong class="cw-kpi__value" id="kQuestions">—</strong><span class="cw-kpi__hint" id="kTrend">últimos 30 días</span></article>
       <article class="cw-kpi"><span class="cw-kpi__label">Personas que escribieron</span><strong class="cw-kpi__value" id="kPeople">—</strong><span class="cw-kpi__hint">conversaciones distintas</span></article>
       <article class="cw-kpi"><span class="cw-kpi__label">Sin responder</span><strong class="cw-kpi__value" id="kUnanswered">—</strong><span class="cw-kpi__hint" id="kUnansweredHint">no se descuentan del cupo</span></article>
@@ -48,7 +54,7 @@
     </section>
 
     <div class="cw-account__grid">
-      <section class="cw-panel" aria-labelledby="actTitle">
+      <section class="cw-panel" id="actividad" aria-labelledby="actTitle">
         <div class="cw-panel__head"><h2 id="actTitle">Actividad</h2><span class="cw-panel__hint">Preguntas por día · 30 días</span></div>
         <div class="cw-bars" id="insBars" role="img" aria-label="Preguntas por día"></div>
         <div class="cw-bars__axis"><span id="axisFrom"></span><span>hoy</span></div>
@@ -76,7 +82,7 @@
       </aside>
     </div>
 
-    <div class="cw-account__grid cw-ins__lower">
+    <div class="cw-account__grid cw-ins__lower" id="preguntas">
       <section class="cw-panel" aria-labelledby="recentTitle">
         <div class="cw-panel__head"><h2 id="recentTitle">Últimas preguntas</h2><span class="cw-panel__hint">Lo que tus clientes le preguntaron</span></div>
         <ul class="cw-convs" id="insRecent"><li class="cw-skeleton"></li><li class="cw-skeleton"></li></ul>
@@ -88,6 +94,11 @@
         <p class="cw-panel__note">Si una pregunta se repite, revisá que la respuesta esté en las <a id="insEditTip">instrucciones del asistente</a>.</p>
       </aside>
     </div>
+
+    <section class="cw-panel" id="instalar" aria-labelledby="instTitle">
+      <div class="cw-panel__head"><h2 id="instTitle">Instalar en tu web</h2><span class="cw-panel__hint">Una línea de código y listo</span></div>
+      <div id="insEmbed"><p class="cw-panel__note">Cargando…</p></div>
+    </section>
 
     <section class="cw-panel cw-ins__summary" aria-labelledby="sumTitle" id="sumPanel" hidden>
       <div class="cw-panel__head">

@@ -29,8 +29,12 @@
       </div>
     </header>
 
+    <nav class="cw-subnav" data-subnav aria-label="Secciones de tu cuenta">
+      <a href="#asistentes">Asistentes</a><a href="#perfil">Perfil</a><a href="#ia">Clave de IA</a><a href="#pagos">Pagos</a>
+    </nav>
+
     <div class="cw-account__grid">
-      <section class="cw-panel" aria-labelledby="subsTitle">
+      <section class="cw-panel" id="asistentes" aria-labelledby="subsTitle">
         <div class="cw-panel__head">
           <h2 id="subsTitle">Mis asistentes y suscripciones</h2>
           <a class="cw-link" href="myia-home.html">Ver todos</a>
@@ -38,7 +42,7 @@
         <ul class="cw-subs" id="subsList"><li class="cw-skeleton"></li><li class="cw-skeleton"></li></ul>
       </section>
 
-      <aside class="cw-panel" aria-labelledby="profileTitle">
+      <aside class="cw-panel" id="perfil" aria-labelledby="profileTitle">
         <div class="cw-panel__head"><h2 id="profileTitle">Perfil</h2></div>
         <dl class="cw-dl" id="profileList">
           <div><dt>Nombre</dt><dd id="pfName">—</dd></div>
@@ -90,7 +94,7 @@
       </div>
     </section>
 
-    <section class="cw-panel" aria-labelledby="payTitle">
+    <section class="cw-panel" id="pagos" aria-labelledby="payTitle">
       <div class="cw-panel__head">
         <h2 id="payTitle">Historial de pagos</h2>
         <span class="cw-panel__hint">Se guarda para siempre, aunque borres un asistente.</span>
@@ -105,6 +109,7 @@
   </main>
 
   <script src="js/chatwith-account.js?v=20261109c"></script>
+  <script src="js/hablaris-subnav.js?v=20261227a" defer></script>
   <script src="js/chatwith-ai-key.js?v=20261203a"></script>
   <script src="js/chatwith-paula.js?v=20261109a"></script>
   <script src="js/chatwith-admin-link.js?v=20261203a"></script>

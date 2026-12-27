@@ -370,7 +370,7 @@
       $$('.app-card', grid).forEach(function (card) {
         if (card.querySelector('.cw-share-btn')) return;
         var slugEl = card.querySelector('.app-card-slug');
-        var m = slugEl && /crysantem\.tech\/([a-z0-9-]+)/.exec(slugEl.textContent);
+        var m = slugEl && /\/([a-z0-9-]+)\s*$/.exec(slugEl.textContent);
         var actions = card.querySelector('.app-card-actions');
         if (!m || !actions || /^borrador-/.test(m[1])) return;
         var b = el('button', 'btn-secondary cw-share-btn', 'Compartir e instalar');
@@ -384,8 +384,8 @@
   }
 
   function openShare(slug, name) {
-    var url = location.origin + '/' + slug;
-    var snippet = '<script src="' + location.origin + '/widget.js" data-chat="' + slug + '" async></script>';
+    var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    var url = (local ? 'https://crysantem.tech' : location.origin) + '/' + slug;
     var dlg = el('dialog', 'cw-dialog',
       '<form method="dialog" class="cw-dialog__close"><button aria-label="Cerrar">×</button></form>' +
       '<h2>Compartí ' + esc(name || 'tu asistente') + '</h2>' +
@@ -396,8 +396,8 @@
       '    <a class="btn-secondary" target="_blank" rel="noopener" href="' + esc(url) + '">Abrir</a></div></section>' +
       '  <section><h3>Código QR</h3><p>Imprimilo en el local, en la carta o en tu vidriera.</p><div class="cw-qr" id="cwQr"></div></section>' +
       '  <section class="cw-share__wide"><h3>Ponelo en tu página web</h3>' +
-      '    <p>Pegá este código antes de <code>&lt;/body&gt;</code> y aparece un botón de chat abajo a la derecha. Funciona en WordPress, Tiendanube, Wix (con "código personalizado") y cualquier web.</p>' +
-      '    <div class="cw-copy"><input readonly value="' + esc(snippet) + '"><button type="button" class="btn-primary" data-copy="' + esc(snippet) + '">Copiar código</button></div></section>' +
+      '    <p>Elegí cómo se ve el botón, copiá una sola línea y pegala en tu web. Funciona en WordPress, Tiendanube, Wix, Shopify y cualquier sitio.</p>' +
+      '    <div id="cwEmbed"></div></section>' +
       '</div>');
     document.body.appendChild(dlg);
     dlg.addEventListener('close', function () { dlg.remove(); });
@@ -412,10 +412,20 @@
       if (e.target === dlg) dlg.close();
     });
     dlg.showModal();
+    loadEmbed(function () { window.HablarisEmbed.render(document.getElementById('cwEmbed'), slug); });
     loadQr(function () {
       try { new window.QRCode(document.getElementById('cwQr'), { text: url, width: 168, height: 168, colorDark: '#06070a', colorLight: '#ffffff' }); }
       catch (e) { document.getElementById('cwQr').textContent = 'No se pudo generar el QR.'; }
     });
+  }
+
+  function loadEmbed(cb) {
+    if (window.HablarisEmbed) return cb();
+    var s = document.createElement('script');
+    s.src = 'js/hablaris-embed.js?v=20261227a';
+    s.onload = cb;
+    s.onerror = function () { var b = document.getElementById('cwEmbed'); if (b) b.textContent = 'No se pudo cargar el generador de código. Recargá la página.'; };
+    document.head.appendChild(s);
   }
 
   function loadQr(cb) {

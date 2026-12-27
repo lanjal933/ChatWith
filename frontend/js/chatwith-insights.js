@@ -89,6 +89,19 @@
     $('insShare').addEventListener('click', function () {
       if (window.ChatWithShare) window.ChatWithShare(p.slug, p.business_name || '');
     });
+    // Instalar en una web: el generador de código vive en esta misma página.
+    var embedBox = $('insEmbed');
+    if (embedBox) {
+      if (/^borrador-/.test(p.slug) || !p.is_active) {
+        embedBox.innerHTML = '<p class="cw-panel__note">Cuando tu asistente esté publicado vas a poder copiar acá el código para tu web.</p>';
+      } else {
+        var tryRender = function (n) {
+          if (window.HablarisEmbed) window.HablarisEmbed.render(embedBox, p.slug);
+          else if (n < 40) setTimeout(function () { tryRender(n + 1); }, 150);
+        };
+        tryRender(0);
+      }
+    }
 
     // Aviso principal: lo más importante que el dueño tiene que hacer ahora.
     var alert = $('insAlert'), q = p.quota, pct = q.limit ? q.used / q.limit : 0;
