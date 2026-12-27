@@ -2,9 +2,9 @@
 const PLAN_PRICES = {
   responde: {
     name: '01 - Responde',
-    monthly: '$49.000/mes',
-    annual: '$40.833/mes (anual)',
-    annualTotal: '$490.000',
+    monthly: '$37.700/mes',
+    annual: '$31.417/mes (anual)',
+    annualTotal: '$377.000',
     aiModel: 'Gemini Flash',
     messagesLimit: '1.000 mensajes/mes'
   },

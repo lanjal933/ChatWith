@@ -5,7 +5,7 @@
   'use strict';
 
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  var SITE = { origin: local ? 'https://crysantem.tech' : location.origin, host: local ? 'crysantem.tech' : location.host };
+  var SITE = { origin: local ? 'https://chatwith-web-vxfu.onrender.com' : location.origin, host: local ? 'chatwith-web-vxfu.onrender.com' : location.host };
   window.HablarisSite = window.HablarisSite || SITE;
 
   var COLORS = ['#3cf29b', '#2563eb', '#7c3aed', '#e11d48', '#f59e0b', '#111827'];

@@ -98,7 +98,7 @@
   var status = null; // { connected, sheets, drive, calendar, pickerReady }
 
   function connectGoogle(btn) {
-    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { say('La conexión con Google solo funciona en crysantem.tech.', true); return; }
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { say('La conexión con Google solo funciona en chatwith-web-vxfu.onrender.com.', true); return; }
     busy(btn, true, 'Abriendo Google…');
     var back = location.origin + location.pathname;
     fetch(api() + '/api/auth/google?state=' + encodeURIComponent(plan) + '&redirectUrl=' + encodeURIComponent(back))

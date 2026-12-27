@@ -1,7 +1,7 @@
 # TÉRMINOS Y CONDICIONES DE USO — CRYSANTEM
 
 **Última actualización:** 12 de octubre de 2026  
-**Sitio web:** https://crysantem.tech
+**Sitio web:** https://chatwith-web-vxfu.onrender.com
 
 ## 1. Identificación y objeto
 
@@ -243,7 +243,7 @@ La disposición afectada se interpretará o sustituirá, en la medida legalmente
 Para consultas contractuales, solicitudes de soporte o comunicaciones formales:
 
 **Correo electrónico:** consultas@crysantem.tech  
-**Sitio web:** https://crysantem.tech
+**Sitio web:** https://chatwith-web-vxfu.onrender.com
 
 **Fin de los Términos y Condiciones generales de Crysantem.**
 
@@ -251,7 +251,7 @@ Para consultas contractuales, solicitudes de soporte o comunicaciones formales:
 
 **Última actualización:** 12 de octubre de 2026  
 **Proveedor:** Crysantem  
-**Sitio web:** https://crysantem.tech
+**Sitio web:** https://chatwith-web-vxfu.onrender.com
 
 Estas condiciones complementan los Términos y Condiciones generales de Crysantem y regulan específicamente la contratación, configuración, uso, mantenimiento y continuidad de los agentes de IA, sitios web personalizados, automatizaciones e integraciones.
 
@@ -506,6 +506,6 @@ La aceptación deberá registrarse mediante un mecanismo que permita identificar
 Para cuestiones relativas al alcance, mantenimiento, licencias, integraciones o terminación de servicios:
 
 **Correo electrónico:** consultas@crysantem.tech  
-**Sitio web:** https://crysantem.tech
+**Sitio web:** https://chatwith-web-vxfu.onrender.com
 
 **Fin de las Condiciones Particulares de los Servicios de Crysantem.**

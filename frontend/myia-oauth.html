@@ -129,9 +129,9 @@
     }
 
     connectBtn.addEventListener('click', async () => {
-      // Google solo vuelve a crysantem.tech: en una copia local no puede completar la conexión.
+      // Google solo vuelve a chatwith-web-vxfu.onrender.com: en una copia local no puede completar la conexión.
       if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
-        showStatus('error', 'La conexión con Google solo funciona en crysantem.tech. Probala desde el sitio publicado.');
+        showStatus('error', 'La conexión con Google solo funciona en chatwith-web-vxfu.onrender.com. Probala desde el sitio publicado.');
         return;
       }
       const label = connectBtn.lastChild.textContent;

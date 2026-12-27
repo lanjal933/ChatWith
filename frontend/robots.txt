@@ -1,4 +1,4 @@
-# Robots.txt de Hablaris (crysantem.tech)
+# Robots.txt de Hablaris (chatwith-web-vxfu.onrender.com)
 User-agent: *
 Allow: /
 # Páginas públicas de la app
@@ -9,4 +9,4 @@ Disallow: /cuenta.html
 Disallow: /ingresar.html
 Disallow: /api/
 
-Sitemap: https://crysantem.tech/sitemap.xml
+Sitemap: https://chatwith-web-vxfu.onrender.com/sitemap.xml

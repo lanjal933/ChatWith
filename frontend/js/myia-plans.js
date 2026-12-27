@@ -4,9 +4,9 @@ let billingType = 'monthly'; // 'monthly' or 'annual'
 const planConfig = {
   responde: {
     aiModel: 'gemini-flash',
-    monthlyPrice: 49000,
-    annualPrice: 40833,
-    annualTotal: 490000,
+    monthlyPrice: 37700,
+    annualPrice: 31417,
+    annualTotal: 377000,
     messagesLimit: 1000,
     minimumMonths: 3,
     scopes: ['email', 'profile']

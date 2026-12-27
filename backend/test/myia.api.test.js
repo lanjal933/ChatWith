@@ -68,7 +68,7 @@ beforeEach(() => {
   };
   axios.get = async (url) => {
     calls.push({ method: 'get', url });
-    if (url.includes('/preapproval/')) return { data: { id: url.split('/').pop(), status: 'authorized', external_reference: global.__nextExternalRef || PAGE_A, auto_recurring: { transaction_amount: 49000 } } };
+    if (url.includes('/preapproval/')) return { data: { id: url.split('/').pop(), status: 'authorized', external_reference: global.__nextExternalRef || PAGE_A, auto_recurring: { transaction_amount: 37700 } } };
     return { data: {} };
   };
   axios.put = async (url, body) => { calls.push({ method: 'put', url, body }); return { data: { status: 'cancelled' } }; };
@@ -365,7 +365,7 @@ test('create-subscription crea un borrador del usuario y cobra el anual en un pa
   const mpCall = calls.find((c) => c.url.endsWith('/preapproval'));
   assert.equal(mpCall.body.external_reference, r.body.pageId);
   assert.equal(mpCall.body.auto_recurring.frequency, 12);
-  assert.equal(mpCall.body.auto_recurring.transaction_amount, 490000);
+  assert.equal(mpCall.body.auto_recurring.transaction_amount, 377000);
 });
 
 test('Intelligence se compra por checkout con el precio del servidor', async () => {

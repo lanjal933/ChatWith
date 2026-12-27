@@ -93,10 +93,10 @@ test('GET /plans: USD es la moneda predeterminada y también trae ARS', async ()
   const r = await api('GET', '/api/myia/plans');
   assert.equal(r.body.defaultCurrency, 'USD');
   const responde = r.body.data.find((p) => p.id === 'responde');
-  assert.equal(responde.prices.USD.monthly, 39);
-  assert.equal(responde.prices.USD.annualTotal, 390);
-  assert.equal(responde.prices.ARS.monthly, 49000);
-  assert.equal(responde.monthly, 49000, 'los campos viejos siguen en ARS para Mercado Pago');
+  assert.equal(responde.prices.USD.monthly, 30);
+  assert.equal(responde.prices.USD.annualTotal, 300);
+  assert.equal(responde.prices.ARS.monthly, 37700);
+  assert.equal(responde.monthly, 37700, 'los campos viejos siguen en ARS para Mercado Pago');
   const auto = r.body.data.find((p) => p.id === 'automatiza');
   const intel = r.body.data.find((p) => p.id === 'intelligence');
   assert.ok(intel.prices.USD.monthly - auto.prices.USD.monthly <= 15, 'el señuelo se mantiene en USD');

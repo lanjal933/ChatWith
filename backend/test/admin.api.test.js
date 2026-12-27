@@ -113,7 +113,7 @@ test('visitas: guarda solo datos agregados y descarta rutas raras', async () => 
   assert.equal(seen[1].p_source, '', 'el origen solo se anota al empezar la visita');
 });
 
-const SALE = { provider: 'mercadopago', kind: 'subscription', saleId: 'pre-1', userId: BUYER.id, planId: 'responde', billingType: 'monthly', amount: 49000, currency: 'ARS', business: 'ferreteria' };
+const SALE = { provider: 'mercadopago', kind: 'subscription', saleId: 'pre-1', userId: BUYER.id, planId: 'responde', billingType: 'monthly', amount: 37700, currency: 'ARS', business: 'ferreteria' };
 
 test('aviso de venta: un solo correo al dueño, con la cuenta donde queda la plata', async () => {
   await notifySale(SALE);

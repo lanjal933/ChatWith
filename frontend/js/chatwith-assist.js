@@ -385,7 +385,7 @@
 
   function openShare(slug, name) {
     var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-    var url = (local ? 'https://crysantem.tech' : location.origin) + '/' + slug;
+    var url = (local ? 'https://chatwith-web-vxfu.onrender.com' : location.origin) + '/' + slug;
     var dlg = el('dialog', 'cw-dialog',
       '<form method="dialog" class="cw-dialog__close"><button aria-label="Cerrar">×</button></form>' +
       '<h2>Compartí ' + esc(name || 'tu asistente') + '</h2>' +

@@ -10,7 +10,7 @@
   var DEFAULT = 'USD';
 
   var PLANS = {
-    responde: { messages: 1000, USD: { monthly: 39, annualTotal: 390 }, ARS: { monthly: 49000, annualTotal: 490000 } },
+    responde: { messages: 1000, USD: { monthly: 30, annualTotal: 300 }, ARS: { monthly: 37700, annualTotal: 377000 } },
     asiste: { messages: 2500, USD: { monthly: 59, annualTotal: 590 }, ARS: { monthly: 79000, annualTotal: 790000 } },
     automatiza: { messages: 5000, USD: { monthly: 109, annualTotal: 1090 }, ARS: { monthly: 145000, annualTotal: 1450000 } },
     intelligence: { messages: 10000, USD: { monthly: 119, annualTotal: 1190 }, ARS: { monthly: 159000, annualTotal: 1590000 } }
